@@ -256,3 +256,34 @@ Confirm that each service is actually offered before publishing its card or crea
 - Additional top-bar, navigation, hero, trust, service-card, about, reviews/awards, gallery, FAQ, service-area map, and footer references recorded.
 - Competitor trust metrics and credentials are explicitly marked as examples only, not claims for our business.
 - No implementation should begin for location-specific pages until the target state and cities are confirmed.
+
+## 13. Steamer Pros homepage content reference (user-confirmed)
+
+**Important classification:** The full Steamer Pros content pasted by the user for the San Jose page is being saved as a reference for the competitor's **homepage**, as explicitly clarified by the user. Do not classify this supplied material as a city-page reference. The existing city-page template in Section 4 remains separate and unchanged.
+
+Reference source: https://steamerpros.com/
+
+### Homepage content and section observations from the supplied page text
+
+- **Announcement / top strip:** Nextdoor profile/recognition link, booking prompt/tagline, review-count link, opening-hours message, logo and main navigation.
+- **Header navigation and conversion:** Home, Services, Areas We Serve, About Us, Contact Us; phone/call-or-text; Book Now and Free Estimate actions.
+- **Hero:** Main headline built around carpet cleaning and a large review-count trust claim; city/service intro copy; phone, booking and estimate CTAs; commercial-cleaning link and guarantee badge. Use this as a layout/content pattern only, not as copy.
+- **Intro / trust-benefits section:** Carpet-cleaning value proposition followed by check-mark benefit list: review reputation, limited daily bookings, service guarantee, family-owned positioning, experience, workmanship/equipment, credentials/insurance, cleaning-solution positioning, and community support. Every claim must be independently verified before any use on our site.
+- **Community / recognition feature:** Nextdoor profile/banner and community-giving or sponsorship callout.
+- **Services introduction:** Company introduction followed by service cards/categories for residential and commercial carpet cleaning, pet stain/odor removal, area rugs, upholstery, leather, fiber protection, tile/grout, natural stone, grout sealing, and hardwood floor cleaning. Only include services the actual business offers.
+- **Reviews / neighborhood reputation:** Review section with platform/source labels, reviewer names, dates, ratings and excerpts, plus a More Reviews link. Our site must use genuine reviews and accurate platform attribution; never reuse competitor reviews.
+- **Nextdoor recognition:** Neighborhood Favorite badges, past-year favorite badges, recommendation-count statement and link to the Nextdoor business profile. Display only our own earned and verifiable recognition.
+- **Commercial service section:** Commercial carpet-cleaning heading and explanatory copy, list of commercial property types (offices, entertainment venues, schools, churches, hotels, retail, restaurants, medical offices, convention centers, senior living and daycare), service-area mentions, image and CTA. Adapt only to actual commercial capabilities and target market.
+- **Company / owner introduction:** Personal company introduction, scope of floor/fabric services, owner sign-off and link to results. Use our own authentic story, names and service scope.
+- **Results and video galleries:** Results imagery, separate result categories (e.g. leather upholstery and upholstery), gallery CTA and video CTA. Use only original or authorized images/videos.
+- **FAQs:** Questions shown cover cleaning-product safety, licensing/insurance, pricing, drying time and other available services. Answers must match our real products, credentials, pricing approach and policies.
+- **Transformations gallery:** Additional before/after or completed-job photo gallery, More Results and Watch Videos links.
+- **Service-area map:** Carpet-cleaner-near-you section, service-area link and embedded map. Map only places genuinely served.
+- **Footer:** Logo, phone, email, hours, social/Nextdoor links, quick links, review/results/contact/booking links, copyright, Privacy Policy and XML sitemap link.
+
+### Homepage reference guardrails
+- This newly supplied long-form competitor content belongs to the **homepage reference**, not the city-page template.
+- Preserve the distinction between the homepage plan (Sections 2, 11 and this section) and city-page plan (Section 4).
+- Do not copy Steamer Pros wording, brand assets, logo, photos, review text, ratings, awards, phone/email, owner names, or business metrics.
+- Competitor-specific numbers such as 700+ reviews, 701 reviews, 18+ years, 180+ Nextdoor recommendations, and its listed business hours are reference-only and must never be presented as facts about our business.
+- Build original homepage copy and use only our own verified business details, service list, testimonials, credentials, images and service-area information.
