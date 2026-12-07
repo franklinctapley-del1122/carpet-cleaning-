@@ -287,3 +287,45 @@ Reference source: https://steamerpros.com/
 - Do not copy Steamer Pros wording, brand assets, logo, photos, review text, ratings, awards, phone/email, owner names, or business metrics.
 - Competitor-specific numbers such as 700+ reviews, 701 reviews, 18+ years, 180+ Nextdoor recommendations, and its listed business hours are reference-only and must never be presented as facts about our business.
 - Build original homepage copy and use only our own verified business details, service list, testimonials, credentials, images and service-area information.
+
+## 14. Steamer Pros Los Gatos city-page content reference (user-confirmed)
+
+**Classification:** The user explicitly identifies this latest supplied content as a **city landing page** reference, specifically Steamer Pros' Los Gatos, California page. It is separate from the homepage reference in Section 13 and from the reusable city-page template in Section 4.
+
+Reference URL: https://steamerpros.com/carpet-cleaning-los-gatos-ca/
+
+### Page content and flow observed in the supplied text
+
+1. **City-specific hero:** Headline focused on carpet cleaning in Los Gatos, CA and competitor's review claim; short sales copy; call/text, Book Now, Free Estimate and commercial-cleaning anchor CTAs; guarantee badge and decorative wave.
+2. **Premium service / trust-benefits section:** City-focused introduction followed by benefits: review count, limited daily bookings, service guarantee, family-owned positioning, years of experience, workmanship/equipment, licensing/certification/insurance, cleaning-solution claims, and community support. Treat all metrics and credentials as competitor-only claims.
+3. **Residential image and community feature:** Los Gatos residential carpet-cleaning image and community-giving/sponsorship callout.
+4. **City services introduction:** Los Gatos-specific company/service introduction and supporting van image; explains service approach, products/equipment and free phone estimates.
+5. **Commercial carpet cleaning:** City-specific commercial service heading and paragraph, followed by types of commercial properties served (offices, theaters, schools, churches, hotels, department stores, retail, restaurants, medical offices, convention centers, senior living and daycares), commercial results image and CTA.
+6. **Services grid:** Residential and commercial carpet cleaning, pet stain/odor removal, area rug, upholstery, leather, fiber protector, tile/grout, natural stone, grout sealing and hardwood floor cleaning. These are competitor's listed services, not assumed services for our business.
+7. **Customer reviews:** Review-count headline, Trustindex/Google/Yelp references, review excerpts, reviewer names and dates, and More Reviews link. Never reproduce competitor review content as our testimonials.
+8. **Nextdoor / community recognition:** Neighborhood Favorite and historical Nextdoor badges, recommendations claim, Nextdoor review imagery and link. Only show recognition earned by our own business.
+9. **Company/owner introduction:** Residential and commercial service scope, owner sign-off (Raymond & Sandra) and results CTA. Names and claims are competitor-specific and must not be reused.
+10. **Results and video gallery:** Carpet/rug and other cleaning-result images, More Results and Watch Videos links, decorative wave and five-star graphic.
+11. **FAQs:** Product safety, licensing/insurance, pricing, drying time and other services; answers must be written from our actual policies and capabilities.
+12. **Transformations gallery:** Multiple result images with More Results and Watch Videos links.
+13. **Service areas and map:** Los Gatos and surrounding-area introduction, Service Areas link and embedded Google map. Our version must show only confirmed locations actually served.
+14. **Footer:** Logo, phone, email, business hours, Nextdoor/social links, quick links, copyright, Privacy Policy and sitemap.
+
+### City-page-specific SEO and implementation observations
+
+- City keyword and location are prominent in the title/H1 and are repeated naturally in relevant section headings and body copy.
+- Hero uses a city-specific primary heading and local service introduction.
+- The page has dedicated commercial carpet-cleaning content with a same-page anchor link.
+- Service cards provide links/entry points for individual service categories.
+- Reviews, recognition, results, FAQs and service-area/map content reinforce local relevance and conversion.
+- Create unique, useful copy for each confirmed city; do not simply swap “Los Gatos” for another city in the same paragraphs.
+- Avoid keyword stuffing and unsupported “#1”, “best”, “premium”, review-count, experience, license, guarantee or rating claims.
+- Use original or licensed images; do not copy Steamer Pros' photographs, badges, logo or review material.
+- The Los Gatos URL is a competitor example only. It does not confirm that Los Gatos, California is one of our target cities.
+
+### City-page reference guardrails
+
+- This Section 14 is a **city-page reference**, unlike Section 13 which is the **homepage reference**.
+- Keep the standard 11-section city template in Section 4 as the reusable baseline; Section 14 records the more detailed competitor example and its visible flow.
+- Do not treat Steamer Pros' 700+ / 701 reviews, 18+ years, 180+ Nextdoor recommendations, business hours, phone/email, owner names, credentials, awards, guarantees or services as facts about our business.
+- Build our own city page only after the target state/city and business information are confirmed.
