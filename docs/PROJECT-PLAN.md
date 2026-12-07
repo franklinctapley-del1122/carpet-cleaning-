@@ -202,3 +202,57 @@ Before implementation, collect and confirm:
 - Treat this document as the current project baseline.
 - Discuss material changes to the approved structure before implementation.
 - Update this plan as project decisions are confirmed.
+
+
+## 11. Additional competitor screenshot notes (new reference batch)
+
+These items are additional design/layout observations from the latest Steamer Pros reference screenshots and linked examples. They extend the homepage/header/footer notes above; they do not replace the existing 14-section homepage plan or 11-section city-page template.
+
+### Top utility bar and header
+- Add a slim top bar for social media links, review-platform links, business hours, and an announcement/message strip.
+- Main navigation: Logo, Home, Services, Areas We Serve, About Us, Contact Us.
+- Prominent conversion actions: Book Now and Free Estimate.
+- Keep the top utility bar and primary navigation visually distinct and responsive.
+
+### Hero and trust presentation
+- Hero should combine a strong headline, concise service introduction, relevant brand/service imagery, and clear CTA actions.
+- Award/recognition imagery may appear only when the business has a genuine, verifiable award and permission to display it.
+- Trust points may include review volume, years of experience, licensed/insured status, and family-owned positioning only after the business owner verifies each claim.
+- The figures/claims shown in competitor references (including “700+ reviews” and “18+ years experience”) are competitor examples, not facts about our business. Do not reuse them as our claims.
+
+### Services cards
+Use visual service cards for the confirmed services. The screenshot notes identify these categories:
+- Residential Carpet Cleaning
+- Commercial Carpet Cleaning
+- Upholstery Cleaning
+- Leather Cleaning
+- Area Rug Cleaning
+- Pet Stain Removal
+- Fiber Protector
+- Tile & Grout Cleaning
+
+Confirm that each service is actually offered before publishing its card or creating a dedicated page.
+
+### About, reviews, and recognition
+- About section can include an original company introduction, genuine team/family photo, and accurate local-service information.
+- Reviews section can link to genuine review profiles and show authentic testimonials with appropriate permission.
+- Nextdoor awards and other recognition may be displayed only if earned by this business and verifiable. Competitor awards must never be copied or implied.
+- Do not invent review counts, star ratings, years in business, licensing, insurance, family ownership, or customer testimonials.
+
+### Results gallery, FAQs, service-area map, and footer
+- Results gallery: use genuine, authorized before/after images; label results accurately and avoid implying guaranteed outcomes.
+- FAQ topics suggested by the reference include product safety, licensing/insurance, pricing, drying time, and other services. Answers must reflect the actual business policies and services.
+- Service-area section: show only confirmed locations served; use an accurate map and link to the relevant Areas We Serve page.
+- Footer: business phone number, email, working hours, social links, quick links, review links where appropriate, Privacy Policy, and sitemap link.
+
+### Reference links supplied with this batch
+- Red Carpet residential carpet-cleaning page (Manassas, VA): https://images.openai.com/static-rsc-4/PYqVFKz140IrojwLGK_dkSUfTcQBVaVnDFK4oUG4VyS9FAlGBjuQtAM88-3DMsWPggQ80E7oiqQXsQdpLRlqbURoq7Xr0YVBfRnwPaZPKf3rmP1-QWqdWQ_TQew-wwR8Yz2vtsszi1Pu-iaIhVTw_iCCFlTKtyP6AZSRGzdqmlg?purpose=inline
+- Grace Services product page (visual reference only): https://images.openai.com/static-rsc-4/IYCZ9T3eufNJF_Uy9r-ASLNkYZR0kn5Ykx0xDCxyp_RT7P_D3FNcwbQUV1thqEMFzK5-XMTSb_guMVNzKyE4FaQnw0tOC1a30xo1hTE5iLVyJmV9MYMD0SpS38eLgcHpWupHQtFXoFbVGgSEVmnmCHzmlLdja6psCBNn9SNF2mk?purpose=inline
+- Cleaning business website features article: https://images.openai.com/static-rsc-4/4t3I4gpGoDybYzcFWfEdpx5cULqFK3z-npYD2TdhIKwhlBbY8PSm8EaPE9pQFKLDbtEQS660EOJJUabErlo4XMmvl_Azy2843K-84Jx6WojPdgrX82inKqIdngNp6y0zL-ASFJK-VLUPQ4XsnygN7Wi4MoOnNhSWQ9iCDKx-UmI?purpose=inline
+- SeaStar Cleaning website design analysis: https://images.openai.com/static-rsc-4/kK41J1vyiD_ZeY-BU_YPZb3IwZaByYuJ3MvjShkmamUiMrtOs2QUY6ig66P0SzDY1BbsPfrDDJ0PTRwAXpexjtgNiLR9tA--9q_3LOumRSNZcT8Rk6CV9PGCO-NoeGBGJ3UEJvIq5GZCVEdNxUZsZQngaWgpxojhgDn0SrFM3cw?purpose=inline
+- Cleaning service landing-page design (Dribbble): https://images.openai.com/static-rsc-4/l-VYSZDSM71Fa-dyysSqrGMe12t1HexTwRN2cn173JqY_Xe50WjDVkO1ztD2nyLf7E-fVntbfbTktjPKsjpvpbygaSKuNgYmsA3QnDmYn7bjabVXMHShi8Na1smf25OMhy9J9ynyuzaqbZjxfEgd5ovP_9yeL8X8GzCepUXJvv0?purpose=inline
+
+## 12. Latest planning status
+- Additional top-bar, navigation, hero, trust, service-card, about, reviews/awards, gallery, FAQ, service-area map, and footer references recorded.
+- Competitor trust metrics and credentials are explicitly marked as examples only, not claims for our business.
+- No implementation should begin for location-specific pages until the target state and cities are confirmed.
