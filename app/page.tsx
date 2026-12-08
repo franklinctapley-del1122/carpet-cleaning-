@@ -33,9 +33,8 @@ export default function HomePage() {
 
       <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
         <div className="container-shell flex h-[76px] items-center justify-between gap-5">
-          <Link href="/" className="flex items-center gap-3" aria-label="Carpet Cleaning Idaho home">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#176b52] text-white"><Sparkles size={22} /></span>
-            <span className="leading-tight"><span className="block text-base font-black tracking-tight text-ink">IDAHO CARPET CARE</span><span className="text-[10px] font-bold uppercase tracking-[.18em] text-forest">A cleaner-feeling space</span></span>
+          <Link href="/" className="flex items-center gap-3" aria-label="Idaho Carpet Care home">
+            <img src="/brand/idaho-carpet-care-logo.svg" alt="Idaho Carpet Care logo featuring Idaho mountains, evergreen trees, and a carpet-cleaning wand" className="h-14 w-auto max-w-[260px] object-contain" />
           </Link>
           <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 lg:flex">
             <a href="#services" className="transition hover:text-forest">Services</a>
@@ -147,7 +146,7 @@ export default function HomePage() {
 
       <footer className="bg-[#0d261f] py-12 text-white">
         <div className="container-shell grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2"><div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-forest"><Sparkles size={22} /></span><span className="font-black tracking-tight">IDAHO CARPET CARE</span></div><p className="mt-5 max-w-sm text-sm leading-7 text-white/60">A clear, customer-friendly starting point for carpet and floor-care services across confirmed Idaho service areas.</p></div>
+          <div className="sm:col-span-2"><div className="flex items-center gap-3"><img src="/brand/idaho-carpet-care-logo.svg" alt="Idaho Carpet Care logo with Idaho mountain scenery and carpet-cleaning wand" className="h-16 w-auto max-w-[260px] object-contain" /></div><p className="mt-5 max-w-sm text-sm leading-7 text-white/60">A clear, customer-friendly starting point for carpet and floor-care services across confirmed Idaho service areas.</p></div>
           <div><p className="font-extrabold">Explore</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a href="#services" className="hover:text-white">Services</a><a href="#why-us" className="hover:text-white">Why Choose Us</a><a href="#process" className="hover:text-white">How It Works</a><a href="#faqs" className="hover:text-white">FAQs</a></div></div>
           <div><p className="font-extrabold">Get started</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a href="#estimate" className="hover:text-white">Free Estimate</a><span>Business phone: to be added</span><span>Business email: to be added</span><span>Service area: Idaho (coverage pending)</span></div></div>
         </div>
