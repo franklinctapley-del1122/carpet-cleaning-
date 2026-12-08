@@ -7,7 +7,7 @@ import EstimateForm from "@/components/EstimateForm";
 
 export const metadata: Metadata = {
   title: "Carpet Cleaning in Idaho | Idaho Carpet Care",
-  description: "Need carpet cleaning in Idaho? Explore residential and commercial carpet, rug, upholstery, pet stain and floor-care services. Request an estimate from Idaho Carpet Care.",
+  description: "Carpet cleaning in Idaho for homes and businesses. Explore rug, upholstery, pet stain and floor-care services from Idaho Carpet Care. Request an estimate.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Carpet Cleaning in Idaho | Idaho Carpet Care",
