@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { proposedServices, siteConfig } from "@/lib/site";
+import { proposedServices } from "@/lib/site";
 
 const baseUrl = "https://idahocarpetcare.com";
 
