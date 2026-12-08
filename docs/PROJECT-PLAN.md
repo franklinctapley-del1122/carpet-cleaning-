@@ -135,7 +135,7 @@ Avoid:
 
 Planned page groups:
 - Homepage
-- Main service pages (final service list to be confirmed)
+- Eight confirmed service pages: Residential Carpet Cleaning, Commercial Carpet Cleaning, Upholstery Cleaning, Area Rug Cleaning, Pet Stain & Odor Removal, Tile & Grout Cleaning, Hardwood Floor Cleaning, and Carpet Protection.
 - Individual city landing pages
 - About Us
 - Contact Us
@@ -190,7 +190,7 @@ Before implementation, collect and confirm:
 - Brand selected: Idaho Carpet Care; planned domain: `idahocarpetcare.com` (availability reported by user; purchase and DNS connection not yet confirmed).
 - Initial Next.js foundation, conversion-focused homepage scaffold, brand logo SVG, favicon SVG, header/footer logo placement, and initial metadata created in the repository.
 - Homepage content polish, final page inventory, and real business integrations remain pending.
-- Service-page implementation.
+- Reusable service detail route created at `/services/[slug]/` for all eight confirmed service categories; page content still needs business-specific review and QA.
 - City-page implementation.
 - Sitemap and robots.txt generation.
 - Deployment and indexing checks.
