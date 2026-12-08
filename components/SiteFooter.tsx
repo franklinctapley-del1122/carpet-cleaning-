@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig, proposedServices, serviceCities } from "@/lib/site";
+import { siteConfig, proposedServices } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
