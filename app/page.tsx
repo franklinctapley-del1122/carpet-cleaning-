@@ -76,11 +76,30 @@ export default function HomePage() {
       </div>
     </section>
 
-    {/* 2. Awards / Recognition Introduction */}
-    <section className="section-space bg-white" id="recognition"><div className="container-shell grid items-center gap-8 md:grid-cols-[.8fr_1.2fr]">
-      <div><p className="eyebrow text-forest">Recognition & standards</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">A cleaning company should make the details clear before you book.</h2></div>
-      <div className="rounded-2xl border border-slate-200 bg-sand p-7"><div className="flex items-start gap-4"><Star className="mt-1 text-forest" size={26}/><div><h3 className="text-xl font-extrabold text-ink">Awards and credentials</h3><p className="mt-2 leading-7 text-slate-600">We are building this section around proof customers can check. Business credentials, insurance details, awards and review profiles will be added only after they are confirmed for Idaho Carpet Care. No competitor ratings or awards are represented as our own.</p></div></div></div>
-    </div></section>
+    {/* 2. Why Idaho Carpet Care / Service Standards */}
+    <section className="section-space bg-white" id="recognition">
+      <div className="container-shell">
+        <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr]">
+          <div>
+            <p className="eyebrow text-forest">Carpet cleaning that looks beyond the surface</p>
+            <h2 className="mt-3 max-w-2xl text-3xl font-black text-ink sm:text-4xl">Carpet Cleaning Service in Idaho That Goes Beyond Surface Cleaning</h2>
+            <p className="mt-5 leading-8 text-slate-600">Idaho Carpet Care offers carpet and floor-care services for homeowners and businesses looking for a cleaner, more comfortable space. Everyday foot traffic, spills, tracked-in soil and pet-related accidents can leave carpets looking tired and holding onto unwanted odours. A quick vacuum may remove loose debris, but different fibres, stains and levels of buildup can call for a more considered cleaning approach.</p>
+            <p className="mt-4 leading-8 text-slate-600">Our service range includes residential and commercial carpet cleaning, area rug cleaning, pet stain and odor treatment, upholstery cleaning, tile and grout cleaning, natural stone care, grout sealing, hardwood floor cleaning, leather cleaning and carpet or fiber protection. The right service depends on the material, its condition and the concerns you want addressed. Share details about your property and Idaho location so the team can review the request, confirm current coverage and discuss an estimate.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#estimate" className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-6 py-3 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></a>
+              <a href="#services" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 px-6 py-3 font-bold text-ink">Explore Services</a>
+            </div>
+          </div>
+          <div className="rounded-[26px] bg-sand p-7 sm:p-8">
+            <p className="eyebrow text-forest">What to expect from a clear service process</p>
+            <ul className="mt-5 space-y-4">
+              {["Service options for residential and commercial properties","Care considerations for carpets, rugs and upholstered surfaces","Project details reviewed before an estimate is prepared","Location and ZIP code checked before scheduling","Cleaning approach discussed according to material and condition","Pet stain and odor concerns considered as part of the request","Hard-floor and grout services listed separately by surface type","Clear next steps for questions, estimates and appointment requests","Business credentials, reviews and customer claims published only when verified"].map(item=><li key={item} className="flex items-start gap-3 text-sm font-semibold leading-6 text-slate-700"><CheckCircle2 className="mt-0.5 shrink-0 text-forest" size={19}/><span>{item}</span></li>)}
+            </ul>
+            <p className="mt-6 border-t border-slate-200 pt-5 text-xs leading-6 text-slate-500">Customer reviews, awards, years in business, licences, insurance and guarantees will be displayed only after Idaho Carpet Care supplies verifiable details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     {/* 3. Team / Why Choose Us */}
     <section id="why-us" className="section-space bg-sand"><div className="container-shell grid items-center gap-12 lg:grid-cols-2">
