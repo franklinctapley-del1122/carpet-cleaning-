@@ -1,6 +1,6 @@
 # Carpet Cleaning Website — Project Plan
 
-**Project status:** Planning  
+**Project status:** In active development  
 **Repository:** https://github.com/franklinctapley-del1122/carpet-cleaning-  
 **Competitor reference:** https://steamerpros.com/  
 **Target market:** Idaho, USA (50 selected locations; see Section 15)
@@ -185,11 +185,11 @@ Before implementation, collect and confirm:
 - Header and footer requirements recorded.
 - SEO quality and authenticity rules recorded.
 
-### Not yet started
+### In progress / pending
 - Confirmed target state: Idaho, USA; 50 target locations recorded in Section 15.
-- Final URL inventory.
-- Initial Next.js foundation and conversion-focused homepage scaffold created in the repository.
-- Final homepage content and real business integrations still pending.
+- Brand selected: Idaho Carpet Care; planned domain: `idahocarpetcare.com` (availability reported by user; purchase and DNS connection not yet confirmed).
+- Initial Next.js foundation, conversion-focused homepage scaffold, brand logo SVG, favicon SVG, header/footer logo placement, and initial metadata created in the repository.
+- Homepage content polish, final page inventory, and real business integrations remain pending.
 - Service-page implementation.
 - City-page implementation.
 - Sitemap and robots.txt generation.
