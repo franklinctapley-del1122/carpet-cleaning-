@@ -1,10 +1,11 @@
 export const siteConfig = {
   // Replace these temporary values with the real business details before launch.
-  name: "Carpet Cleaning Idaho",
+  name: "Idaho Carpet Care",
   shortName: "Idaho Carpet Care",
   phone: "",
   email: "",
-  domain: "",
+  domain: "", // Set after the domain is purchased and connected.
+  plannedDomain: "https://idahocarpetcare.com",
   serviceArea: "Idaho",
   estimateUrl: "#estimate",
 };
