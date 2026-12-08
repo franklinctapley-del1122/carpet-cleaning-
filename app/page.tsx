@@ -56,7 +56,7 @@ export default function HomePage() {
             <div className="invisible absolute left-1/2 top-full z-50 w-[min(900px,90vw)] -translate-x-1/2 translate-y-2 rounded-sm bg-white p-6 text-[#252a2a] opacity-0 shadow-2xl transition duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3"><div><p className="text-xs font-black uppercase tracking-widest text-[#267f80]">Idaho Carpet Care</p><p className="mt-1 text-lg font-black">Explore our service areas</p></div><a href="#service-areas" className="text-xs font-bold text-[#267f80]">All service areas →</a></div>
               <div className="grid gap-x-5 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
-                {serviceCities.map(city=><Link key={city.slug} href={`/${city.slug}-carpet-cleaning/`} className="rounded px-2 py-2 text-sm font-bold hover:bg-[#eaf5f3] hover:text-[#176d6b]">{city.name}</Link>)}
+                {serviceCities.map(city=><Link key={city.slug} href={`/carpet-cleaning-${city.slug}-id/`} className="rounded px-2 py-2 text-sm font-bold hover:bg-[#eaf5f3] hover:text-[#176d6b]">{city.name}</Link>)}
               </div>
             </div>
           </div>
