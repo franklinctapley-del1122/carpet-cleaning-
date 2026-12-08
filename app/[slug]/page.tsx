@@ -203,7 +203,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (serviceCity) {
     const title = `${serviceCity.service.title} in ${serviceCity.city.name}, Idaho`;
     const description = `${serviceCity.service.title} information for ${serviceCity.city.name}, Idaho. Share your ZIP code and project details to confirm current availability and request an estimate.`;
-    return { title, description, alternates: { canonical: `/${slug}/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+    return { title, description, alternates: { canonical: `/${slug}/` }, robots: { index: false, follow: true }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
   }
   if (service) {
     const title = `${service.title} in Idaho`;
@@ -213,7 +213,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (city) {
     const title = `Carpet Cleaning in ${city.name}, Idaho`;
     const description = `Explore carpet and floor-care services in ${city.name}, Idaho. Share your ZIP code and project details to ask about current availability and an estimate.`;
-    return { title, description, alternates: { canonical: `/carpet-cleaning-${city.slug}-id/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+    return { title, description, alternates: { canonical: `/carpet-cleaning-${city.slug}-id/` }, robots: { index: false, follow: true }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
   }
   return { title: "Page not found" };
 }
