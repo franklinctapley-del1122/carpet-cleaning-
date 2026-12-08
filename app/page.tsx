@@ -136,11 +136,29 @@ export default function HomePage() {
       </div>
     </section>
 
-    {/* 6. Neighborhood Favorite / Review Highlights */}
-    <section id="reviews" className="section-space bg-white"><div className="container-shell grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
-      <div><p className="eyebrow text-forest">Customer feedback</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Choose a cleaner with clear information and genuine customer feedback.</h2><p className="mt-4 leading-7 text-slate-600">Before choosing a carpet cleaner, customers often look for recent local reviews and real project examples. Idaho Carpet Care’s verified review profile has not yet been supplied, so we are not publishing unverified ratings, review totals or testimonials.</p></div>
-      <div className="rounded-[26px] border border-slate-200 bg-sand p-7"><div className="flex items-center gap-3"><Star className="text-forest" size={25}/><h3 className="text-xl font-extrabold text-ink">Review highlights</h3></div><p className="mt-3 leading-7 text-slate-600">Once the official review profile is confirmed, this section will link directly to the source and highlight authentic customer feedback.</p><a href="#estimate" className="mt-5 inline-flex items-center gap-2 font-extrabold text-forest">Ask about a cleaning project <ArrowRight size={16}/></a></div>
-    </div></section>
+    {/* 6. Customer Reviews / Local Reputation */}
+    <section id="reviews" className="section-space bg-sand">
+      <div className="container-shell">
+        <div className="grid items-start gap-10 lg:grid-cols-[.9fr_1.1fr]">
+          <div>
+            <p className="eyebrow text-forest">Customer feedback</p>
+            <h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Discover What Customers Value in a Carpet Cleaning Service</h2>
+            <p className="mt-5 leading-8 text-slate-600">Choosing a carpet cleaner is about more than the equipment used. Homeowners and businesses often want clear communication, careful attention to their property, and a service plan that considers the carpet or surface being cleaned. They may also look for straightforward answers about the work, the estimate and what to expect before an appointment is arranged.</p>
+            <p className="mt-4 leading-8 text-slate-600">Idaho Carpet Care is building this section around genuine customer feedback and verifiable local reputation. Once the official Google Business Profile or other review pages are confirmed, visitors will be able to follow the original source and read feedback directly. We will not display competitor reviews, invented testimonials, unverified star ratings or review totals.</p>
+            <a href="#estimate" className="mt-7 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 font-bold text-white">Ask About Your Cleaning Project <ArrowRight size={17}/></a>
+          </div>
+          <div className="rounded-[26px] border border-slate-200 bg-white p-7 sm:p-8">
+            <p className="eyebrow text-forest">Local reputation</p>
+            <h3 className="mt-2 text-2xl font-black text-ink">Real feedback. Original sources.</h3>
+            <div className="mt-6 rounded-2xl bg-sand p-6">
+              <p className="font-extrabold text-ink">Verified customer reviews coming soon</p>
+              <p className="mt-2 text-sm leading-7 text-slate-600">The official Idaho Carpet Care review profile and permission to feature customer comments have not yet been supplied. Review excerpts, ratings and review counts will be added here only after they can be checked against the original public source.</p>
+            </div>
+            <p className="mt-5 text-xs leading-6 text-slate-500">No review score or review total is being claimed at this time. Competitor feedback is not used as Idaho Carpet Care customer feedback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     {/* 7. Social Media Strip */}
     <section className="bg-[#123d31] py-9 text-white"><div className="container-shell flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><div><p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#ffc36f]">Stay connected</p><h2 className="mt-2 text-2xl font-black">Follow Idaho Carpet Care</h2><p className="mt-1 text-sm text-white/70">Follow links will be connected to Idaho Carpet Care’s official social profiles when those accounts are confirmed.</p></div><div className="flex gap-3"><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20"><Facebook size={19}/></span><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20"><Instagram size={19}/></span></div></div></section>
