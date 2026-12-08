@@ -101,17 +101,40 @@ export default function HomePage() {
       </div>
     </section>
 
-    {/* 3. Team / Why Choose Us */}
-    <section id="why-us" className="section-space bg-sand"><div className="container-shell grid items-center gap-12 lg:grid-cols-2">
-      <div className="rounded-[28px] bg-[#dcebe3] p-5"><div className="flex min-h-[330px] items-end rounded-[22px] bg-[linear-gradient(145deg,#c6e2d5,#f4e6cb)] p-7"><div className="max-w-sm rounded-2xl bg-white p-5 shadow-soft"><p className="eyebrow text-forest">A customer-first approach</p><p className="mt-2 text-2xl font-black text-ink">Helpful information before you book.</p></div></div></div>
-      <div><p className="eyebrow text-forest">Team & approach</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">A clearer estimate starts with the details of your space.</h2><p className="mt-5 leading-7 text-slate-600">Carpet, rugs and upholstered furniture are made from different materials and can need different care. Tell us what needs cleaning, the approximate size, the condition and your Idaho ZIP code. That gives the team a clearer starting point to confirm the service and estimate scope.</p><ul className="mt-6 space-y-3">{["Understand the service before you request a quote","Share room sizes, material and cleaning concerns","Confirm local availability before scheduling"].map(x=><li key={x} className="flex gap-3 text-sm font-semibold text-slate-700"><CheckCircle2 className="shrink-0 text-forest" size={19}/>{x}</li>)}</ul></div>
-    </div></section>
-
-    {/* 4. Services Grid — First Group */}
-    <section id="services" className="section-space bg-white"><div className="container-shell"><p className="eyebrow text-forest">Cleaning services</p><h2 className="mt-3 max-w-3xl text-3xl font-black text-ink sm:text-4xl">Carpet and floor cleaning services for Idaho properties.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-600">Choose the service that matches your home or commercial property. Each service page explains the specific cleaning need and what information helps with an estimate.</p><ServiceCards items={firstServices}/></div></section>
-
-    {/* 5. Services Grid — Additional Services */}
-    <section className="section-space bg-sand"><div className="container-shell"><p className="eyebrow text-forest">More ways to care for your space</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">More ways to care for carpets, furniture and floors.</h2><ServiceCards items={moreServices}/></div></section>
+    {/* 3. Our Services — Full service overview */}
+    <section id="services" className="section-space bg-white">
+      <div className="container-shell">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
+          <div>
+            <p className="eyebrow text-forest">Our Services</p>
+            <h2 className="mt-3 max-w-3xl text-3xl font-black text-ink sm:text-4xl">Carpet Cleaning and Floor Care Services Across Idaho</h2>
+            <p className="mt-5 leading-8 text-slate-600">Idaho Carpet Care offers a range of cleaning services for homeowners and businesses looking to care for the surfaces they use every day. Carpets, area rugs, upholstered furniture, tile, grout, natural stone and hardwood each have different materials and care requirements. Choosing a service that matches the surface and its condition is an important first step toward planning the work.</p>
+            <p className="mt-4 leading-8 text-slate-600">From everyday foot traffic and tracked-in soil to spills, pet-related stains and household buildup, cleaning needs can vary from one property to another. Share the type of surface, approximate size, visible concerns and your Idaho city or ZIP code. This helps the team understand the project, discuss an appropriate service and confirm whether your location is currently covered.</p>
+            <p className="mt-4 leading-8 text-slate-600">Explore the service options below to learn more about residential and commercial carpet cleaning, rug and upholstery care, pet stain and odor treatment, hard-surface cleaning and protective treatments. Each dedicated service page provides more detail about the specific service and the information that can help when requesting an estimate.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#estimate" className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-6 py-3 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></a>
+              <a href="#service-areas" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 px-6 py-3 font-bold text-ink">Check Service Areas</a>
+            </div>
+          </div>
+          <div className="overflow-hidden rounded-[26px] bg-sand p-3">
+            <img src="/brand/Colorful%20Idaho%20Carpet%20Care%20Van%20Wrap.png" alt="Idaho Carpet Care branded service van" className="h-auto w-full rounded-[20px] object-contain"/>
+          </div>
+        </div>
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-slate-200 pt-9 sm:flex-row sm:items-end">
+          <div><p className="eyebrow text-forest">Cleaning options</p><h3 className="mt-3 text-2xl font-black text-ink sm:text-3xl">Explore Our Carpet, Rug and Floor Cleaning Services</h3></div>
+          <p className="max-w-xl text-sm leading-7 text-slate-600">Select a service to see its dedicated page, understand the cleaning category and prepare the details needed for an estimate.</p>
+        </div>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {proposedServices.map(service=><article key={service.slug} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22}/></div>
+            <h3 className="text-lg font-extrabold leading-snug text-ink">{service.title}</h3>
+            <p className="mt-3 min-h-[96px] text-sm leading-6 text-slate-600">{service.description}</p>
+            <Link href={`/${service.slug}/`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest group-hover:gap-3">Explore service <ArrowRight size={16}/></Link>
+          </article>)}
+        </div>
+        <p className="mt-8 text-xs leading-6 text-slate-500">Service availability and suitability can depend on the property location, surface material and condition. Confirm the service details with Idaho Carpet Care before scheduling.</p>
+      </div>
+    </section>
 
     {/* 6. Neighborhood Favorite / Review Highlights */}
     <section id="reviews" className="section-space bg-white"><div className="container-shell grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
