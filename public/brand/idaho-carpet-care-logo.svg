@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+<title id="title">Idaho Carpet Care logo</title><desc id="desc">Idaho Carpet Care wordmark with Idaho outline, snowy mountains, evergreen trees, a carpet-cleaning wand, and teal and gold accents.</desc>
+<defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe45c"/><stop offset="1" stop-color="#f4a900"/></linearGradient><linearGradient id="teal" x2="1" y2="1"><stop stop-color="#16d2dc"/><stop offset="1" stop-color="#087eaa"/></linearGradient></defs>
+<g stroke="#08243b" stroke-width="12" stroke-linejoin="round"><path fill="#0b3151" d="M35 34h85l-3 62 33 27-12 45 23 27-22 33 6 48-36 16-30-12-36 17-20-27 19-45-13-33 18-42-20-37z"/><path fill="#176f8f" d="M95 198 235 57l75 78 78-104 110 167z"/><path fill="#fff" stroke="none" d="m205 88 30-31 32 34-30-10-18 17zm117-8 66-57 62 82-61-27-37 20z"/><path fill="#138a52" stroke="none" d="M116 211l-18-48-18 48h12l-18 32h48l-18-32zm61 0-18-48-18 48h12l-18 32h48l-18-32z"/></g>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="900"><text x="220" y="160" font-size="106" fill="url(#gold)" stroke="#08243b" stroke-width="13" paint-order="stroke">IDAHO</text><text x="215" y="252" font-size="82" font-style="italic" fill="#fff" stroke="#08243b" stroke-width="14" paint-order="stroke">Carpet Care</text></g>
+<path d="M210 277 Q430 320 675 266" fill="none" stroke="url(#teal)" stroke-width="15" stroke-linecap="round"/>
+<g transform="translate(705 30) rotate(23)" stroke="#08243b" stroke-width="10" stroke-linejoin="round"><path d="M40 0h28v150H40z" fill="#cbd5e1"/><path d="M5 145h100l18 47H-12z" fill="#e5edf4"/><path d="M12 175h87" stroke="#16c6d2" stroke-width="8"/></g>
+<g fill="#ffc52f"><path d="m600 35 8 18 20 2-15 13 4 20-17-10-17 10 4-20-15-13 20-2z"/><path d="m655 45 6 13 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z"/></g>
+</svg>
