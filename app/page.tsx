@@ -89,7 +89,7 @@ export default function HomePage() {
                 <p className="text-xs font-extrabold uppercase tracking-[.15em] text-slate-400">0{index + 1}</p>
                 <h3 className="mt-2 text-lg font-extrabold leading-snug text-ink">{service.title}</h3>
                 <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-600">{service.description}</p>
-                <a href={`/services/${service.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest transition group-hover:gap-3">Explore service <ArrowRight size={16} /></a>
+                <a href={`/${service.slug}/`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest transition group-hover:gap-3">Explore service <ArrowRight size={16} /></a>
               </article>
             ))}
           </div>
