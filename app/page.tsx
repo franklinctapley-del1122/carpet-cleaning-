@@ -30,17 +30,35 @@ function ServiceCards({ items }: { items: readonly ServiceItem[] }) {
 
 export default function HomePage() {
   return <main>
-    <div className="bg-[#102d24] text-white"><div className="container-shell flex min-h-10 items-center justify-between gap-3 text-xs sm:text-sm"><p className="font-medium text-white/85">Carpet, rug, upholstery and floor-care services in Idaho</p><a href="#estimate" className="font-bold text-[#f8bd69]">Request an estimate <ArrowRight size={14} className="inline"/></a></div></div>
-
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
-      <div className="container-shell flex min-h-[104px] items-center justify-between gap-4 py-3">
-        <Link href="/" aria-label="Idaho Carpet Care home" className="block shrink-0">
-          <img src="/brand/idaho-carpet-care-van-wrap.png" alt="Idaho Carpet Care colorful full van-wrap brand artwork" className="h-auto w-[190px] object-contain sm:w-[245px] lg:w-[285px]"/>
+    <div className="bg-[#267f80] text-white">
+      <div className="container-shell flex min-h-[54px] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2 text-xs sm:text-sm">
+        <div className="flex items-center gap-4 text-white/90"><span className="font-black tracking-wide">IDAHO CARPET CARE</span><span className="hidden h-5 w-px bg-white/40 sm:block"/><span className="hidden sm:inline">Carpet • Area Rugs • Upholstery • Tile & Grout</span></div>
+        <div className="flex items-center gap-3 sm:gap-5"><span className="font-semibold">Cleaning comfort across Idaho</span><span className="hidden h-5 w-px bg-white/40 md:block"/><a href="#estimate" className="font-extrabold text-white underline decoration-white/50 underline-offset-4">Request an Estimate</a></div>
+      </div>
+    </div>
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101313] text-white shadow-xl">
+      <div className="container-shell grid min-h-[154px] grid-cols-[minmax(145px,245px)_1fr_auto] items-center gap-5 py-4 lg:gap-8">
+        <Link href="/" aria-label="Idaho Carpet Care home" className="block min-w-0">
+          <img src="/brand/idaho-carpet-care-van-wrap.png" alt="Idaho Carpet Care full branded van artwork" className="h-auto max-h-[118px] w-full object-contain"/>
         </Link>
-        <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-600 xl:flex">
-          <a href="#services">Services</a><a href="#why-us">About Us</a><a href="#reviews">Reviews</a><a href="#service-areas">Areas We Serve</a><a href="#faqs">FAQs</a>
+        <nav className="flex min-w-0 items-center justify-center gap-5 text-sm font-bold text-white/90 lg:gap-7">
+          <a href="#" className="hidden transition hover:text-[#55c4c2] md:inline">Home</a>
+          <div className="group relative py-5">
+            <a href="#services" className="inline-flex items-center gap-1.5 transition hover:text-[#55c4c2]">Services <ChevronDown size={15}/></a>
+            <div className="invisible absolute left-1/2 top-full z-50 w-[min(820px,88vw)] -translate-x-1/2 translate-y-2 rounded-sm bg-white p-6 text-[#252a2a] opacity-0 shadow-2xl transition duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                {proposedServices.map(service=><Link key={service.slug} href={`/${service.slug}/`} className="rounded px-2 py-2 text-sm font-bold leading-6 hover:bg-[#eaf5f3] hover:text-[#176d6b]">{service.title}</Link>)}
+              </div>
+            </div>
+          </div>
+          <a href="#service-areas" className="hidden transition hover:text-[#55c4c2] sm:inline">Areas We Serve</a>
+          <a href="#why-us" className="hidden transition hover:text-[#55c4c2] lg:inline">About Us</a>
+          <a href="#estimate" className="hidden transition hover:text-[#55c4c2] xl:inline">Contact Us</a>
         </nav>
-        <a href="#estimate" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f4a340] px-4 py-3 text-xs font-extrabold text-[#1d2b24] sm:px-5 sm:text-sm">Free Estimate <ArrowRight size={15}/></a>
+        <div className="flex flex-col items-stretch gap-2">
+          <a href="#estimate" className="whitespace-nowrap rounded-md bg-[#267f80] px-5 py-3 text-center text-xs font-black tracking-wide transition hover:bg-[#31999a] sm:text-sm">BOOK NOW</a>
+          <a href="#estimate" className="whitespace-nowrap rounded-md bg-[#267f80] px-5 py-3 text-center text-xs font-black tracking-wide transition hover:bg-[#31999a] sm:text-sm">FREE ESTIMATE</a>
+        </div>
       </div>
     </header>
 
