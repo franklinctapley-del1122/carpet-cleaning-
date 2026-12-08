@@ -1,21 +1,31 @@
 import type { MetadataRoute } from "next";
-import { proposedServices } from "@/lib/site";
+import { proposedServices, serviceCities } from "@/lib/site";
 
 const baseUrl = "https://idahocarpetcare.com";
 
-// Keep the initial sitemap focused on core pages with substantive service content.
-// City and service-city landing pages stay out until their coverage and unique local proof are verified.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: baseUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+  const corePages: MetadataRoute.Sitemap = [
+    { url: baseUrl, changeFrequency: "monthly", priority: 1 },
     ...proposedServices.map((service) => ({
       url: `${baseUrl}/${service.slug}/`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
   ];
+
+  const cityPages: MetadataRoute.Sitemap = serviceCities.map((city) => ({
+    url: `${baseUrl}/carpet-cleaning-${city.slug}-id/`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const serviceCityPages: MetadataRoute.Sitemap = proposedServices.flatMap((service) =>
+    serviceCities.map((city) => ({
+      url: `${baseUrl}/${service.slug}-${city.slug}-id/`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    }))
+  );
+
+  return [...corePages, ...cityPages, ...serviceCityPages];
 }
