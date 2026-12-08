@@ -4,7 +4,7 @@ export const siteConfig = {
   shortName: "Idaho Carpet Care",
   phone: "",
   email: "",
-  domain: "", // Set after the domain is purchased and connected.
+  domain: "https://idahocarpetcare.com",
   plannedDomain: "https://idahocarpetcare.com",
   serviceArea: "Idaho",
   estimateUrl: "#estimate",
