@@ -168,3 +168,23 @@ Implementation guardrails:
 5. Complete conversion and referral-source tracking.
 6. Run the 110-point audit, mark each item with evidence/status, then test mobile, links, forms, schema, robots, sitemap and production deployment.
 7. Start monthly Google/Bing and ChatGPT prompt/referral monitoring.
+
+## F. Homepage copywriting implementation — 2026-12-08
+
+The competitor's supplied Steamer Pros homepage text was treated as a structural and topic reference only. No competitor wording, San Jose/California location claims, review text, ratings, review totals, awards, years of experience, staff names, licence/insurance claims, guarantees, phone number, hours or service-area claims were transferred to Idaho Carpet Care.
+
+Completed original copy updates in:
+- `app/page.tsx`: homepage hero, trust/recognition, approach, service introductions, review/award disclaimers, commercial section, company introduction, gallery, FAQs, service-area explanation, estimate CTA and footer description.
+- `lib/site.ts`: descriptions for all eight confirmed service cards.
+- `app/layout.tsx`: homepage title and meta description focused on Idaho carpet and floor-care search intent.
+
+Local SEO and content-brief application:
+- Use Idaho carpet-cleaning and service-category language naturally in the title, H1, opening copy, service descriptions and FAQs.
+- Ask for city and ZIP code to qualify coverage rather than claiming all-Idaho service.
+- Make each service page the next click from the relevant card and dropdown.
+- Answer practical decision questions (coverage, service scope, pet stains/odours, commercial properties, pricing factors, estimate process and drying time).
+- Keep review, awards, team, credentials, hours, contact and map claims unpublished until verified.
+- The estimate form remains a non-submitting preview until a real form destination is configured.
+- The exact service-area city/ZIP list and genuine local proof are still required before city-specific copy can be written or published.
+
+Deployment: commits are on `main`; Vercel deployment for the latest metadata commit was queued at the time of this update. Do not mark the copy as live until deployment succeeds and the production page is checked.
