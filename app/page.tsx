@@ -3,14 +3,14 @@ import { ArrowRight, CheckCircle2, ChevronDown, MapPin, Sparkles, Star, ShieldCh
 import { proposedServices, siteConfig } from "@/lib/site";
 
 const faqs = [
-  { q: "What areas of Idaho do you serve?", a: "Service coverage is being confirmed. Share your city or ZIP code with your estimate request so the team can confirm availability before you book." },
-  { q: "What types of carpet cleaning do you offer?", a: "The service list includes residential and commercial carpet cleaning, upholstery, area rugs, pet stain and odor treatment, tile and grout, hardwood floor care and carpet protection. Confirm availability for your specific project." },
-  { q: "Can you remove pet stains and odors?", a: "Pet stain and odor treatment is listed as a service. Results depend on the material, the type of contamination and how deeply it has reached the carpet or underlay. Share details before an estimate is prepared." },
-  { q: "Do you clean area rugs and upholstery?", a: "Area rug and upholstery cleaning are listed service categories. The appropriate method depends on the fabric, construction, care label and condition." },
-  { q: "Do you provide commercial carpet cleaning?", a: "Commercial carpet cleaning is one of the listed services. Share the property type, approximate area and preferred timing so the team can confirm scope and availability." },
-  { q: "How much does carpet cleaning cost?", a: "Pricing has not yet been confirmed for publication. An accurate estimate may depend on the areas being cleaned, measurements, material, condition, stains and access." },
-  { q: "How do I request an estimate?", a: "Use the estimate request section and include your name, phone, ZIP code, service type and project details. The request form still needs a live submission destination before launch." },
-  { q: "How should I prepare for a cleaning appointment?", a: "Preparation depends on the service and the items being cleaned. Confirm furniture movement, access, pets, parking and any special care instructions when your appointment is arranged." },
+  { q: "Which Idaho cities and ZIP codes do you serve?", a: "The business is confirming its exact Idaho service radius. Include your city and ZIP code when requesting an estimate so availability can be checked before an appointment is discussed." },
+  { q: "What carpet cleaning services are available?", a: "The confirmed service list includes residential carpet cleaning, commercial carpet cleaning, upholstery cleaning, area rug cleaning, pet stain and odor treatment, tile and grout cleaning, hardwood floor cleaning and carpet protection. Ask about your specific surface and location when requesting an estimate." },
+  { q: "Can carpet cleaning remove pet stains and odors?", a: "Pet stain and odor treatment is an available service category. Results depend on the carpet fibre, stain type, age and whether contamination has reached the backing or pad. Describe the issue and any previous treatment so the appropriate approach can be discussed." },
+  { q: "Do you clean area rugs and upholstered furniture?", a: "Yes, area rug cleaning and upholstery cleaning are included in the service list. Cleaning methods depend on the fibre, construction, care instructions, colour stability and current condition of each item." },
+  { q: "Do you offer commercial carpet cleaning?", a: "Commercial carpet cleaning is included in the confirmed services. Businesses should share the property type, city, approximate carpeted area, traffic levels and preferred timing so the scope and local availability can be reviewed." },
+  { q: "How much does carpet cleaning cost in Idaho?", a: "Published prices have not yet been confirmed. An estimate may depend on the number and size of rooms, carpet condition, material, spots or odours, access and the location. Share these details to help the team assess the job." },
+  { q: "How do I request a carpet cleaning estimate?", a: "Provide your name, phone number, city and ZIP code, the service you need and a short description of the property. The website form is still awaiting its live submission integration, so use the confirmed business contact method once it is published." },
+  { q: "How long will carpets take to dry?", a: "Drying time varies with the carpet material, cleaning method, humidity, airflow and room conditions. A specific drying-time promise has not been confirmed; ask the technician what to expect for your carpet and property." },
 ];
 
 const firstServices = proposedServices.slice(0, 4);
