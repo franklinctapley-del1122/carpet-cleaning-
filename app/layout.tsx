@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://idahocarpetcare.com"),
+  alternates: { canonical: "/" },
   title: {
     default: "Idaho Carpet Care | Carpet & Floor Cleaning Services in Idaho",
     template: "%s | Idaho Carpet Care",
