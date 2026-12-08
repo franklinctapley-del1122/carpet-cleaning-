@@ -15,9 +15,9 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "What areas do you serve in Idaho?", a: "Our planned service-area structure covers selected Idaho communities. The final service list will be published after local coverage is confirmed." },
+  { q: "What areas do you serve in Idaho?", a: "We are focused on Idaho. Contact Idaho Carpet Care to confirm whether your community is currently covered." },
   { q: "How do I get a carpet-cleaning estimate?", a: "Use the estimate form and share your contact details, ZIP code and the service you need. The form is a front-end starting point; a booking or CRM integration must be connected before launch." },
-  { q: "Which cleaning services are available?", a: "The service categories shown here are proposed from the project reference. Actual availability must be confirmed by the business before these pages go live." },
+  { q: "Which cleaning services are available?", a: "Idaho Carpet Care offers eight service categories. Contact the business to confirm the right option for your surfaces and project." },
   { q: "How soon can I book?", a: "Scheduling depends on the business’s confirmed service area and availability. Contact details and scheduling rules will be added once provided." },
 ];
 
@@ -81,7 +81,7 @@ export default function HomePage() {
 
       <section id="services" className="section-space bg-sand">
         <div className="container-shell">
-          <div className="mx-auto max-w-2xl text-center"><p className="eyebrow text-forest">Explore our services</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-4xl">Care options for the spaces that matter.</h2><p className="mt-4 leading-7 text-slate-600">Choose a service category to learn more. These are proposed categories and will be finalized against the business’s actual service offering.</p></div>
+          <div className="mx-auto max-w-2xl text-center"><p className="eyebrow text-forest">Explore our services</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-4xl">Care options for the spaces that matter.</h2><p className="mt-4 leading-7 text-slate-600">Explore the eight cleaning services offered by Idaho Carpet Care.</p></div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {proposedServices.map((service, index) => (
               <article key={service.slug} className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#b7d8c9] hover:shadow-soft">
@@ -89,7 +89,7 @@ export default function HomePage() {
                 <p className="text-xs font-extrabold uppercase tracking-[.15em] text-slate-400">0{index + 1}</p>
                 <h3 className="mt-2 text-lg font-extrabold leading-snug text-ink">{service.title}</h3>
                 <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-600">{service.description}</p>
-                <a href="#estimate" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest transition group-hover:gap-3">Ask about this service <ArrowRight size={16} /></a>
+                <a href={`/services/${service.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest transition group-hover:gap-3">Explore service <ArrowRight size={16} /></a>
               </article>
             ))}
           </div>
@@ -122,7 +122,7 @@ export default function HomePage() {
           <form className="rounded-[28px] border border-slate-200 bg-sand p-6 sm:p-9" action="#" method="get">
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="text-sm font-bold text-ink">Your name<input required name="name" placeholder="Full name" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
-              <label className="text-sm font-bold text-ink">Phone number<input required name="phone" type="tel" placeholder="(208) 555-0123" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
+              <label className="text-sm font-bold text-ink">Phone number<input required name="phone" type="tel" placeholder="Your phone number" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
               <label className="text-sm font-bold text-ink">ZIP code<input required name="zip" inputMode="numeric" placeholder="Your ZIP code" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
               <label className="text-sm font-bold text-ink">Service needed<select name="service" defaultValue="" required className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10"><option value="" disabled>Select a service</option>{proposedServices.map((service) => <option key={service.slug} value={service.slug}>{service.title}</option>)}</select></label>
             </div>
