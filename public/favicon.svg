@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>Idaho Carpet Care favicon</title><desc>Blue and gold square icon with Idaho mountains, evergreen trees, and a carpet-cleaning wand.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d4268"/><stop offset="1" stop-color="#061d35"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffe45c"/><stop offset="1" stop-color="#f4a900"/></linearGradient></defs>
+<rect x="3" y="3" width="122" height="122" rx="25" fill="url(#bg)" stroke="#f9c52d" stroke-width="6"/>
+<path d="M17 58 48 22l17 18 15-22 32 40z" fill="#0b7299" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="m42 30 7-8 9 11-9-3zm32-3 6-9 10 12-10-4z" fill="#fff"/>
+<path d="M23 74 34 48l11 26zm18 0 12-31 12 31zm43 0 11-27 12 27z" fill="#15964f"/>
+<path d="M15 77 25 70l-4 16h9L17 99 20 85h-8z" fill="#fff" stroke="#0b2945" stroke-width="2"/>
+<text x="64" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="900" fill="url(#g)" stroke="#071b30" stroke-width="3" paint-order="stroke">ID</text>
+<path d="M27 103q38-14 76 0" fill="none" stroke="#15c8d5" stroke-width="6" stroke-linecap="round"/>
+</svg>
