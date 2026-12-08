@@ -1,157 +1,113 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ChevronDown, Clock3, MapPin, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, MapPin, Sparkles, Star, ShieldCheck, Building2, Image as ImageIcon, Instagram, Facebook } from "lucide-react";
 import { proposedServices, siteConfig } from "@/lib/site";
 
-const benefits = [
-  "Clear recommendations before work begins",
-  "A service plan based on your space and needs",
-  "Straightforward estimate request process",
-];
-
-const steps = [
-  { number: "01", title: "Tell us what needs cleaning", body: "Share the rooms, flooring or furniture you want help with." },
-  { number: "02", title: "Get a clear estimate", body: "We’ll confirm the details needed to prepare an accurate estimate." },
-  { number: "03", title: "Choose a convenient time", body: "Once service availability is confirmed, arrange a time that works for you." },
-];
-
 const faqs = [
-  { q: "What areas do you serve in Idaho?", a: "We are focused on Idaho. Contact Idaho Carpet Care to confirm whether your community is currently covered." },
-  { q: "How do I get a carpet-cleaning estimate?", a: "Use the estimate form and share your contact details, ZIP code and the service you need. The form is a front-end starting point; a booking or CRM integration must be connected before launch." },
-  { q: "Which cleaning services are available?", a: "Idaho Carpet Care offers eight service categories. Contact the business to confirm the right option for your surfaces and project." },
-  { q: "How soon can I book?", a: "Scheduling depends on the business’s confirmed service area and availability. Contact details and scheduling rules will be added once provided." },
+  { q: "What areas of Idaho do you serve?", a: "Service coverage is being confirmed. Share your city or ZIP code with your estimate request so the team can confirm availability before you book." },
+  { q: "What types of carpet cleaning do you offer?", a: "The service list includes residential and commercial carpet cleaning, upholstery, area rugs, pet stain and odor treatment, tile and grout, hardwood floor care and carpet protection. Confirm availability for your specific project." },
+  { q: "Can you remove pet stains and odors?", a: "Pet stain and odor treatment is listed as a service. Results depend on the material, the type of contamination and how deeply it has reached the carpet or underlay. Share details before an estimate is prepared." },
+  { q: "Do you clean area rugs and upholstery?", a: "Area rug and upholstery cleaning are listed service categories. The appropriate method depends on the fabric, construction, care label and condition." },
+  { q: "Do you provide commercial carpet cleaning?", a: "Commercial carpet cleaning is one of the listed services. Share the property type, approximate area and preferred timing so the team can confirm scope and availability." },
+  { q: "How much does carpet cleaning cost?", a: "Pricing has not yet been confirmed for publication. An accurate estimate may depend on the areas being cleaned, measurements, material, condition, stains and access." },
+  { q: "How do I request an estimate?", a: "Use the estimate request section and include your name, phone, ZIP code, service type and project details. The request form still needs a live submission destination before launch." },
+  { q: "How should I prepare for a cleaning appointment?", a: "Preparation depends on the service and the items being cleaned. Confirm furniture movement, access, pets, parking and any special care instructions when your appointment is arranged." },
 ];
+
+const firstServices = proposedServices.slice(0, 4);
+const moreServices = proposedServices.slice(4);
+
+function ServiceCards({ items }: { items: typeof proposedServices }) {
+  return <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{items.map((service, index) => (
+    <article key={service.slug} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+      <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22}/></div>
+      <h3 className="text-lg font-extrabold leading-snug text-ink">{service.title}</h3>
+      <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-600">{service.description}</p>
+      <Link href={`/${service.slug}/`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest group-hover:gap-3">Explore service <ArrowRight size={16}/></Link>
+    </article>
+  ) )}</div>;
+}
 
 export default function HomePage() {
-  return (
-    <main>
-      <div className="bg-[#102d24] text-white">
-        <div className="container-shell flex min-h-10 items-center justify-between gap-3 text-xs sm:text-sm">
-          <p className="font-medium text-white/85">Carpet care information for Idaho homes and businesses</p>
-          <a href="#estimate" className="hidden items-center gap-1 font-bold text-[#f8bd69] sm:flex">Request an estimate <ArrowRight size={14} /></a>
-        </div>
+  return <main>
+    <div className="bg-[#102d24] text-white"><div className="container-shell flex min-h-10 items-center justify-between gap-3 text-xs sm:text-sm"><p className="font-medium text-white/85">Carpet, rug, upholstery and floor-care services in Idaho</p><a href="#estimate" className="font-bold text-[#f8bd69]">Request an estimate <ArrowRight size={14} className="inline"/></a></div></div>
+
+    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
+      <div className="container-shell flex min-h-[104px] items-center justify-between gap-4 py-3">
+        <Link href="/" aria-label="Idaho Carpet Care home" className="block shrink-0">
+          <img src="/brand/idaho-carpet-care-van-wrap.png" alt="Idaho Carpet Care colorful full van-wrap brand artwork" className="h-auto w-[190px] object-contain sm:w-[245px] lg:w-[285px]"/>
+        </Link>
+        <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-600 xl:flex">
+          <a href="#services">Services</a><a href="#why-us">About Us</a><a href="#reviews">Reviews</a><a href="#service-areas">Areas We Serve</a><a href="#faqs">FAQs</a>
+        </nav>
+        <a href="#estimate" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f4a340] px-4 py-3 text-xs font-extrabold text-[#1d2b24] sm:px-5 sm:text-sm">Free Estimate <ArrowRight size={15}/></a>
       </div>
+    </header>
 
-      <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
-        <div className="container-shell flex h-[76px] items-center justify-between gap-5">
-          <Link href="/" className="flex items-center gap-3" aria-label="Idaho Carpet Care home">
-            <img src="/brand/idaho-carpet-care-logo.svg" alt="Idaho Carpet Care logo featuring Idaho mountains, evergreen trees, and a carpet-cleaning wand" className="h-14 w-auto max-w-[260px] object-contain" />
-          </Link>
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 lg:flex">
-            <a href="#services" className="transition hover:text-forest">Services</a>
-            <a href="#why-us" className="transition hover:text-forest">Why Choose Us</a>
-            <a href="#process" className="transition hover:text-forest">How It Works</a>
-            <a href="#faqs" className="transition hover:text-forest">FAQs</a>
-          </nav>
-          <a href="#estimate" className="inline-flex items-center gap-2 rounded-full bg-[#f4a340] px-5 py-3 text-sm font-extrabold text-[#1d2b24] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#f7b65f]">Free Estimate <ArrowRight size={16} /></a>
+    {/* 1. Homepage Hero */}
+    <section className="hero-grid overflow-hidden text-white">
+      <div className="container-shell grid min-h-[590px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="max-w-[650px]"><p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.14em]"><Sparkles size={14} className="text-[#ffc36f]"/> Idaho Carpet Care</p>
+          <h1 className="text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[62px]">Carpet Cleaning for Idaho Homes & Businesses</h1>
+          <p className="mt-6 max-w-[560px] text-lg leading-8 text-white/80">Explore carpet, area rug, upholstery and floor-care services. Tell us about your space, the surfaces that need attention and your location to start an estimate request.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row"><a href="#estimate" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#f4a340] px-7 font-extrabold text-[#1b2b24]">Get a Free Estimate <ArrowRight size={18}/></a><a href="#services" className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/35 px-7 font-bold">Explore Services</a></div>
+          <p className="mt-6 text-sm text-white/70">Share your ZIP code to confirm service availability.</p>
         </div>
-      </header>
+        <div className="rounded-[28px] bg-white/10 p-3 ring-1 ring-white/20"><img src="/brand/idaho-carpet-care-van-wrap.png" alt="Idaho Carpet Care branded turquoise service van with Idaho scenery and team illustration" className="w-full rounded-2xl object-contain"/></div>
+      </div>
+    </section>
 
-      <section className="hero-grid overflow-hidden text-white">
-        <div className="container-shell grid min-h-[610px] items-center gap-12 py-16 lg:grid-cols-[1.02fr_.98fr] lg:py-20">
-          <div className="max-w-[620px]">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.14em] text-white/90"><Sparkles size={14} className="text-[#ffc36f]" /> A fresher space starts here</div>
-            <h1 className="text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[62px]">A cleaner feel for the carpets you live on.</h1>
-            <p className="mt-6 max-w-[550px] text-lg leading-8 text-white/80">Explore carpet and floor-care options for Idaho homes and businesses. Tell us what needs attention and take the first step toward a tailored estimate.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#estimate" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#f4a340] px-7 font-extrabold text-[#1b2b24] shadow-lg transition hover:-translate-y-1 hover:bg-[#f7b65f]">Get a Free Estimate <ArrowRight size={18} /></a>
-              <a href="#services" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/35 px-7 font-bold text-white transition hover:bg-white/10">Explore Services</a>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-white/80">
-              <span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-[#ffc36f]" /> Clear next steps</span>
-              <span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-[#ffc36f]" /> Estimate-first approach</span>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="hero-photo min-h-[390px] rounded-[32px] shadow-2xl ring-1 ring-white/20 sm:min-h-[470px]" role="img" aria-label="Bright, comfortable living room with a clean area rug" />
-            <div className="absolute -bottom-5 left-4 max-w-[270px] rounded-2xl bg-white p-5 text-ink shadow-soft sm:-left-7">
-              <div className="mb-2 flex items-center gap-2 text-forest"><ShieldCheck size={19} /><span className="text-xs font-extrabold uppercase tracking-wider">A simple process</span></div>
-              <p className="text-lg font-extrabold leading-snug">Tell us what you need. We’ll help with the next step.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+    {/* 2. Awards / Recognition Introduction */}
+    <section className="section-space bg-white" id="recognition"><div className="container-shell grid items-center gap-8 md:grid-cols-[.8fr_1.2fr]">
+      <div><p className="eyebrow text-forest">Recognition & standards</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Trust should be clear, genuine and verifiable.</h2></div>
+      <div className="rounded-2xl border border-slate-200 bg-sand p-7"><div className="flex items-start gap-4"><Star className="mt-1 text-forest" size={26}/><div><h3 className="text-xl font-extrabold text-ink">Awards and credentials</h3><p className="mt-2 leading-7 text-slate-600">Official awards, review totals, licences and certifications have not yet been supplied for verification. This section is reserved for genuine recognition and links to its original source; no competitor awards or ratings are being presented as Idaho Carpet Care claims.</p></div></div></div>
+    </div></section>
 
-      <section className="border-b border-slate-100 bg-white py-7">
-        <div className="container-shell grid gap-5 text-center sm:grid-cols-3 sm:text-left">
-          <div className="flex items-center justify-center gap-3 sm:justify-start"><span className="grid h-11 w-11 place-items-center rounded-xl bg-mint text-forest"><MapPin size={20} /></span><div><p className="font-extrabold text-ink">Idaho-focused</p><p className="text-sm text-slate-500">Local service areas to be confirmed</p></div></div>
-          <div className="flex items-center justify-center gap-3 sm:justify-start"><span className="grid h-11 w-11 place-items-center rounded-xl bg-mint text-forest"><Clock3 size={20} /></span><div><p className="font-extrabold text-ink">Simple estimate process</p><p className="text-sm text-slate-500">Share your needs in a few steps</p></div></div>
-          <div className="flex items-center justify-center gap-3 sm:justify-start"><span className="grid h-11 w-11 place-items-center rounded-xl bg-mint text-forest"><Phone size={20} /></span><div><p className="font-extrabold text-ink">Easy to get started</p><p className="text-sm text-slate-500">Send a request online</p></div></div>
-        </div>
-      </section>
+    {/* 3. Team / Why Choose Us */}
+    <section id="why-us" className="section-space bg-sand"><div className="container-shell grid items-center gap-12 lg:grid-cols-2">
+      <div className="rounded-[28px] bg-[#dcebe3] p-5"><div className="flex min-h-[330px] items-end rounded-[22px] bg-[linear-gradient(145deg,#c6e2d5,#f4e6cb)] p-7"><div className="max-w-sm rounded-2xl bg-white p-5 shadow-soft"><p className="eyebrow text-forest">A customer-first approach</p><p className="mt-2 text-2xl font-black text-ink">Helpful information before you book.</p></div></div></div>
+      <div><p className="eyebrow text-forest">Team & approach</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Know what to expect from the first conversation.</h2><p className="mt-5 leading-7 text-slate-600">Choosing a cleaning provider starts with understanding the service, the surface and the expected scope. Idaho Carpet Care’s website is organized to help customers compare service options and share the right details before an estimate is prepared.</p><ul className="mt-6 space-y-3">{["Clear service descriptions and next steps","Estimate details based on your space and needs","Service availability confirmed for your ZIP code"].map(x=><li key={x} className="flex gap-3 text-sm font-semibold text-slate-700"><CheckCircle2 className="shrink-0 text-forest" size={19}/>{x}</li>)}</ul></div>
+    </div></section>
 
-      <section id="services" className="section-space bg-sand">
-        <div className="container-shell">
-          <div className="mx-auto max-w-2xl text-center"><p className="eyebrow text-forest">Explore our services</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-4xl">Care options for the spaces that matter.</h2><p className="mt-4 leading-7 text-slate-600">Explore the eight cleaning services offered by Idaho Carpet Care.</p></div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {proposedServices.map((service, index) => (
-              <article key={service.slug} className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#b7d8c9] hover:shadow-soft">
-                <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22} /></div>
-                <p className="text-xs font-extrabold uppercase tracking-[.15em] text-slate-400">0{index + 1}</p>
-                <h3 className="mt-2 text-lg font-extrabold leading-snug text-ink">{service.title}</h3>
-                <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-600">{service.description}</p>
-                <a href={`/${service.slug}/`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest transition group-hover:gap-3">Explore service <ArrowRight size={16} /></a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+    {/* 4. Services Grid — First Group */}
+    <section id="services" className="section-space bg-white"><div className="container-shell"><p className="eyebrow text-forest">Cleaning services</p><h2 className="mt-3 max-w-3xl text-3xl font-black text-ink sm:text-4xl">Cleaning options for carpets, rugs and the surfaces around them.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-600">Explore the first group of dedicated service options. Select a service to learn more about its scope.</p><ServiceCards items={firstServices}/></div></section>
 
-      <section id="why-us" className="section-space bg-white">
-        <div className="container-shell grid items-center gap-14 lg:grid-cols-2">
-          <div className="relative">
-            <div className="min-h-[390px] rounded-[28px] bg-[linear-gradient(145deg,#dcebe3,#f3e9d8)] p-8 sm:min-h-[450px]">
-              <div className="flex h-full min-h-[320px] items-end rounded-[22px] bg-[linear-gradient(135deg,rgba(23,107,82,.12),rgba(20,37,31,.05))] p-7">
-                <div className="max-w-xs rounded-2xl bg-white p-5 shadow-soft"><p className="eyebrow text-forest">Customer-first approach</p><p className="mt-2 text-xl font-black leading-snug text-ink">Helpful answers before you book.</p></div>
-              </div>
-            </div>
-          </div>
-          <div><p className="eyebrow text-forest">Why start with us</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-4xl">Good service starts with clear communication.</h2><p className="mt-5 leading-7 text-slate-600">Choosing a cleaning service should feel straightforward. We’re building this experience around useful information, clear expectations and an easy way to ask about the right service for your space.</p><ul className="mt-7 space-y-4">{benefits.map((item) => <li key={item} className="flex gap-3 text-sm font-semibold text-slate-700"><CheckCircle2 className="mt-0.5 shrink-0 text-forest" size={19} />{item}</li>)}</ul><a href="#estimate" className="mt-8 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 font-bold text-white transition hover:bg-[#10563f]">Talk about your project <ArrowRight size={17} /></a></div>
-        </div>
-      </section>
+    {/* 5. Services Grid — Additional Services */}
+    <section className="section-space bg-sand"><div className="container-shell"><p className="eyebrow text-forest">More ways to care for your space</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Additional floor and fabric care services.</h2><ServiceCards items={moreServices}/></div></section>
 
-      <section id="process" className="section-space bg-mint">
-        <div className="container-shell">
-          <div className="mx-auto max-w-2xl text-center"><p className="eyebrow text-forest">How it works</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-4xl">Three simple steps to get started.</h2><p className="mt-4 leading-7 text-slate-600">A clear path from your first question to a service appointment.</p></div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">{steps.map((step) => <article key={step.number} className="rounded-2xl border border-[#d4e7dc] bg-white p-7"><p className="text-sm font-black tracking-widest text-forest">{step.number}</p><h3 className="mt-4 text-xl font-extrabold text-ink">{step.title}</h3><p className="mt-3 leading-7 text-slate-600">{step.body}</p></article>)}</div>
-        </div>
-      </section>
+    {/* 6. Neighborhood Favorite / Review Highlights */}
+    <section id="reviews" className="section-space bg-white"><div className="container-shell grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
+      <div><p className="eyebrow text-forest">Customer feedback</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Local recommendations matter.</h2><p className="mt-4 leading-7 text-slate-600">Customers should be able to verify feedback at its original source. Review profiles and approved testimonials have not yet been provided, so this page does not display invented review quotes, star ratings or review counts.</p></div>
+      <div className="rounded-[26px] border border-slate-200 bg-sand p-7"><div className="flex items-center gap-3"><Star className="text-forest" size={25}/><h3 className="text-xl font-extrabold text-ink">Review highlights</h3></div><p className="mt-3 leading-7 text-slate-600">This area is ready for genuine customer comments and a direct link to the verified review profile once supplied.</p><a href="#estimate" className="mt-5 inline-flex items-center gap-2 font-extrabold text-forest">Ask about a cleaning project <ArrowRight size={16}/></a></div>
+    </div></section>
 
-      <section id="estimate" className="section-space bg-white">
-        <div className="container-shell grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
-          <div><p className="eyebrow text-forest">Request an estimate</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-4xl">Tell us a little about your cleaning needs.</h2><p className="mt-5 leading-7 text-slate-600">Share the details below to prepare your estimate request. A secure form destination and business contact details must be connected before this form can receive submissions.</p><div className="mt-8 space-y-4 text-sm font-semibold text-slate-600"><p className="flex items-center gap-3"><MapPin className="text-forest" size={18} /> Idaho service areas — final coverage pending</p><p className="flex items-center gap-3"><ShieldCheck className="text-forest" size={18} /> No unverified ratings or guarantees displayed</p></div></div>
-          <form className="rounded-[28px] border border-slate-200 bg-sand p-6 sm:p-9" action="#" method="get">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="text-sm font-bold text-ink">Your name<input required name="name" placeholder="Full name" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
-              <label className="text-sm font-bold text-ink">Phone number<input required name="phone" type="tel" placeholder="Your phone number" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
-              <label className="text-sm font-bold text-ink">ZIP code<input required name="zip" inputMode="numeric" placeholder="Your ZIP code" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
-              <label className="text-sm font-bold text-ink">Service needed<select name="service" defaultValue="" required className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10"><option value="" disabled>Select a service</option>{proposedServices.map((service) => <option key={service.slug} value={service.slug}>{service.title}</option>)}</select></label>
-            </div>
-            <label className="mt-5 block text-sm font-bold text-ink">A few details (optional)<textarea name="details" rows={4} placeholder="Tell us about the rooms, stains or surfaces..." className="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-forest focus:ring-2 focus:ring-[#176b52]/10" /></label>
-            <button type="button" disabled className="mt-6 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white opacity-70">Form integration pending <ArrowRight size={17} /></button>
-            <p className="mt-3 text-center text-xs leading-5 text-slate-500">This preview form is not connected yet. We’ll activate it after the business contact and booking method are confirmed.</p>
-          </form>
-        </div>
-      </section>
+    {/* 7. Social Media Strip */}
+    <section className="bg-[#123d31] py-9 text-white"><div className="container-shell flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><div><p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#ffc36f]">Stay connected</p><h2 className="mt-2 text-2xl font-black">Follow Idaho Carpet Care</h2><p className="mt-1 text-sm text-white/70">Social profile links will be added when the official accounts are confirmed.</p></div><div className="flex gap-3"><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20"><Facebook size={19}/></span><span className="grid h-11 w-11 place-items-center rounded-full border border-white/20"><Instagram size={19}/></span></div></div></section>
 
-      <section id="faqs" className="section-space bg-sand">
-        <div className="container-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
-          <div><p className="eyebrow text-forest">FAQs</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink sm:text-4xl">A few helpful answers.</h2><p className="mt-4 leading-7 text-slate-600">Have another question? Use the estimate section to tell us what you need.</p></div>
-          <div className="space-y-3">{faqs.map((faq) => <details key={faq.q} className="group rounded-2xl border border-slate-200 bg-white p-5 open:border-[#b7d8c9]"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-extrabold text-ink">{faq.q}<ChevronDown className="shrink-0 text-forest transition group-open:rotate-180" size={19} /></summary><p className="mt-4 pr-8 text-sm leading-7 text-slate-600">{faq.a}</p></details>)}</div>
-        </div>
-      </section>
+    {/* 8. Awards & Customer Recommendations */}
+    <section className="section-space bg-sand"><div className="container-shell"><div className="mx-auto max-w-3xl text-center"><p className="eyebrow text-forest">Community recognition</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Recommendations backed by real sources.</h2><p className="mt-4 leading-7 text-slate-600">Nextdoor awards, neighborhood recommendations and customer endorsements will be shown here only after the business supplies verifiable profiles, award records or permission to publish the testimonial.</p></div><div className="mt-8 grid gap-4 md:grid-cols-3"><div className="rounded-2xl border border-slate-200 bg-white p-6"><ShieldCheck className="text-forest" size={25}/><h3 className="mt-3 font-extrabold text-ink">Verified credentials</h3><p className="mt-2 text-sm leading-6 text-slate-600">Display only credentials that can be checked.</p></div><div className="rounded-2xl border border-slate-200 bg-white p-6"><Star className="text-forest" size={25}/><h3 className="mt-3 font-extrabold text-ink">Genuine recommendations</h3><p className="mt-2 text-sm leading-6 text-slate-600">Use real customer feedback with permission.</p></div><div className="rounded-2xl border border-slate-200 bg-white p-6"><MapPin className="text-forest" size={25}/><h3 className="mt-3 font-extrabold text-ink">Local proof</h3><p className="mt-2 text-sm leading-6 text-slate-600">Connect community claims to the original source.</p></div></div></div></section>
 
-      <section className="bg-[#123d31] py-16 text-white">
-        <div className="container-shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="eyebrow text-[#ffc36f]">Ready when you are</p><h2 className="mt-3 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">Take the first step toward a fresher space.</h2></div><a href="#estimate" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24] transition hover:-translate-y-0.5 hover:bg-[#f7b65f]">Request a Free Estimate <ArrowRight size={18} /></a></div>
-      </section>
+    {/* 9. Commercial Carpet Cleaning */}
+    <section className="section-space bg-white"><div className="container-shell grid items-center gap-12 lg:grid-cols-2"><div className="min-h-[330px] rounded-[28px] bg-[linear-gradient(145deg,#d8e9e1,#c8dce6)] p-8"><div className="flex h-full min-h-[270px] items-end"><div className="rounded-2xl bg-white p-5 shadow-soft"><Building2 className="text-forest" size={28}/><p className="mt-2 font-extrabold text-ink">Commercial spaces</p></div></div></div><div><p className="eyebrow text-forest">For businesses</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Commercial carpet cleaning for workspaces and customer areas.</h2><p className="mt-5 leading-7 text-slate-600">Commercial carpet cleaning is a listed service for business properties. When requesting an estimate, include the type of facility, approximate carpeted area, areas of concern, access requirements and preferred service window so the scope can be reviewed.</p><a href="/commercial-carpet-cleaning/" className="mt-7 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 font-bold text-white">Commercial service details <ArrowRight size={17}/></a></div></div></section>
 
-      <footer className="bg-[#0d261f] py-12 text-white">
-        <div className="container-shell grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2"><div className="flex items-center gap-3"><img src="/brand/idaho-carpet-care-logo.svg" alt="Idaho Carpet Care logo with Idaho mountain scenery and carpet-cleaning wand" className="h-16 w-auto max-w-[260px] object-contain" /></div><p className="mt-5 max-w-sm text-sm leading-7 text-white/60">A clear, customer-friendly starting point for carpet and floor-care services across confirmed Idaho service areas.</p></div>
-          <div><p className="font-extrabold">Explore</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a href="#services" className="hover:text-white">Services</a><a href="#why-us" className="hover:text-white">Why Choose Us</a><a href="#process" className="hover:text-white">How It Works</a><a href="#faqs" className="hover:text-white">FAQs</a></div></div>
-          <div><p className="font-extrabold">Get started</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a href="#estimate" className="hover:text-white">Free Estimate</a><span>Business phone: to be added</span><span>Business email: to be added</span><span>Service area: Idaho (coverage pending)</span></div></div>
-        </div>
-        <div className="container-shell mt-10 border-t border-white/10 pt-6 text-xs text-white/40">© {new Date().getFullYear()} {siteConfig.name}. Business details and service availability pending confirmation.</div>
-      </footer>
-    </main>
-  );
+    {/* 10. Company Introduction */}
+    <section className="section-space bg-sand"><div className="container-shell grid gap-10 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow text-forest">About Idaho Carpet Care</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Your five-star clean starts with the right information.</h2></div><div><p className="text-lg leading-8 text-slate-700">Idaho Carpet Care brings together a focused range of carpet, rug, upholstery and floor-care service categories for Idaho customers. The goal of this website is to make service options easier to understand and estimate requests easier to prepare.</p><p className="mt-4 leading-7 text-slate-600">Company history, ownership details, years in business, operating address and service radius will be added after confirmation. We will not substitute competitor details or generic claims for the company’s real story.</p><a href="#estimate" className="mt-6 inline-flex items-center gap-2 font-extrabold text-forest">Tell us what needs cleaning <ArrowRight size={16}/></a></div></div></section>
+
+    {/* 11. Five-Star Results Gallery */}
+    <section className="section-space bg-white"><div className="container-shell"><div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="eyebrow text-forest">Project gallery</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Real cleaning work. Real results.</h2></div><p className="max-w-xl text-sm leading-6 text-slate-600">Original, authorized project photos and videos will be added as they become available. Stock imagery is not presented as completed Idaho Carpet Care work.</p></div><div className="mt-8 grid gap-4 sm:grid-cols-3"><div className="flex min-h-[190px] flex-col items-center justify-center rounded-2xl bg-sand p-6 text-center"><ImageIcon className="text-forest" size={30}/><p className="mt-3 font-bold text-ink">Carpet cleaning projects</p><p className="mt-1 text-xs text-slate-500">Project photos pending</p></div><div className="flex min-h-[190px] flex-col items-center justify-center rounded-2xl bg-sand p-6 text-center"><ImageIcon className="text-forest" size={30}/><p className="mt-3 font-bold text-ink">Upholstery & rug care</p><p className="mt-1 text-xs text-slate-500">Project photos pending</p></div><div className="flex min-h-[190px] flex-col items-center justify-center rounded-2xl bg-sand p-6 text-center"><ImageIcon className="text-forest" size={30}/><p className="mt-3 font-bold text-ink">Floor-care projects</p><p className="mt-1 text-xs text-slate-500">Project photos pending</p></div></div></div></section>
+
+    {/* 12. Carpet Cleaning FAQs */}
+    <section id="faqs" className="section-space bg-sand"><div className="container-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow text-forest">Carpet cleaning FAQs</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Answers before you request an estimate.</h2><p className="mt-4 leading-7 text-slate-600">These answers explain the information currently confirmed. Ask the team to verify project-specific details.</p></div><div className="space-y-3">{faqs.map(f=><details key={f.q} className="group rounded-2xl border border-slate-200 bg-white p-5 open:border-[#b7d8c9]"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-extrabold text-ink">{f.q}<ChevronDown className="shrink-0 text-forest transition group-open:rotate-180" size={19}/></summary><p className="mt-4 pr-8 text-sm leading-7 text-slate-600">{f.a}</p></details>)}</div></div></section>
+
+    {/* 13. Five-Star Transformations */}
+    <section className="section-space bg-white"><div className="container-shell"><div className="mx-auto max-w-3xl text-center"><p className="eyebrow text-forest">Before & after</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">See the difference through genuine transformations.</h2><p className="mt-4 leading-7 text-slate-600">Before-and-after comparisons will use photos from the same project, with customer permission and no misleading edits. The gallery is awaiting original project material.</p></div><div className="mt-8 grid gap-5 md:grid-cols-2"><div className="rounded-2xl border border-dashed border-slate-300 bg-sand p-8 text-center"><ImageIcon className="mx-auto text-forest" size={32}/><h3 className="mt-3 font-extrabold text-ink">Before photo</h3><p className="mt-1 text-sm text-slate-500">Awaiting authorized project image</p></div><div className="rounded-2xl border border-dashed border-slate-300 bg-sand p-8 text-center"><ImageIcon className="mx-auto text-forest" size={32}/><h3 className="mt-3 font-extrabold text-ink">After photo</h3><p className="mt-1 text-sm text-slate-500">Awaiting matching project image</p></div></div></div></section>
+
+    {/* 14. Service Areas / Map */}
+    <section id="service-areas" className="section-space bg-sand"><div className="container-shell grid gap-10 lg:grid-cols-2"><div><p className="eyebrow text-forest">Areas we serve</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Carpet care across confirmed Idaho service areas.</h2><p className="mt-5 leading-7 text-slate-600">The planned market is Idaho, but the exact towns, ZIP codes and travel radius have not yet been verified. Send your location before booking so availability can be confirmed.</p><div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5"><p className="font-extrabold text-ink">Check your location</p><p className="mt-2 text-sm leading-6 text-slate-600">Include your city and ZIP code in the estimate request. Only locations genuinely served will be added to the public service-area list.</p></div></div><div className="flex min-h-[300px] items-center justify-center rounded-[28px] border border-slate-200 bg-white p-8 text-center"><div><MapPin className="mx-auto text-forest" size={36}/><h3 className="mt-3 text-xl font-extrabold text-ink">Service-area map</h3><p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">An accurate map will be embedded after the business confirms its operating area. No unverified pin or address is shown.</p></div></div></div></section>
+
+    <section id="estimate" className="section-space bg-white"><div className="container-shell grid gap-10 lg:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow text-forest">Request an estimate</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Tell us about your cleaning project.</h2><p className="mt-4 leading-7 text-slate-600">Share your contact details, location and service needs. This preview form is not connected to a submission service yet, so it must be integrated and tested before launch.</p><p className="mt-5 text-sm text-slate-500">Business phone, email and hours will be published after confirmation.</p></div><form className="rounded-[28px] border border-slate-200 bg-sand p-6 sm:p-9" action="#" method="get"><div className="grid gap-5 sm:grid-cols-2"><label className="text-sm font-bold text-ink">Your name<input required name="name" placeholder="Full name" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal"/></label><label className="text-sm font-bold text-ink">Phone number<input required name="phone" type="tel" placeholder="Phone number" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal"/></label><label className="text-sm font-bold text-ink">City / ZIP code<input required name="location" placeholder="City and ZIP code" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal"/></label><label className="text-sm font-bold text-ink">Service needed<select name="service" required defaultValue="" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal"><option value="" disabled>Select a service</option>{proposedServices.map(s=><option key={s.slug} value={s.slug}>{s.title}</option>)}</select></label></div><label className="mt-5 block text-sm font-bold text-ink">Project details<textarea name="details" rows={4} placeholder="Rooms, surfaces, stains, approximate size and preferred timing" className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 font-normal"/></label><button type="button" disabled className="mt-6 w-full cursor-not-allowed rounded-full bg-forest px-6 py-4 font-extrabold text-white opacity-70">Estimate form integration pending</button><p className="mt-3 text-center text-xs text-slate-500">Preview only — submissions are not being sent.</p></form></div></section>
+
+    <section className="bg-[#123d31] py-16 text-white"><div className="container-shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="eyebrow text-[#ffc36f]">Ready to get started?</p><h2 className="mt-3 max-w-2xl text-3xl font-black sm:text-4xl">Tell us what needs cleaning and where you’re located.</h2></div><a href="#estimate" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></a></div></section>
+
+    <footer className="bg-[#0d261f] py-12 text-white"><div className="container-shell grid gap-10 sm:grid-cols-2 lg:grid-cols-4"><div className="sm:col-span-2"><img src="/brand/idaho-carpet-care-van-wrap.png" alt="Idaho Carpet Care full van-wrap artwork" className="w-[260px] max-w-full object-contain"/><p className="mt-5 max-w-sm text-sm leading-7 text-white/60">Carpet, rug, upholstery and floor-care service information for Idaho customers.</p></div><div><p className="font-extrabold">Explore</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a href="#services">Services</a><a href="#why-us">About Us</a><a href="#reviews">Reviews</a><a href="#service-areas">Areas We Serve</a><a href="#faqs">FAQs</a></div></div><div><p className="font-extrabold">Contact & estimates</p><div className="mt-4 flex flex-col gap-3 text-sm text-white/65"><a href="#estimate">Request an Estimate</a><span>Phone: awaiting confirmation</span><span>Email: awaiting confirmation</span><span>Hours: awaiting confirmation</span></div></div></div><div className="container-shell mt-10 border-t border-white/10 pt-6 text-xs text-white/40">© {new Date().getFullYear()} {siteConfig.name}. Service availability and business details are confirmed before booking.</div></footer>
+  </main>;
 }
