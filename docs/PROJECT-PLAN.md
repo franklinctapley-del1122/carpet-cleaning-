@@ -165,8 +165,7 @@ Final page inventory and internal-linking plan depend on the confirmed business 
 
 Before implementation, collect and confirm:
 - Final domain name.
-- Target US state.
-- Target cities and preferred service radius.
+- Confirm exact business service coverage across the 50 Idaho target locations and preferred service radius.
 - Business name and branding.
 - Business phone number, email, and address/service-area details.
 - Confirmed services offered in each location.
@@ -256,7 +255,7 @@ Confirm that each service is actually offered before publishing its card or crea
 ## 12. Latest planning status
 - Additional top-bar, navigation, hero, trust, service-card, about, reviews/awards, gallery, FAQ, service-area map, and footer references recorded.
 - Competitor trust metrics and credentials are explicitly marked as examples only, not claims for our business.
-- No implementation should begin for location-specific pages until the target state and cities are confirmed.
+- Location-specific page implementation may begin after local keyword validation, business coverage confirmation, and unique content planning for each target location.
 
 ## 13. Steamer Pros homepage content reference (user-confirmed)
 
