@@ -11,12 +11,12 @@ export const siteConfig = {
 };
 
 export const proposedServices = [
-  { title: "Residential Carpet Cleaning", slug: "residential-carpet-cleaning", description: "A refreshed feel for the rooms your household uses every day." },
-  { title: "Commercial Carpet Cleaning", slug: "commercial-carpet-cleaning", description: "Carpet care planned around the needs of your workplace." },
-  { title: "Upholstery Cleaning", slug: "upholstery-cleaning", description: "Care for the upholstered furniture that makes a space feel like home." },
-  { title: "Area Rug Cleaning", slug: "area-rug-cleaning", description: "Thoughtful cleaning for the rugs that bring a room together." },
-  { title: "Pet Stain & Odor Removal", slug: "pet-stain-odor-removal", description: "Targeted attention for common pet-related carpet concerns." },
-  { title: "Tile & Grout Cleaning", slug: "tile-grout-cleaning", description: "A deeper clean for hard surfaces and grout lines." },
-  { title: "Hardwood Floor Cleaning", slug: "hardwood-floor-cleaning", description: "Floor-care options for the surfaces in your home or business." },
-  { title: "Carpet Protection", slug: "carpet-protection", description: "Ask about options that help protect carpet after cleaning." },
+  { title: "Residential Carpet Cleaning", slug: "residential-carpet-cleaning", description: "Carpet cleaning for the rooms your household uses every day. Share your city, room count and carpet concerns for an estimate." },
+  { title: "Commercial Carpet Cleaning", slug: "commercial-carpet-cleaning", description: "Commercial carpet cleaning for offices and business properties. Share your floor area, traffic levels and preferred service window." },
+  { title: "Upholstery Cleaning", slug: "upholstery-cleaning", description: "Upholstery cleaning for fabric furniture, with the method selected according to material and care instructions." },
+  { title: "Area Rug Cleaning", slug: "area-rug-cleaning", description: "Area rug cleaning based on the rug fibre, construction, condition and care requirements." },
+  { title: "Pet Stain & Odor Removal", slug: "pet-stain-odor-removal", description: "Pet stain and odor treatment for carpet concerns. Results depend on stain age, fibre and how deeply contamination has travelled." },
+  { title: "Tile & Grout Cleaning", slug: "tile-grout-cleaning", description: "Tile and grout cleaning to address tracked-in soil and buildup on suitable hard surfaces." },
+  { title: "Hardwood Floor Cleaning", slug: "hardwood-floor-cleaning", description: "Hardwood floor cleaning options selected for the floor finish and manufacturer care guidance." },
+  { title: "Carpet Protection", slug: "carpet-protection", description: "Carpet protection options to discuss after cleaning, based on carpet type and product suitability." },
 ] as const;
