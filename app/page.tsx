@@ -199,11 +199,48 @@ export default function HomePage() {
     {/* 10. Company Introduction */}
     <section className="section-space bg-sand"><div className="container-shell grid gap-10 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow text-forest">About Idaho Carpet Care</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">A practical approach to cleaner carpets and cared-for floors.</h2></div><div><p className="text-lg leading-8 text-slate-700">Idaho Carpet Care brings together residential and commercial carpet cleaning with care options for area rugs, upholstery, pet-related stains and odours, tile and grout, hardwood floors and carpet protection. This website is designed to help Idaho customers identify the right service, understand what details affect an estimate and check whether their location is covered.</p><p className="mt-4 leading-7 text-slate-600">The company’s background, team details, operating address, service radius and contact information will be published after the owner confirms them. This keeps the website accurate and avoids borrowing another cleaner’s history or credentials.</p><a href="#estimate" className="mt-6 inline-flex items-center gap-2 font-extrabold text-forest">Tell us what needs cleaning <ArrowRight size={16}/></a></div></div></section>
 
-    {/* 11. Five-Star Results Gallery */}
-    <section className="section-space bg-white"><div className="container-shell"><div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="eyebrow text-forest">Project gallery</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">See the care behind each cleaning project.</h2></div><p className="max-w-xl text-sm leading-6 text-slate-600">This gallery is intended for original Idaho Carpet Care projects. Photos will be added with permission and labelled by the service shown; stock images will not be described as customer results.</p></div><div className="mt-8 grid gap-4 sm:grid-cols-3"><div className="flex min-h-[190px] flex-col items-center justify-center rounded-2xl bg-sand p-6 text-center"><ImageIcon className="text-forest" size={30}/><p className="mt-3 font-bold text-ink">Carpet cleaning projects</p><p className="mt-1 text-xs text-slate-500">Project photos pending</p></div><div className="flex min-h-[190px] flex-col items-center justify-center rounded-2xl bg-sand p-6 text-center"><ImageIcon className="text-forest" size={30}/><p className="mt-3 font-bold text-ink">Upholstery & rug care</p><p className="mt-1 text-xs text-slate-500">Project photos pending</p></div><div className="flex min-h-[190px] flex-col items-center justify-center rounded-2xl bg-sand p-6 text-center"><ImageIcon className="text-forest" size={30}/><p className="mt-3 font-bold text-ink">Floor-care projects</p><p className="mt-1 text-xs text-slate-500">Project photos pending</p></div></div></div></section>
+    {/* 11. Carpet & Floor-Care Results Gallery */}
+    <section id="results" className="section-space bg-white">
+      <div className="container-shell">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow text-forest">Carpet, upholstery & floor-care projects</p>
+          <h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">See Carpet Cleaning and Floor-Care Results</h2>
+          <p className="mt-4 leading-7 text-slate-600">A project gallery helps customers understand the types of surfaces and cleaning work a company handles. Idaho Carpet Care’s gallery will feature original project photos, with each image labelled by the service shown. Photos and customer permissions are still needed, so no stock images or another company’s results are presented as Idaho Carpet Care work.</p>
+        </div>
+        <div className="mt-9 grid gap-5 md:grid-cols-3">
+          {[
+            {title:"Carpet Cleaning Results",detail:"Residential and commercial carpet-care projects",kind:"Carpet projects"},
+            {title:"Upholstery & Leather Care",detail:"Fabric and leather furniture-care projects",kind:"Upholstery projects"},
+            {title:"Rug & Hard-Floor Care",detail:"Area rugs, tile, grout, stone and hardwood projects",kind:"Floor-care projects"}
+          ].map(item=><article key={item.title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex min-h-[210px] flex-col items-center justify-center bg-sand p-7 text-center"><ImageIcon className="text-forest" size={34}/><p className="mt-3 font-extrabold text-ink">{item.kind}</p><p className="mt-1 text-xs text-slate-500">Original project photos pending</p></div>
+            <div className="p-6"><h3 className="font-extrabold text-ink">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.detail}</p></div>
+          </article>)}
+        </div>
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl bg-sand p-6 text-center sm:flex-row sm:text-left">
+          <div><h3 className="font-extrabold text-ink">Want to discuss a cleaning project?</h3><p className="mt-1 text-sm leading-6 text-slate-600">Tell us about your carpet, rug, upholstery or floor-care needs.</p></div>
+          <a href="#estimate" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-forest px-6 py-3 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></a>
+        </div>
+        <p className="mt-5 text-center text-xs leading-6 text-slate-500">Customer ratings, five-star claims, project counts and video links will be added only when Idaho Carpet Care provides verified review profiles and original media.</p>
+      </div>
+    </section>
 
     {/* 12. Carpet Cleaning FAQs */}
-    <section id="faqs" className="section-space bg-sand"><div className="container-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow text-forest">Carpet cleaning FAQs</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Carpet cleaning questions, answered clearly.</h2><p className="mt-4 leading-7 text-slate-600">Use these answers as a starting point. Service availability, pricing and appointment details should be confirmed for your property before booking.</p></div><div className="space-y-3">{faqs.map(f=><details key={f.q} className="group rounded-2xl border border-slate-200 bg-white p-5 open:border-[#b7d8c9]"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-extrabold text-ink">{f.q}<ChevronDown className="shrink-0 text-forest transition group-open:rotate-180" size={19}/></summary><p className="mt-4 pr-8 text-sm leading-7 text-slate-600">{f.a}</p></details>)}</div></div></section>
+    <section id="faqs" className="section-space bg-sand">
+      <div className="container-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
+        <div>
+          <p className="eyebrow text-forest">Questions & answers</p>
+          <h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Questions & Answers About Carpet Cleaning Services</h2>
+          <p className="mt-4 leading-7 text-slate-600">Find straightforward answers to common questions about cleaning products, service options, estimates and carpet drying. Details can vary by material, property and cleaning method, so confirm the right information for your project before scheduling.</p>
+          <div className="mt-7 rounded-2xl bg-white p-6">
+            <h3 className="font-extrabold text-ink">Still have more questions?</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Share your question and a few details about the property, surface and location so the team can review your request.</p>
+            <a href="#estimate" className="mt-4 inline-flex items-center gap-2 font-extrabold text-forest">Ask about your project <ArrowRight size={16}/></a>
+          </div>
+        </div>
+        <div className="space-y-3">{faqs.map(f=><details key={f.q} className="group rounded-2xl border border-slate-200 bg-white p-5 open:border-[#b7d8c9]"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-extrabold text-ink">{f.q}<ChevronDown className="shrink-0 text-forest transition group-open:rotate-180" size={19}/></summary><p className="mt-4 pr-8 text-sm leading-7 text-slate-600">{f.a}</p></details>)}</div>
+      </div>
+    </section>
 
     {/* 13. Five-Star Transformations */}
     <section className="section-space bg-white"><div className="container-shell"><div className="mx-auto max-w-3xl text-center"><p className="eyebrow text-forest">Before & after</p><h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Before-and-after carpet and floor-care projects.</h2><p className="mt-4 leading-7 text-slate-600">Each comparison will use matching before-and-after photos from the same job, shared with permission and without misleading edits. Original project images are still needed for this gallery.</p></div><div className="mt-8 grid gap-5 md:grid-cols-2"><div className="rounded-2xl border border-dashed border-slate-300 bg-sand p-8 text-center"><ImageIcon className="mx-auto text-forest" size={32}/><h3 className="mt-3 font-extrabold text-ink">Before photo</h3><p className="mt-1 text-sm text-slate-500">Awaiting authorized project image</p></div><div className="rounded-2xl border border-dashed border-slate-300 bg-sand p-8 text-center"><ImageIcon className="mx-auto text-forest" size={32}/><h3 className="mt-3 font-extrabold text-ink">After photo</h3><p className="mt-1 text-sm text-slate-500">Awaiting matching project image</p></div></div></div></section>
