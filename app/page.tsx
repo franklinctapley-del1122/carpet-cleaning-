@@ -1,7 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronDown, MapPin, Sparkles, Star, ShieldCheck, Building2, Image as ImageIcon, Instagram, Facebook } from "lucide-react";
 import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
+
+export const metadata: Metadata = {
+  title: "Carpet Cleaning in Idaho | Idaho Carpet Care",
+  description: "Explore residential and commercial carpet cleaning, area rug, upholstery, pet stain, tile, grout and floor-care services from Idaho Carpet Care. Check availability and request an estimate.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Carpet Cleaning in Idaho | Idaho Carpet Care",
+    description: "Carpet and floor-care service information for Idaho homes and businesses. Check local availability and request an estimate.",
+    url: "https://idahocarpetcare.com/",
+    type: "website",
+  },
+};
 
 const faqs = [
   { q: "Which Idaho cities and ZIP codes do you serve?", a: "The business is confirming its exact Idaho service radius. Include your city and ZIP code when requesting an estimate so availability can be checked before an appointment is discussed." },
