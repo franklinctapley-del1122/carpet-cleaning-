@@ -14,8 +14,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = proposedServices.find((item) => item.slug === slug);
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
-  if (service) return { title: service.title, description: `${service.title} information from ${siteConfig.name}. Explore the service and ask about an estimate in Idaho.`, alternates: { canonical: `/${service.slug}/` } };
-  if (city) return { title: `Carpet Cleaning in ${city.name}, Idaho | ${siteConfig.name}`, description: `Learn about residential and commercial carpet cleaning, rug care and floor-care services in ${city.name}, Idaho. Contact ${siteConfig.name} to ask about local availability and an estimate.`, alternates: { canonical: `/${slug}/` } };
+  if (service) {
+    const descriptions: Record<string, string> = {
+      "residential-carpet-cleaning": "Explore residential carpet cleaning for Idaho homes. Share room sizes, carpet condition and stains to discuss a suitable cleaning plan and estimate.",
+      "area-rug-cleaning": "Learn about area rug cleaning in Idaho. Rug fibre, dyes, construction and condition help determine the right care approach.",
+      "pet-stain-odor-removal": "Ask about pet stain and odor treatment for Idaho carpets. Results depend on stain age, carpet fibres and whether the pad is affected.",
+      "carpet-protection": "Explore carpet and fibre protector options in Idaho. Product suitability depends on carpet material, condition and manufacturer guidance.",
+      "tile-grout-cleaning": "Explore tile and grout cleaning in Idaho. Tile type, grout condition and soil buildup help determine a suitable cleaning method.",
+      "natural-stone-cleaning": "Learn about natural stone cleaning in Idaho. Stone type, finish and condition matter when choosing a safe care approach.",
+      "grout-sealing": "Ask about grout sealing in Idaho. Existing sealer, grout condition and tile type should be assessed before treatment.",
+      "upholstery-cleaning": "Explore upholstery cleaning in Idaho for fabric furniture. Fibre content, care labels and colour stability guide suitable methods.",
+      "hardwood-floor-cleaning": "Learn about hardwood floor cleaning in Idaho. The floor finish and manufacturer care instructions guide the appropriate process.",
+      "commercial-carpet-cleaning": "Explore commercial carpet cleaning in Idaho for offices and business properties. Share facility type, carpet area and preferred service window.",
+      "leather-cleaning": "Ask about leather cleaning in Idaho. Leather type, finish, colour and condition help determine whether cleaning is suitable."
+    };
+    const title = `${service.title} in Idaho`;
+    const description = descriptions[service.slug] ?? `${service.title} information from ${siteConfig.name}. Share your location and project details to ask about availability and an estimate.`;
+    return { title, description, alternates: { canonical: `/${service.slug}/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+  }
+  if (city) {
+    const title = `Carpet Cleaning in ${city.name}, Idaho`;
+    const description = `Explore carpet and floor-care services in ${city.name}, Idaho. Learn about carpet, rug and upholstery care, then ask Idaho Carpet Care to confirm local availability and estimate options.`;
+    return { title, description, alternates: { canonical: `/${slug}/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+  }
   return { title: "Page not found" };
 }
 
