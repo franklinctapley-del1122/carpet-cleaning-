@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronDown, MapPin, Sparkles, Star, ShieldCheck, Building2, Image as ImageIcon, Instagram, Facebook } from "lucide-react";
-import { proposedServices, siteConfig } from "@/lib/site";
+import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 
 const faqs = [
   { q: "Which Idaho cities and ZIP codes do you serve?", a: "The business is confirming its exact Idaho service radius. Include your city and ZIP code when requesting an estimate so availability can be checked before an appointment is discussed." },
@@ -51,7 +51,15 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <a href="#service-areas" className="hidden transition hover:text-[#55c4c2] sm:inline">Areas We Serve</a>
+          <div className="group relative hidden py-5 sm:block">
+            <a href="#service-areas" className="inline-flex items-center gap-1.5 transition hover:text-[#55c4c2]">Areas We Serve <ChevronDown size={15}/></a>
+            <div className="invisible absolute left-1/2 top-full z-50 w-[min(900px,90vw)] -translate-x-1/2 translate-y-2 rounded-sm bg-white p-6 text-[#252a2a] opacity-0 shadow-2xl transition duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3"><div><p className="text-xs font-black uppercase tracking-widest text-[#267f80]">Idaho Carpet Care</p><p className="mt-1 text-lg font-black">Explore our service areas</p></div><a href="#service-areas" className="text-xs font-bold text-[#267f80]">All service areas →</a></div>
+              <div className="grid gap-x-5 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
+                {serviceCities.map(city=><Link key={city.slug} href={`/${city.slug}-carpet-cleaning/`} className="rounded px-2 py-2 text-sm font-bold hover:bg-[#eaf5f3] hover:text-[#176d6b]">{city.name}</Link>)}
+              </div>
+            </div>
+          </div>
           <a href="#why-us" className="hidden transition hover:text-[#55c4c2] lg:inline">About Us</a>
           <a href="#estimate" className="hidden transition hover:text-[#55c4c2] xl:inline">Contact Us</a>
         </nav>
