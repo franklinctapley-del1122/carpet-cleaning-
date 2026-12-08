@@ -36,8 +36,8 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = proposedServices.find((item) => item.slug === slug);
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
-  if (!service && !city) notFound();
   if (city) return <CityLanding cityName={city.name} />;
+  if (!service) notFound();
 
   const questions = [
     { q: `What is included with ${service.title.toLowerCase()}?`, a: "The right scope depends on the surfaces, their condition and the work requested. Share details about your project so the business can confirm what is included before you book." },
