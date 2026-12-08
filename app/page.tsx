@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ChevronDown, Clock3, MapPin, Phone, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Clock3, MapPin, Phone, ShieldCheck, Sparkles } from "lucide-react";
 import { proposedServices, siteConfig } from "@/lib/site";
 
 const benefits = [
