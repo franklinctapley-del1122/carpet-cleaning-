@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
-import { proposedServices, serviceCities } from "@/lib/site";
+import { proposedServices } from "@/lib/site";
 
 const baseUrl = "https://idahocarpetcare.com";
 
+// Keep only the main pages that are currently suitable for indexing.
+// City and service-city templates remain accessible, but are noindexed
+// until they contain genuinely unique local information and verified coverage.
 export default function sitemap(): MetadataRoute.Sitemap {
   const corePages: MetadataRoute.Sitemap = [
     { url: baseUrl, changeFrequency: "monthly", priority: 1 },
@@ -17,19 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  const cityPages: MetadataRoute.Sitemap = serviceCities.map((city) => ({
-    url: `${baseUrl}/carpet-cleaning-${city.slug}-id/`,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
-  const serviceCityPages: MetadataRoute.Sitemap = proposedServices.flatMap((service) =>
-    serviceCities.map((city) => ({
-      url: `${baseUrl}/${service.slug}-${city.slug}-id/`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    }))
-  );
-
-  return [...corePages, ...cityPages, ...serviceCityPages];
+  return corePages;
 }
