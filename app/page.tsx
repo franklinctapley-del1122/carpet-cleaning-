@@ -37,12 +37,12 @@ export default function HomePage() {
       </div>
     </div>
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101313] text-white shadow-xl">
-      <div className="container-shell grid min-h-[154px] grid-cols-[minmax(145px,245px)_1fr_auto] items-center gap-5 py-4 lg:gap-8">
+      <div className="container-shell grid min-h-[154px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-4 lg:grid-cols-[minmax(145px,245px)_1fr_auto] lg:gap-8">
         <Link href="/" aria-label="Idaho Carpet Care home" className="block min-w-0">
           <img src="/brand/idaho-carpet-care-van-wrap.png" alt="Idaho Carpet Care full branded van artwork" className="h-auto max-h-[118px] w-full object-contain"/>
         </Link>
-        <nav className="flex min-w-0 items-center justify-center gap-5 text-sm font-bold text-white/90 lg:gap-7">
-          <a href="#" className="hidden transition hover:text-[#55c4c2] md:inline">Home</a>
+        <nav className="col-span-2 row-start-2 flex min-w-0 flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-bold text-white/90 sm:text-sm lg:col-span-1 lg:row-auto lg:gap-7">
+          <a href="#" className="transition hover:text-[#55c4c2]">Home</a>
           <div className="group relative py-5">
             <a href="#services" className="inline-flex items-center gap-1.5 transition hover:text-[#55c4c2]">Services <ChevronDown size={15}/></a>
             <div className="invisible absolute left-1/2 top-full z-50 w-[min(820px,88vw)] -translate-x-1/2 translate-y-2 rounded-sm bg-white p-6 text-[#252a2a] opacity-0 shadow-2xl transition duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
