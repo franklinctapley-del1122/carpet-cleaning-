@@ -3,10 +3,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Idaho Carpet Care | Carpet Cleaning in Idaho",
+    default: "Idaho Carpet Care | Carpet & Floor Cleaning Services in Idaho",
     template: "%s | Idaho Carpet Care",
   },
-  description: "Explore carpet and floor-care options for Idaho homes and businesses. Learn about available services and request an estimate.",
+  description: "Explore residential and commercial carpet cleaning, area rug, upholstery, pet stain, tile and floor-care services from Idaho Carpet Care. Check local availability and request an estimate.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     shortcut: "/favicon.svg",
