@@ -248,27 +248,72 @@ export default function HomePage() {
     {/* 14. Carpet Cleaner Near You / Service Areas Map */}
     <section id="service-areas" className="section-space bg-sand">
       <div className="container-shell">
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_.95fr]">
-          <div>
-            <p className="eyebrow text-forest">Carpet cleaner near you</p>
-            <h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Carpet Cleaner Near You in Idaho</h2>
-            <p className="mt-5 leading-8 text-slate-600">Idaho Carpet Care is being developed to serve homeowners and businesses across its confirmed Idaho service area. If you are looking for carpet cleaning near you, share the city and ZIP code where the property is located, along with the type of cleaning you need. This helps the team review your request and confirm whether service is available in your community.</p>
-            <p className="mt-4 leading-8 text-slate-600">Service availability can depend on the property location, travel distance, service requested and appointment arrangements. Use the estimate form to provide your location and project details before making plans. As the business confirms its operating base and coverage, this section can be updated with an accurate service-area map and a list of the towns and communities it genuinely serves.</p>
-            <a href="#estimate" className="mt-7 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 font-extrabold text-white">Check Service Availability <ArrowRight size={17}/></a>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow text-forest">Areas we serve</p>
+          <h2 className="mt-3 text-3xl font-black text-ink sm:text-4xl">Carpet Cleaner Near You Across Idaho</h2>
+          <p className="mt-5 leading-8 text-slate-600">Idaho Carpet Care serves residential and commercial customers across the Idaho communities listed below. Whether you need carpet cleaning, area rug care, upholstery cleaning or other floor-care services, choose your city and contact us to discuss your property and cleaning needs.</p>
+        </div>
+        <div className="mt-10 rounded-[28px] border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div><h3 className="text-xl font-black text-ink">Our Idaho Service Areas</h3><p className="mt-1 text-sm text-slate-500">50 cities and communities</p></div>
+            <span className="text-sm font-bold text-forest">Idaho, USA</span>
           </div>
-          <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white">
-            <div className="flex min-h-[300px] items-center justify-center bg-[linear-gradient(145deg,#e6f0e9,#dce9ef)] p-8 text-center">
-              <div className="max-w-sm">
-                <MapPin className="mx-auto text-forest" size={40}/>
-                <h3 className="mt-4 text-xl font-black text-ink">Idaho Carpet Care Service-Area Map</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">The map will be published after the business confirms its operating address and service radius. No unverified towns, ZIP codes or map pins are being shown.</p>
-              </div>
-            </div>
-            <div className="p-6">
-              <h3 className="font-extrabold text-ink">Is your community covered?</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Include your city and ZIP code in your request. Idaho Carpet Care can confirm local availability and discuss the next step for your carpet or floor-care project.</p>
-              <a href="#estimate" className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-forest">Request an estimate <ArrowRight size={16}/></a>
-            </div>
+          <ul className="mt-6 grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Boise City</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Meridian</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Nampa</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Idaho Falls</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Caldwell</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Pocatello</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Coeur d'Alene</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Twin Falls</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Post Falls</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Rexburg</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Lewiston</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Eagle</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Kuna</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Moscow</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Ammon</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Mountain Home</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Hayden</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Chubbuck</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Star</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Jerome</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Blackfoot</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Garden City</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Burley</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Rathdrum</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Middleton</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Hailey</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Sandpoint</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Payette</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Emmett</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Fruitland</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Rupert</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Weiser</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Preston</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Rigby</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Kimberly</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Shelley</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">American Falls</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Buhl</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Lincoln</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">McCall</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">St. Anthony</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Gooding</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Heyburn</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Ketchum</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Grangeville</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Hidden Springs</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Orofino</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Mountain Home AFB</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Salmon</li>
+                <li className="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-ink">Soda Springs</li>
+          </ul>
+          <div className="mt-8 rounded-2xl bg-[#eaf5f3] p-5">
+            <h3 className="font-extrabold text-ink">Looking for carpet cleaning in your area?</h3>
+            <p className="mt-2 text-sm leading-7 text-slate-600">Tell us your city, ZIP code and the type of cleaning you need. We can discuss your project and arrange the next step for your home or business.</p>
+            <a href="#estimate" className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 font-extrabold text-white">Request an Estimate <ArrowRight size={16}/></a>
           </div>
         </div>
       </div>
