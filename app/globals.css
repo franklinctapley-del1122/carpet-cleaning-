@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: #14251f; }
+a { text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+::selection { background: #d7eee3; color: #14251f; }
+
+.container-shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.eyebrow { letter-spacing: .13em; text-transform: uppercase; font-size: .72rem; font-weight: 800; }
+.section-space { padding-block: 88px; }
+.hero-grid { background: radial-gradient(circle at 78% 25%, rgba(255,255,255,.19), transparent 30%), linear-gradient(120deg, #123d31 0%, #176b52 58%, #1d8062 100%); }
+.hero-photo { background: linear-gradient(140deg, rgba(10,37,29,.05), rgba(10,37,29,.5)), url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85") center/cover; }
+@media (max-width: 640px) {
+  .container-shell { width: min(100% - 32px, 1160px); }
+  .section-space { padding-block: 64px; }
+}
