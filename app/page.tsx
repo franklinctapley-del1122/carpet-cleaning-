@@ -16,7 +16,8 @@ const faqs = [
 const firstServices = proposedServices.slice(0, 4);
 const moreServices = proposedServices.slice(4);
 
-function ServiceCards({ items }: { items: typeof proposedServices }) {
+type ServiceItem = (typeof proposedServices)[number];
+function ServiceCards({ items }: { items: readonly ServiceItem[] }) {
   return <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{items.map((service, index) => (
     <article key={service.slug} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
       <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22}/></div>
