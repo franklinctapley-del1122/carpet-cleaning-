@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: "Idaho Carpet Care | Carpet & Floor Cleaning Services in Idaho",
     template: "%s | Idaho Carpet Care",
   },
-  description: "Need carpet cleaning in Idaho? Explore residential and commercial carpet, rug, upholstery, pet stain and floor-care services. Request an estimate from Idaho Carpet Care.",
+  description: "Carpet cleaning in Idaho for homes and businesses. Explore rug, upholstery, pet stain and floor-care services from Idaho Carpet Care. Request an estimate.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     shortcut: "/favicon.svg",
