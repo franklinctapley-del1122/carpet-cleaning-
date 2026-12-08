@@ -1,10 +1,187 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, MapPin, ClipboardList, Sparkles } from "lucide-react";
 import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const serviceDetails: Record<string, { intro: string; benefits: string[]; process: string[]; factors: string[]; faqs: { q: string; a: string }[] }> = {
+  "residential-carpet-cleaning": {
+    intro: "Carpet in living rooms, bedrooms, hallways and stairs experiences different levels of daily use. A suitable cleaning plan starts by understanding the carpet fibre, visible soil, spots, traffic patterns and any care instructions. Share the number of rooms and the condition of the carpet so the scope can be discussed before an estimate is prepared.",
+    benefits: ["Discuss routine soil and traffic-lane buildup", "Identify visible spots and areas needing extra attention", "Consider carpet fibre, backing and manufacturer care guidance", "Plan the work around the rooms and access available"],
+    process: ["Describe the rooms, stairs and approximate sizes", "Point out stains, pet concerns and previous treatments", "Review carpet material and any care-label information", "Confirm the proposed scope, estimate and appointment availability"],
+    factors: ["Number and size of rooms", "Carpet fibre, construction and overall condition", "Stain type, age and previous cleaning attempts", "Furniture, access and location"],
+    faqs: [
+      { q: "How do I prepare my home for carpet cleaning?", a: "Pick up small items and breakables, secure pets and identify areas of concern. Ask the service team which furniture, if any, should be moved before the appointment." },
+      { q: "Can every carpet be cleaned the same way?", a: "No. Fibre type, backing, dyes, construction and manufacturer instructions affect the appropriate method. Share any carpet-care information before work is planned." },
+      { q: "How long will the carpet take to dry?", a: "Drying varies with the cleaning method, carpet construction, humidity, airflow and room conditions. Ask for an estimate based on your specific carpet and property." }
+    ]
+  },
+  "area-rug-cleaning": {
+    intro: "Area rugs can be made from wool, cotton, synthetic fibres, blends and specialty materials. Their dyes, backing, fringe, construction and previous treatments all matter when selecting a care approach. Provide the rug dimensions, fibre details if known and photographs of any concerns so suitability can be reviewed.",
+    benefits: ["Consider fibre and rug construction before cleaning", "Discuss spots, odours, fringe and backing concerns", "Take colour stability and care-label guidance into account", "Review whether the rug needs a specialised assessment"],
+    process: ["Share rug dimensions and material, if known", "Describe stains, odours, wear or colour concerns", "Mention fringe, backing and previous cleaning", "Confirm the recommended scope and estimate before proceeding"],
+    factors: ["Natural or synthetic fibre and weave", "Dye stability and colour transfer risk", "Backing, fringe and structural condition", "Size, soil level and stain history"],
+    faqs: [
+      { q: "Can wool and synthetic rugs use the same cleaning method?", a: "Not necessarily. Fibre, dyes, weave and construction influence the care method. The rug should be assessed before a process is selected." },
+      { q: "Should I provide the rug dimensions?", a: "Yes. Approximate length and width help describe the project and prepare an estimate." },
+      { q: "Can old rug stains always be removed?", a: "No stain-removal result can be guaranteed. Outcomes depend on the stain, dye, fibre, age and previous treatment." }
+    ]
+  },
+  "pet-stain-odor-removal": {
+    intro: "Pet accidents can affect more than the visible carpet surface. Depending on the amount and age of contamination, residue may reach the carpet backing or underlay. Describe the affected area, how long the issue has been present and any previous treatments so the team can discuss realistic options.",
+    benefits: ["Discuss visible pet spots and affected areas", "Consider odour concerns as well as surface appearance", "Review carpet, backing and possible pad involvement", "Set realistic expectations based on stain history and material"],
+    process: ["Identify each affected area and approximate size", "Explain whether the issue is recent or recurring", "Share any products or treatments already used", "Review material suitability and expected limitations"],
+    factors: ["Age and frequency of accidents", "Whether contamination reached backing or pad", "Carpet fibre, dyes and prior cleaning products", "Extent of the affected area and access"],
+    faqs: [
+      { q: "Can pet odour be removed completely?", a: "A complete result cannot be promised. Odour may remain if contamination has reached the backing, pad or subfloor. An assessment helps set expectations." },
+      { q: "Should I treat a pet stain before the appointment?", a: "Avoid mixing household chemicals or applying untested products. Tell the team what has already been used so material compatibility can be considered." },
+      { q: "Do older pet stains need special attention?", a: "Older or recurring spots may be more difficult because residue can penetrate deeper layers. Share the history and affected locations." }
+    ]
+  },
+  "carpet-protection": {
+    intro: "Carpet and fibre protectors are treatments intended for compatible materials and should be considered in line with carpet manufacturer guidance. Suitability depends on fibre type, existing treatments, carpet condition and the product being considered. Discuss the carpet details before deciding whether a protector is appropriate.",
+    benefits: ["Review whether the carpet fibre is compatible", "Discuss care guidance and existing treatments", "Understand product limitations and maintenance needs", "Consider protection as part of an overall carpet-care plan"],
+    process: ["Identify the carpet brand or fibre, if known", "Share its age, condition and previous treatments", "Review compatible products and manufacturer guidance", "Confirm the product, scope and estimate before application"],
+    factors: ["Fibre type and manufacturer recommendations", "Existing protector or coating", "Carpet condition and cleaning history", "Product instructions and maintenance requirements"],
+    faqs: [
+      { q: "Does carpet protector make carpet stain-proof?", a: "No. Protector should not be described as making carpet stain-proof. Spills still need prompt, appropriate attention." },
+      { q: "Can every carpet receive protector?", a: "No. Product compatibility depends on fibre, finish, existing treatments and manufacturer guidance." },
+      { q: "When should protector be considered?", a: "Discuss timing after the carpet's condition and cleaning needs have been reviewed. Follow the product and carpet manufacturer's instructions." }
+    ]
+  },
+  "tile-grout-cleaning": {
+    intro: "Tile and grout collect soil differently from carpet. Surface type, grout condition, textured finishes, existing sealers and previous cleaning products affect the appropriate approach. Share whether the surface is ceramic, porcelain or another material, and describe the areas and buildup you want assessed.",
+    benefits: ["Assess tile type and grout condition", "Discuss soil in joints, textured surfaces and traffic areas", "Consider existing sealers and previous products", "Separate cleaning needs from repairs or regrouting"],
+    process: ["Identify the tile material if known", "Describe the rooms and approximate square footage", "Point out damaged grout, loose tiles or heavy buildup", "Review a suitable cleaning scope and any limitations"],
+    factors: ["Tile material, texture and finish", "Grout type, age and condition", "Existing sealer, coatings or cleaning residues", "Access, area size and level of buildup"],
+    faqs: [
+      { q: "Can all tile floors be cleaned with the same products?", a: "No. Products and methods should be compatible with the tile, grout and finish. Identify the surface before selecting a treatment." },
+      { q: "Does cleaning repair cracked grout?", a: "Cleaning does not replace grout repair or regrouting. Mention cracks, missing grout or loose tiles so the scope can be clarified." },
+      { q: "Is grout sealing included with cleaning?", a: "Grout sealing is listed separately. Ask whether it is suitable for your grout and whether preparation is needed." }
+    ]
+  },
+  "natural-stone-cleaning": {
+    intro: "Natural stone surfaces vary in porosity, mineral composition and finish. Marble, travertine, limestone, slate and granite do not all respond to the same products or methods. Share the stone type if known, the finish and any etching, dullness or staining before a cleaning plan is discussed.",
+    benefits: ["Identify stone type and finish before selecting care", "Consider etching, staining and surface wear separately", "Avoid assuming acidic or abrasive products are suitable", "Discuss maintenance guidance for the specific stone"],
+    process: ["Name the stone or provide a photograph", "Describe the finish and visible concerns", "Share previous cleaners, sealers or treatments", "Review suitable care options and any work outside cleaning scope"],
+    factors: ["Stone type, porosity and finish", "Etching, scratches, stains or other damage", "Existing sealer and previous treatments", "Area size and access"],
+    faqs: [
+      { q: "Can natural stone be cleaned with ordinary household cleaners?", a: "Some household cleaners may damage sensitive stone or finishes. Use products recommended for the identified stone and its care instructions." },
+      { q: "Can cleaning remove etching or scratches?", a: "Cleaning and restoration are different tasks. Etching, scratches and surface damage may require specialist restoration rather than routine cleaning." },
+      { q: "Do you need to know the stone type?", a: "Yes, if known. A photograph and details about the finish can help the team assess the surface before recommending an approach." }
+    ]
+  },
+  "grout-sealing": {
+    intro: "Grout sealer may help suitable grout resist absorption of spills and soil, but it is not a substitute for cleaning, repair or proper maintenance. Grout must be in an appropriate condition and prepared according to product instructions. Existing sealer and tile material should be identified first.",
+    benefits: ["Review whether grout is suitable for sealing", "Consider existing coatings and sealer condition", "Discuss preparation and curing requirements", "Understand maintenance and product limitations"],
+    process: ["Describe the tile and grout type", "Mention when the floor was last sealed, if known", "Identify damaged, loose or missing grout", "Confirm preparation, product suitability and estimate"],
+    factors: ["Grout material and current condition", "Existing sealer or coating", "Tile material and surface finish", "Product instructions and curing conditions"],
+    faqs: [
+      { q: "Does grout sealer make grout waterproof?", a: "Do not assume it makes the installation waterproof. Sealer performance depends on the product, grout and installation; follow manufacturer instructions." },
+      { q: "Can damaged grout be sealed?", a: "Damaged or missing grout may need repair before sealing. The condition should be reviewed first." },
+      { q: "How often should grout be resealed?", a: "There is no single interval for every installation. Follow the sealer manufacturer's guidance and consider traffic, cleaning and wear." }
+    ]
+  },
+  "upholstery-cleaning": {
+    intro: "Sofas, chairs and other upholstered items may use natural fibres, synthetics, blends, delicate dyes and different backing materials. The cleaning method should follow the item's care code and material requirements. Share the furniture type, labels, approximate size and any spots or odours for an initial review.",
+    benefits: ["Consider fabric type, care code and colour stability", "Discuss spots, everyday soil and odour concerns", "Review cushions, seams and construction", "Identify items that may need specialist care"],
+    process: ["List the furniture pieces and approximate sizes", "Photograph the care label where available", "Point out stains, wear and previous treatments", "Confirm suitability, scope and estimate before work"],
+    factors: ["Fabric fibre, dye and care-code instructions", "Colour stability and shrinkage sensitivity", "Construction, seams and cushion filling", "Stain history, item size and access"],
+    faqs: [
+      { q: "Can every sofa be wet cleaned?", a: "No. Some fabrics and construction types require low-moisture or specialist methods. The care label and material should guide the decision." },
+      { q: "Should I send a photo of the furniture label?", a: "Yes. A clear photo of the manufacturer's care code and fabric information can help assess suitability." },
+      { q: "Can upholstery stains always be removed?", a: "No. Results depend on the stain, dye, fibre, age and previous products. An assessment helps set realistic expectations." }
+    ]
+  },
+  "hardwood-floor-cleaning": {
+    intro: "Hardwood floors need care that matches their finish and manufacturer's maintenance instructions. Solid and engineered wood, site-finished floors and factory finishes can have different limitations. Share the floor type if known, the finish and any concerns such as dullness, residue or surface wear.",
+    benefits: ["Identify the floor finish before choosing a method", "Discuss surface soil and cleaning-product residue", "Avoid excessive moisture and unsuitable chemicals", "Separate routine cleaning from refinishing or repair"],
+    process: ["Describe the floor and whether it is solid or engineered", "Share manufacturer or installation guidance if available", "Point out scratches, worn finish or moisture concerns", "Review a compatible cleaning scope and estimate"],
+    factors: ["Wood type and finish", "Manufacturer maintenance instructions", "Existing coatings, waxes or residues", "Surface wear, moisture sensitivity and access"],
+    faqs: [
+      { q: "Can hardwood floors be steam cleaned?", a: "Do not assume steam is suitable. Heat and moisture can damage some wood floors and finishes; follow the floor manufacturer's care instructions." },
+      { q: "Does cleaning remove scratches?", a: "Routine cleaning does not repair scratches or worn finish. Those concerns may require refinishing or repair." },
+      { q: "What information should I provide?", a: "Share whether the floor is solid or engineered, its finish if known, the room size and any care instructions." }
+    ]
+  },
+  "commercial-carpet-cleaning": {
+    intro: "Commercial carpeted spaces have different schedules, traffic patterns and access requirements from homes. Offices, reception areas, retail spaces and shared facilities may need work planned around operating hours and building access. Describe the property, carpeted area, traffic levels and preferred service window so the project can be reviewed.",
+    benefits: ["Discuss traffic lanes and high-use areas", "Plan around business operations and access", "Review approximate carpeted square footage", "Clarify furniture, security and building requirements"],
+    process: ["Share the property type and service address or ZIP code", "Estimate the carpeted area and number of spaces", "Describe traffic levels and visible concerns", "Discuss access, timing, scope and estimate requirements"],
+    factors: ["Total carpeted area and layout", "Traffic levels and carpet condition", "Operating hours and access restrictions", "Furniture, security and scheduling needs"],
+    faqs: [
+      { q: "Can commercial cleaning be scheduled outside business hours?", a: "Scheduling options must be confirmed for the property and service area. Include preferred days and time windows in your request." },
+      { q: "What information helps prepare a commercial estimate?", a: "Provide property type, approximate square footage, room count, traffic levels, location and any access or timing requirements." },
+      { q: "Can you plan recurring maintenance?", a: "Ask about availability for a maintenance arrangement. Frequency and scope should be based on the facility's needs and confirmed service capacity." }
+    ]
+  },
+  "leather-cleaning": {
+    intro: "Leather furniture and accessories can have different finishes, coatings and levels of sensitivity. Aniline, protected and specialty leathers may require different care, and some surface changes are wear or damage rather than removable soil. Share the item type, any care label and photographs of the affected areas.",
+    benefits: ["Consider leather type and surface finish", "Discuss soil separately from cracking, fading or wear", "Review previous conditioners and cleaning products", "Set expectations before any treatment is selected"],
+    process: ["Identify the item and leather type if known", "Photograph the full item and areas of concern", "Share previous products or treatments", "Confirm suitability and scope before proceeding"],
+    factors: ["Leather type, finish and coating", "Colour, age and current condition", "Previous cleaners, conditioners or protectors", "Nature of the marks and item construction"],
+    faqs: [
+      { q: "Can all leather use the same cleaner?", a: "No. Leather types and finishes vary. A product suitable for one finish may be unsuitable for another." },
+      { q: "Can cleaning repair cracked or faded leather?", a: "Cleaning does not repair structural cracks, colour loss or worn finishes. Those issues may need specialist restoration." },
+      { q: "Should I apply conditioner before cleaning?", a: "Avoid applying untested products before assessment. Share any products already used so compatibility can be considered." }
+    ]
+  }
+};
+
+const cityDescriptions: Record<string, string> = {
+  "Boise City": "For homes, rental properties and workplaces in Boise City, start by identifying the rooms or surfaces that need attention and the ZIP code for the property.",
+  "Meridian": "For a property in Meridian, share the carpeted rooms, surface types and any stain or odour concerns so the service request can be reviewed.",
+  "Nampa": "If your property is in Nampa, include the property type, approximate room or floor area and the cleaning concerns you want to discuss.",
+  "Idaho Falls": "For an Idaho Falls property, describe the carpet, rug or hard-floor surfaces involved and provide the ZIP code to check current coverage.",
+  "Caldwell": "Caldwell customers can outline the rooms, furniture or flooring involved and any visible concerns when asking about a cleaning estimate.",
+  "Pocatello": "For a Pocatello cleaning enquiry, share the property type, approximate area and the surfaces that need care.",
+  "Coeur d'Alene": "For a Coeur d'Alene property, identify the surface material and condition, then provide the ZIP code for an availability check.",
+  "Twin Falls": "If the property is in Twin Falls, describe the carpeted area, any pet-related concerns and the type of service you want to discuss.",
+  "Post Falls": "Post Falls enquiries should include the property type, approximate room count and any carpet, rug or floor-care concerns.",
+  "Rexburg": "For a Rexburg property, share the surface type, project size and preferred timing so the request can be reviewed.",
+  "Lewiston": "Lewiston customers can provide the property ZIP code, rooms or items involved and the condition of the surfaces needing attention.",
+  "Eagle": "For an Eagle property, outline the rooms, stairs, rugs or furniture involved and any particular stains or care concerns.",
+  "Kuna": "For a Kuna cleaning request, share the property type, approximate carpeted area and the service you want to ask about.",
+  "Moscow": "Moscow enquiries can include the property ZIP code, surface material, room count and any timing or access requirements.",
+  "Ammon": "For an Ammon property, describe the rooms or surfaces, visible soil and any previous treatment before requesting an estimate.",
+  "Mountain Home": "Mountain Home customers should provide the property location, type of surface and approximate project size for an availability review.",
+  "Hayden": "For a Hayden property, identify the rooms or items involved and share any fibre, stain or odour information you know.",
+  "Chubbuck": "Chubbuck enquiries can outline the property type, surface condition and preferred timing for the requested service.",
+  "Star": "For a Star property, provide the ZIP code, approximate area and details about the carpet, rugs or flooring to be cleaned.",
+  "Jerome": "Jerome customers can describe the rooms or commercial areas, traffic levels and specific cleaning concerns.",
+  "Blackfoot": "For a Blackfoot property, share the surface type, approximate size and any spots, odours or maintenance concerns.",
+  "Garden City": "Garden City enquiries should include the property type, ZIP code and whether the request is for carpet, rugs, upholstery or hard floors.",
+  "Burley": "For a Burley property, provide the rooms or items involved and a short description of their condition.",
+  "Rathdrum": "Rathdrum customers can share the project size, surface material and preferred service window when checking availability.",
+  "Middleton": "For a Middleton property, describe the carpeted areas or other surfaces and include the ZIP code for a coverage check.",
+  "Hailey": "Hailey enquiries can include the property type, room count, surface material and any special care instructions.",
+  "Sandpoint": "For a Sandpoint property, share the ZIP code and describe the carpet, rug or floor-care work you want assessed.",
+  "Payette": "Payette customers can outline the rooms or business areas, approximate size and the concerns that prompted the cleaning request.",
+  "Emmett": "For an Emmett property, provide the surface type, project size and any stains, odours or previous cleaning history.",
+  "Fruitland": "Fruitland enquiries should include the property type, ZIP code and the rooms or items needing attention.",
+  "Rupert": "For a Rupert property, describe the carpet or hard-floor surfaces, condition and preferred timing.",
+  "Weiser": "Weiser customers can share the approximate project size, property type and any specific surface-care concerns.",
+  "Preston": "For a Preston property, provide the ZIP code, surface material and a brief description of the work requested.",
+  "Rigby": "Rigby enquiries can outline the rooms, traffic levels and any stains or odours that need to be discussed.",
+  "Kimberly": "For a Kimberly property, share the room count, surface type and any care-label or manufacturer information available.",
+  "Shelley": "Shelley customers can describe the property, carpeted areas and any spots, wear or odour concerns.",
+  "American Falls": "For an American Falls property, provide the ZIP code, approximate area and the service category you want to discuss.",
+  "Buhl": "Buhl enquiries should include the surface type, condition and approximate size of the rooms or items involved.",
+  "Lincoln": "For a Lincoln property, share the location details, project size and any particular carpet or floor-care concerns.",
+  "McCall": "McCall customers can provide the property type, surface material and preferred service window when asking about availability.",
+  "St. Anthony": "For a St. Anthony property, describe the rooms, rugs or flooring and include the ZIP code for a service-area check.",
+  "Gooding": "Gooding enquiries can include the property type, approximate area and details about the surface condition.",
+  "Heyburn": "For a Heyburn property, share the carpet or flooring type, room count and any stains or odours to review.",
+  "Ketchum": "Ketchum customers can describe the property, surface materials and any care requirements or access considerations.",
+  "Grangeville": "For a Grangeville property, provide the ZIP code and outline the rooms, items or flooring that need attention.",
+  "Hidden Springs": "Hidden Springs enquiries should include the property type, rooms involved and any specific surface-care concerns.",
+  "Orofino": "For an Orofino property, share the surface type, approximate project size and preferred timing.",
+  "Mountain Home AFB": "For a Mountain Home AFB-area enquiry, provide the property location and any access or scheduling requirements that may apply.",
+  "Salmon": "Salmon customers can describe the property, carpet or floor surfaces and any stains, odours or maintenance needs.",
+  "Soda Springs": "For a Soda Springs property, include the ZIP code, project size and service category so local availability can be reviewed."
+};
 
 export function generateStaticParams() {
   return [...proposedServices.map((service) => ({ slug: service.slug })), ...serviceCities.map((city) => ({ slug: `carpet-cleaning-${city.slug}-id` }))];
@@ -15,99 +192,57 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = proposedServices.find((item) => item.slug === slug);
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
   if (service) {
-    const descriptions: Record<string, string> = {
-      "residential-carpet-cleaning": "Explore residential carpet cleaning for Idaho homes. Share room sizes, carpet condition and stains to discuss a suitable cleaning plan and estimate.",
-      "area-rug-cleaning": "Learn about area rug cleaning in Idaho. Rug fibre, dyes, construction and condition help determine the right care approach.",
-      "pet-stain-odor-removal": "Ask about pet stain and odor treatment for Idaho carpets. Results depend on stain age, carpet fibres and whether the pad is affected.",
-      "carpet-protection": "Explore carpet and fibre protector options in Idaho. Product suitability depends on carpet material, condition and manufacturer guidance.",
-      "tile-grout-cleaning": "Explore tile and grout cleaning in Idaho. Tile type, grout condition and soil buildup help determine a suitable cleaning method.",
-      "natural-stone-cleaning": "Learn about natural stone cleaning in Idaho. Stone type, finish and condition matter when choosing a safe care approach.",
-      "grout-sealing": "Ask about grout sealing in Idaho. Existing sealer, grout condition and tile type should be assessed before treatment.",
-      "upholstery-cleaning": "Explore upholstery cleaning in Idaho for fabric furniture. Fibre content, care labels and colour stability guide suitable methods.",
-      "hardwood-floor-cleaning": "Learn about hardwood floor cleaning in Idaho. The floor finish and manufacturer care instructions guide the appropriate process.",
-      "commercial-carpet-cleaning": "Explore commercial carpet cleaning in Idaho for offices and business properties. Share facility type, carpet area and preferred service window.",
-      "leather-cleaning": "Ask about leather cleaning in Idaho. Leather type, finish, colour and condition help determine whether cleaning is suitable."
-    };
     const title = `${service.title} in Idaho`;
-    const description = descriptions[service.slug] ?? `${service.title} information from ${siteConfig.name}. Share your location and project details to ask about availability and an estimate.`;
+    const description = service.description.length > 155 ? service.description.slice(0, 152).trimEnd() + "..." : service.description;
     return { title, description, alternates: { canonical: `/${service.slug}/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
   }
   if (city) {
     const title = `Carpet Cleaning in ${city.name}, Idaho`;
-    const description = `Explore carpet and floor-care services in ${city.name}, Idaho. Learn about carpet, rug and upholstery care, then ask Idaho Carpet Care to confirm local availability and estimate options.`;
-    return { title, description, alternates: { canonical: `/${slug}/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+    const description = `Explore carpet and floor-care services in ${city.name}, Idaho. Share your ZIP code and project details to ask about current availability and an estimate.`;
+    return { title, description, alternates: { canonical: `/carpet-cleaning-${city.slug}-id/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
   }
   return { title: "Page not found" };
 }
 
-function CityLanding({ cityName }: { cityName: string }) {
-  const cityServices = proposedServices.slice(0, 6);
-  return (
-    <main className="min-h-screen bg-white">
-      <header className="border-b border-slate-100 bg-white"><div className="container-shell flex min-h-[82px] items-center justify-between gap-4"><Link href="/" aria-label="Idaho Carpet Care home"><img src="/brand/idaho-carpet-care-logo.svg" alt="Idaho Carpet Care logo" className="h-14 w-auto max-w-[250px] object-contain" /></Link><Link href="/#estimate" className="rounded-full bg-[#f4a340] px-5 py-3 text-sm font-extrabold text-[#1b2b24]">Request an Estimate</Link></div></header>
-      <section className="bg-[#103d32] py-20 text-white sm:py-24"><div className="container-shell"><Link href="/#service-areas" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All Idaho service areas</Link><p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Local service area</p><h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Carpet Cleaning in {cityName}, Idaho</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">Looking for carpet cleaning in {cityName}, Idaho? Explore carpet and floor-care services for homes and businesses, then share your location and project details to ask about availability. Service coverage and appointment options should be confirmed before booking.</p><Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link></div></section>
-      <section className="section-space"><div className="container-shell grid gap-12 lg:grid-cols-[1.1fr_.9fr]"><div><p className="eyebrow text-forest">Local carpet and floor care</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink">Cleaning services for {cityName} homes and businesses</h2><p className="mt-5 leading-8 text-slate-600">Carpets and soft surfaces can collect tracked-in soil, everyday foot traffic, spills and pet-related messes. The right cleaning approach depends on the carpet fibre, surface construction, condition and the type of concern. Tell us about the rooms or items you want cleaned, any spots or odours you have noticed, and your {cityName} ZIP code so the team can review your request.</p><p className="mt-4 leading-8 text-slate-600">Idaho Carpet Care also lists rug, upholstery and selected hard-floor care. Methods and availability vary by material and project. Ask about the service that matches your property and confirm that your address is within the current service area before arranging an appointment.</p><h3 className="mt-8 text-xl font-extrabold text-ink">Services to explore</h3><div className="mt-5 grid gap-3 sm:grid-cols-2">{cityServices.map(item=><Link key={item.slug} href={`/${item.slug}/`} className="rounded-xl border border-slate-200 p-4 font-bold text-forest hover:bg-sand">{item.title} <ArrowRight size={15} className="inline"/></Link>)}</div></div><aside className="h-fit rounded-3xl bg-sand p-8"><p className="eyebrow text-forest">Get started in {cityName}</p><h2 className="mt-3 text-2xl font-black text-ink">Ask about local availability.</h2><p className="mt-4 leading-7 text-slate-600">Include your city, ZIP code, property type and the service you need. The team can review your request and confirm whether your location can be accommodated.</p><Link href="/#estimate" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link></aside></div></section>
-      <section className="section-space bg-sand"><div className="container-shell max-w-4xl"><p className="eyebrow text-forest">Common questions</p><h2 className="mt-3 text-3xl font-black text-ink">Carpet cleaning in {cityName}: FAQs</h2><div className="mt-8 space-y-4"><details className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">Do you provide carpet cleaning in {cityName}, Idaho?</summary><p className="mt-4 leading-7 text-slate-600">Please share your ZIP code and project details to confirm current service availability for your exact address.</p></details><details className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">What services can I ask about?</summary><p className="mt-4 leading-7 text-slate-600">The service list includes residential and commercial carpet cleaning, area rugs, upholstery and selected hard-floor care. Suitability depends on the material and condition.</p></details><details className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">How do I get an estimate?</summary><p className="mt-4 leading-7 text-slate-600">Use the estimate form and include your {cityName} ZIP code, the areas or items involved and any stains or concerns.</p></details></div></div></section>
-      <footer className="bg-[#0d261f] py-8 text-white"><div className="container-shell flex flex-col justify-between gap-3 text-sm sm:flex-row"><span>© {new Date().getFullYear()} {siteConfig.name}</span><Link href="/" className="font-bold text-[#ffc36f]">Back to homepage</Link></div></footer>
-    </main>
-  );
+function PageHeader({ backHref, backLabel }: { backHref: string; backLabel: string }) {
+  return <header className="border-b border-slate-100 bg-white"><div className="container-shell flex min-h-[82px] items-center justify-between gap-4"><Link href="/" aria-label="Idaho Carpet Care home"><img src="/brand/idaho-carpet-care-logo.svg" alt="Idaho Carpet Care logo" className="h-14 w-auto max-w-[250px] object-contain" /></Link><Link href={backHref} className="hidden text-sm font-bold text-forest sm:inline-flex">{backLabel}</Link><Link href="/#estimate" className="rounded-full bg-[#f4a340] px-5 py-3 text-sm font-extrabold text-[#1b2b24]">Request an Estimate</Link></div></header>;
+}
+
+function RelatedServices({ currentSlug }: { currentSlug?: string }) {
+  const related = proposedServices.filter((item) => item.slug !== currentSlug);
+  return <section className="section-space bg-white"><div className="container-shell"><p className="eyebrow text-forest">More cleaning options</p><h2 className="mt-3 text-3xl font-black text-ink">Explore related services</h2><div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{related.map((item) => <Link key={item.slug} href={`/${item.slug}/`} className="rounded-xl border border-slate-200 p-4 font-bold text-forest transition hover:bg-sand">{item.title} <ArrowRight size={15} className="inline" /></Link>)}</div></div></section>;
+}
+
+function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: string }) {
+  const cityServices = proposedServices;
+  const description = cityDescriptions[cityName] ?? `For a property in ${cityName}, Idaho, share the ZIP code, surface type and project details to ask about current service availability.`;
+  const faqs = [
+    { q: `Do you currently serve ${cityName}, Idaho?`, a: `Service coverage can change and must be confirmed for the exact address. Share your ${cityName} ZIP code before making appointment plans.` },
+    { q: `What carpet and floor-care services can I ask about in ${cityName}?`, a: "The service menu includes residential and commercial carpet cleaning, area rugs, pet stain and odor treatment, upholstery, tile and grout, natural stone, grout sealing, hardwood floors, carpet protection and leather care. Confirm which services are currently available for your location." },
+    { q: "What information should I include in an estimate request?", a: "Provide your ZIP code, property type, approximate room or floor area, surface material and a description of stains, odours or other concerns." },
+    { q: "Do you publish fixed prices for this city?", a: "No city-specific price list has been confirmed. Estimate scope depends on the surface, size, condition, requested service and location." }
+  ];
+  return <main className="min-h-screen bg-white"><PageHeader backHref="/#service-areas" backLabel="All Idaho service areas" />
+    <section className="bg-[#103d32] py-20 text-white sm:py-24"><div className="container-shell"><Link href="/#service-areas" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All Idaho service areas</Link><p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Local service information</p><h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Carpet Cleaning in {cityName}, Idaho</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">{description} Contact the business with your ZIP code to confirm whether the address is currently within its service area.</p><Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Ask About Availability <ArrowRight size={18}/></Link></div></section>
+    <section className="section-space"><div className="container-shell grid gap-12 lg:grid-cols-[1.1fr_.9fr]"><div><p className="eyebrow text-forest">Planning a local cleaning project</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink">Carpet and floor care enquiries for {cityName}</h2><p className="mt-5 leading-8 text-slate-600">The right service depends on the surface and its condition. Carpet fibre, rug construction, upholstery care codes, tile material, grout condition and hardwood finish can all affect which methods are suitable. Describe what needs attention rather than assuming every surface can be treated in the same way.</p><p className="mt-4 leading-8 text-slate-600">For a useful estimate discussion, include the property type, ZIP code, approximate room count or square footage, visible spots or odours, previous treatments and preferred timing. If you are unsure about a material, a clear photograph and any care-label information can help the team understand the request.</p><h3 className="mt-8 text-xl font-extrabold text-ink">Services to explore</h3><div className="mt-5 grid gap-3 sm:grid-cols-2">{cityServices.map(item=><Link key={item.slug} href={`/${item.slug}/`} className="rounded-xl border border-slate-200 p-4 font-bold text-forest hover:bg-sand">{item.title} <ArrowRight size={15} className="inline"/></Link>)}</div></div><aside className="h-fit rounded-3xl bg-sand p-8"><MapPin className="text-forest" size={25}/><p className="eyebrow mt-4 text-forest">Check your address</p><h2 className="mt-3 text-2xl font-black text-ink">Ask about service in {cityName}.</h2><p className="mt-4 leading-7 text-slate-600">Include your ZIP code, property type and the service you need. Do not assume that a city listing guarantees coverage at every address.</p><Link href="/#estimate" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link></aside></div></section>
+    <section className="section-space bg-sand"><div className="container-shell max-w-4xl"><p className="eyebrow text-forest">Local service questions</p><h2 className="mt-3 text-3xl font-black text-ink">Carpet cleaning in {cityName}: FAQs</h2><div className="mt-8 space-y-4">{faqs.map((item)=><details key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}</div></div></section>
+    <RelatedServices /><footer className="bg-[#0d261f] py-8 text-white"><div className="container-shell flex flex-col justify-between gap-3 text-sm sm:flex-row"><span>© {new Date().getFullYear()} {siteConfig.name}</span><Link href="/" className="font-bold text-[#ffc36f]">Back to homepage</Link></div></footer>
+  </main>;
 }
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = proposedServices.find((item) => item.slug === slug);
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
-  if (city) return <CityLanding cityName={city.name} />;
+  if (city) return <CityLanding cityName={city.name} citySlug={city.slug} />;
   if (!service) notFound();
-
-  const questions = [
-    { q: `What is included with ${service.title.toLowerCase()}?`, a: "The right scope depends on the surfaces, their condition and the work requested. Share details about your project so the business can confirm what is included before you book." },
-    { q: "How much does this service cost?", a: "Pricing depends on the project details. Request an estimate with your location, the area or items involved and any concerns you would like addressed." },
-    { q: "Do you serve my Idaho location?", a: "Service availability depends on the business’s confirmed coverage. Include your city or ZIP code in your estimate request to check availability." },
-  ];
-
-  return (
-    <main className="min-h-screen bg-white">
-      <header className="border-b border-slate-100 bg-white">
-        <div className="container-shell flex min-h-[82px] items-center justify-between gap-4">
-          <Link href="/" aria-label="Idaho Carpet Care home"><img src="/brand/idaho-carpet-care-logo.svg" alt="Idaho Carpet Care logo with Idaho mountain scenery and carpet-cleaning wand" className="h-14 w-auto max-w-[250px] object-contain" /></Link>
-          <Link href="/#estimate" className="rounded-full bg-[#f4a340] px-5 py-3 text-sm font-extrabold text-[#1b2b24]">Request an Estimate</Link>
-        </div>
-      </header>
-      <section className="bg-[#103d32] py-20 text-white sm:py-24">
-        <div className="container-shell">
-          <Link href="/#services" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All services</Link>
-          <p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Services</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">{service.title} in Idaho</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">{service.description} Contact us to discuss your space, confirm availability and request an estimate.</p>
-          <Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request a Free Estimate <ArrowRight size={18}/></Link>
-        </div>
-      </section>
-      <section className="section-space">
-        <div className="container-shell grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
-          <div>
-            <p className="eyebrow text-forest">About this service</p>
-            <h2 className="mt-4 text-3xl font-black tracking-tight text-ink">A service plan that starts with your space.</h2>
-            <p className="mt-5 leading-8 text-slate-600">{service.description} Every project is different. The surfaces involved, their condition, access and your priorities all help determine the appropriate scope of work.</p>
-            <h3 className="mt-8 text-xl font-extrabold text-ink">What to share when requesting an estimate</h3>
-            <ul className="mt-5 space-y-4">{["Your Idaho city or ZIP code","The rooms, surfaces or items you want cleaned","Approximate size or number of items, if known","Any stains, odors or particular concerns"].map((item) => <li key={item} className="flex gap-3 text-slate-600"><CheckCircle2 size={19} className="mt-0.5 shrink-0 text-forest"/>{item}</li>)}</ul>
-          </div>
-          <aside className="h-fit rounded-3xl bg-sand p-8">
-            <p className="eyebrow text-forest">Get started</p>
-            <h2 className="mt-3 text-2xl font-black text-ink">Ask about {service.title.toLowerCase()}.</h2>
-            <p className="mt-4 leading-7 text-slate-600">Send your project details and location. The business can confirm coverage, scope and estimate options.</p>
-            <Link href="/#estimate" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link>
-          </aside>
-        </div>
-      </section>
-      <section className="section-space bg-sand">
-        <div className="container-shell max-w-4xl">
-          <p className="eyebrow text-forest">Common questions</p>
-          <h2 className="mt-3 text-3xl font-black text-ink">Questions about {service.title.toLowerCase()}.</h2>
-          <div className="mt-8 space-y-4">{questions.map((item) => <details key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}</div>
-        </div>
-      </section>
-      <footer className="bg-[#0d261f] py-8 text-white"><div className="container-shell flex flex-col justify-between gap-3 text-sm sm:flex-row"><span>© {new Date().getFullYear()} {siteConfig.name}</span><Link href="/" className="font-bold text-[#ffc36f]">Back to homepage</Link></div></footer>
-    </main>
-  );
+  const detail = serviceDetails[service.slug];
+  const related = proposedServices.filter((item) => item.slug !== service.slug);
+  if (!detail) notFound();
+  return <main className="min-h-screen bg-white"><PageHeader backHref="/#services" backLabel="All services" />
+    <section className="bg-[#103d32] py-20 text-white sm:py-24"><div className="container-shell"><Link href="/#services" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All services</Link><p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Service information</p><h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">{service.title} in Idaho</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">{service.description} Ask about current availability and request an estimate for your location.</p><Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link></div></section>
+    <section className="section-space"><div className="container-shell grid gap-12 lg:grid-cols-[1.1fr_.9fr]"><div><p className="eyebrow text-forest">Service overview</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink">Understand the service before you book.</h2><p className="mt-5 leading-8 text-slate-600">{detail.intro}</p><h3 className="mt-9 text-xl font-extrabold text-ink">What this service can help you address</h3><ul className="mt-5 grid gap-3 sm:grid-cols-2">{detail.benefits.map(item=><li key={item} className="flex gap-3 rounded-xl bg-sand p-4 text-sm leading-6 text-slate-700"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-forest"/>{item}</li>)}</ul><h3 className="mt-9 text-xl font-extrabold text-ink">How to prepare your request</h3><ol className="mt-5 space-y-3">{detail.process.map((item,index)=><li key={item} className="flex gap-4 rounded-xl border border-slate-200 p-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-mint text-sm font-black text-forest">{index+1}</span><span className="pt-1 leading-6 text-slate-700">{item}</span></li>)}</ol></div><aside className="h-fit rounded-3xl bg-sand p-8"><ClipboardList className="text-forest" size={25}/><p className="eyebrow mt-4 text-forest">Estimate information</p><h2 className="mt-3 text-2xl font-black text-ink">What can affect the estimate?</h2><ul className="mt-5 space-y-3">{detail.factors.map(item=><li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-forest"/>{item}</li>)}</ul><p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-7 text-slate-600">Share these details with your city or ZIP code. The business should confirm availability, scope and pricing before any appointment is booked.</p><Link href="/#estimate" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link></aside></div></section>
+    <section className="section-space bg-sand"><div className="container-shell max-w-4xl"><p className="eyebrow text-forest">Frequently asked questions</p><h2 className="mt-3 text-3xl font-black text-ink">{service.title}: FAQs</h2><div className="mt-8 space-y-4">{detail.faqs.map((item)=><details key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}</div></div></section>
+    <RelatedServices currentSlug={service.slug}/><footer className="bg-[#0d261f] py-8 text-white"><div className="container-shell flex flex-col justify-between gap-3 text-sm sm:flex-row"><span>© {new Date().getFullYear()} {siteConfig.name}</span><Link href="/" className="font-bold text-[#ffc36f]">Back to homepage</Link></div></footer>
+  </main>;
 }
