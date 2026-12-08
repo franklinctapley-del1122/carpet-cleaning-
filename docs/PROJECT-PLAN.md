@@ -3,7 +3,7 @@
 **Project status:** Planning  
 **Repository:** https://github.com/franklinctapley-del1122/carpet-cleaning-  
 **Competitor reference:** https://steamerpros.com/  
-**Target market:** USA (target state and cities not yet confirmed)
+**Target market:** Idaho, USA (50 selected locations; see Section 15)
 
 ## 1. Project goal
 
@@ -67,7 +67,7 @@ Examples for format illustration only:
 - `/carpet-cleaning-sunnyvale-ca/`
 - `/carpet-cleaning-cupertino-ca/`
 
-**These example cities and the CA state code are not confirmed target locations.** Final URLs must be generated only after the target state and city list are supplied.
+**These example cities and the CA state code are not confirmed target locations.** Final URLs use the confirmed Idaho target locations listed in Section 15.
 
 ## 4. Standard city-page structure
 
@@ -187,9 +187,10 @@ Before implementation, collect and confirm:
 - SEO quality and authenticity rules recorded.
 
 ### Not yet started
-- Final target-state and city selection.
+- Confirmed target state: Idaho, USA; 50 target locations recorded in Section 15.
 - Final URL inventory.
-- Homepage implementation.
+- Initial Next.js foundation and conversion-focused homepage scaffold created in the repository.
+- Final homepage content and real business integrations still pending.
 - Service-page implementation.
 - City-page implementation.
 - Sitemap and robots.txt generation.
@@ -197,7 +198,7 @@ Before implementation, collect and confirm:
 
 ## 10. Project guardrails
 
-- Do not create city pages until the target state and city list are confirmed.
+- Do not create/publish city pages until the city-specific keyword research, business coverage, and unique content requirements are confirmed.
 - Do not publish unverified business details or fabricated trust signals.
 - Treat this document as the current project baseline.
 - Discuss material changes to the approved structure before implementation.
@@ -329,3 +330,94 @@ Reference URL: https://steamerpros.com/carpet-cleaning-los-gatos-ca/
 - Keep the standard 11-section city template in Section 4 as the reusable baseline; Section 14 records the more detailed competitor example and its visible flow.
 - Do not treat Steamer Pros' 700+ / 701 reviews, 18+ years, 180+ Nextdoor recommendations, business hours, phone/email, owner names, credentials, awards, guarantees or services as facts about our business.
 - Build our own city page only after the target state/city and business information are confirmed.
+
+
+## 15. Confirmed project direction and Next.js implementation (8 Dec 2026)
+
+### Confirmed project decisions
+- Target market/state: Idaho, USA (state code: `id`).
+- Target locations: 50 selected Idaho communities. Boise City, Meridian and Nampa were removed; Wilder, Spirit Lake and Parma were added.
+- Service + city URL convention: `/{service-slug}-{city-slug}-id/`.
+- General city URL convention: `/carpet-cleaning-{city-slug}-id/`.
+- Planned service + city inventory: 8 proposed services × 50 locations = 400 combinations. This is a planning target, not an instruction to publish thin or unvalidated pages.
+- Design direction: conversion-focused. Prioritize clear calls to action, estimate requests, easy contact paths, service discovery, trust through verified facts, and mobile usability.
+- Framework: Next.js App Router with TypeScript and Tailwind CSS. GitHub repository remains the source of truth.
+
+### Current 50 target locations
+1. Idaho Falls
+2. Caldwell
+3. Pocatello
+4. Coeur d'Alene
+5. Twin Falls
+6. Post Falls
+7. Rexburg
+8. Lewiston
+9. Eagle
+10. Kuna
+11. Moscow
+12. Ammon
+13. Mountain Home
+14. Hayden
+15. Chubbuck
+16. Star
+17. Jerome
+18. Blackfoot
+19. Garden City
+20. Burley
+21. Rathdrum
+22. Middleton
+23. Hailey
+24. Sandpoint
+25. Payette
+26. Emmett
+27. Fruitland
+28. Rupert
+29. Weiser
+30. Preston
+31. Rigby
+32. Kimberly
+33. Shelley
+34. American Falls
+35. Buhl
+36. Lincoln
+37. McCall
+38. St. Anthony
+39. Gooding
+40. Heyburn
+41. Ketchum
+42. Grangeville
+43. Hidden Springs
+44. Orofino
+45. Mountain Home AFB
+46. Salmon
+47. Soda Springs
+48. Wilder
+49. Spirit Lake
+50. Parma
+
+Note: Lincoln, Hidden Springs and Mountain Home AFB may be census-designated places or other non-incorporated communities rather than incorporated cities. Validate local demand and business coverage before treating each as a dedicated SEO landing page.
+
+### Proposed service categories (not yet business-confirmed)
+1. Residential Carpet Cleaning
+2. Commercial Carpet Cleaning
+3. Upholstery Cleaning
+4. Area Rug Cleaning
+5. Pet Stain & Odor Removal
+6. Tile & Grout Cleaning
+7. Hardwood Floor Cleaning
+8. Carpet Protection
+
+These are proposed from the competitor/reference planning and must be confirmed with the business before final service navigation, dedicated service pages, or service-city pages are published.
+
+### Initial implementation milestone
+The repository now contains a Next.js 15 App Router starter with TypeScript, Tailwind CSS, Lucide icons, a conversion-focused homepage, shared site configuration, and a README. The homepage includes a hero with estimate CTA, service cards, customer-first benefits, a three-step process, an estimate-form UI placeholder, FAQs and footer navigation.
+
+### Launch safeguards and outstanding requirements
+- The estimate form is not connected to a backend/CRM yet and is visibly marked as pending.
+- Business phone, email, domain, hours, actual brand identity, credentials, guarantees, reviews and service availability remain unprovided/unverified; do not invent or publish them.
+- Proposed service categories need business confirmation.
+- Replace illustrative imagery with original or properly licensed business imagery before launch.
+- Homepage metadata currently uses noindex until business details, content and domain are finalized.
+- Run dependency installation, TypeScript checks, lint/build checks and responsive QA before deployment.
+- Do keyword research and local demand validation before generating the 400 service-city pages.
+- Publish only unique, useful pages for places genuinely served; avoid doorway pages and city-name-swapped copy.
