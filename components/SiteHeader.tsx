@@ -35,8 +35,8 @@ export default function SiteHeader() {
     </div>
     </div>
     </div>
-    <a href="/#why-us" className="hidden transition hover:text-[#55c4c2] lg:inline">About Us</a>
-    <a href="/#estimate" className="hidden transition hover:text-[#55c4c2] xl:inline">Contact Us</a>
+    <Link href="/about-us/" className="transition hover:text-[#55c4c2]">About Us</Link>
+    <Link href="/contact-us/" className="transition hover:text-[#55c4c2]">Contact Us</Link>
     </nav>
     <div className="flex flex-col items-stretch gap-2">
     <a href="/#estimate" className="whitespace-nowrap rounded-md bg-[#267f80] px-5 py-3 text-center text-xs font-black tracking-wide transition hover:bg-[#31999a] sm:text-sm">BOOK NOW</a>
