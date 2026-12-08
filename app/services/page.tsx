@@ -5,7 +5,7 @@ import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
- title: "Carpet Cleaning Services in Idaho | Idaho Carpet Care",
+ title: "Carpet Cleaning Services in Idaho",
  description: "Explore Idaho Carpet Care services including residential and commercial carpet cleaning, area rugs, pet stain treatment, upholstery, tile, grout and floor care.",
  alternates: { canonical: "/services/" },
  openGraph: { title: "Carpet Cleaning Services in Idaho", description: "Explore carpet, rug, upholstery and floor-care services from Idaho Carpet Care.", url: "https://idahocarpetcare.com/services/", type: "website" }
