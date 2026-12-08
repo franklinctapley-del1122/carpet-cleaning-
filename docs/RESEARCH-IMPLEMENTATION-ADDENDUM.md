@@ -188,3 +188,29 @@ Local SEO and content-brief application:
 - The exact service-area city/ZIP list and genuine local proof are still required before city-specific copy can be written or published.
 
 Deployment: commits are on `main`; Vercel deployment for the latest metadata commit was queued at the time of this update. Do not mark the copy as live until deployment succeeds and the production page is checked.
+
+## G. Service-menu expansion based on competitor structure — 2026-12-08
+
+Expanded `lib/site.ts` from 8 to 11 dedicated service categories so the Idaho Carpet Care navigation and generated service routes can cover the same breadth of search intents as the supplied competitor menu, using original Idaho-focused descriptions.
+
+The 11 proposed categories are:
+1. Residential Carpet Cleaning
+2. Area Rug Cleaning
+3. Pet Stain & Odor Removal
+4. Carpet & Fiber Protector
+5. Tile & Grout Cleaning
+6. Natural Stone Cleaning
+7. Grout Sealing
+8. Upholstery Cleaning
+9. Hardwood Floor Cleaning
+10. Commercial Carpet Cleaning
+11. Leather Cleaning
+
+New dedicated routes are generated automatically from the shared service data for:
+- `/natural-stone-cleaning/`
+- `/grout-sealing/`
+- `/leather-cleaning/`
+
+The existing Carpet Protection route remains `/carpet-protection/` and its display title is now `Carpet & Fiber Protector` to align with the service intent while retaining the existing URL.
+
+Important verification before launch: the competitor's menu is a content/IA reference, not proof that Idaho Carpet Care performs every listed service. The owner must confirm Natural Stone Cleaning, Grout Sealing, Leather Cleaning and Carpet/Fiber Protector availability, along with the other categories, before publishing them as active offerings. No competitor location, prices, awards, reviews or claims were copied.
