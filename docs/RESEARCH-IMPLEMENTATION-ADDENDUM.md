@@ -214,3 +214,20 @@ New dedicated routes are generated automatically from the shared service data fo
 The existing Carpet Protection route remains `/carpet-protection/` and its display title is now `Carpet & Fiber Protector` to align with the service intent while retaining the existing URL.
 
 Important verification before launch: the competitor's menu is a content/IA reference, not proof that Idaho Carpet Care performs every listed service. The owner must confirm Natural Stone Cleaning, Grout Sealing, Leather Cleaning and Carpet/Fiber Protector availability, along with the other categories, before publishing them as active offerings. No competitor location, prices, awards, reviews or claims were copied.
+
+## H. Homepage section 3 — Our Services — 2026-12-08
+
+Replaced the former short Team / Why Choose Us block and split 8-card service grids with a single full-width, detailed **Our Services** section in the third homepage position, following the supplied Steamer Pros section as an information-architecture and depth reference.
+
+Implementation in `app/page.tsx`:
+- Original Idaho-focused H2 and three substantial explanatory paragraphs.
+- Describes surface-specific care needs and practical estimate information (surface, size, condition, city/ZIP).
+- Displays the uploaded Idaho Carpet Care van-wrap artwork as the section image.
+- Adds estimate and service-area CTAs.
+- Displays all 11 dedicated service cards in a 3-column desktop grid, each linked to its dedicated root-level service URL.
+- Removes the previous duplicate split service grids to keep the homepage structure coherent.
+- Updates the homepage services FAQ to match the 11-category menu.
+
+No competitor wording, San Jose references, family-owned claim, years in business, neighbourhood claims, credentials, free-phone-estimate promise or other unverified business facts were reused. Owner confirmation is still required before claiming each service is currently available.
+
+Commit: `1940f269f5778c993f6fccebf2e29a1b12bf2cf6` (section implementation); follow-up FAQ commit: `34df9ffbb9c1955f762948fe871249bcf30827da`.
