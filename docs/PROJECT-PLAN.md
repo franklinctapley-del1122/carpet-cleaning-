@@ -190,7 +190,7 @@ Before implementation, collect and confirm:
 - Brand selected: Idaho Carpet Care; planned domain: `idahocarpetcare.com` (availability reported by user; purchase and DNS connection not yet confirmed).
 - Initial Next.js foundation, conversion-focused homepage scaffold, brand logo SVG, favicon SVG, header/footer logo placement, and initial metadata created in the repository.
 - Homepage content polish, final page inventory, and real business integrations remain pending.
-- Reusable service detail route created at `/services/[slug]/` for all eight confirmed service categories; page content still needs business-specific review and QA.
+- Reusable service detail route created at root level using `/{service-slug}/` (for example, `/area-rug-cleaning/`) for all eight confirmed service categories; page content still needs business-specific review and QA.
 - City-page implementation.
 - Sitemap and robots.txt generation.
 - Deployment and indexing checks.
