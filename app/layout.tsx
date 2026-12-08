@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     template: "%s | Carpet Cleaning Idaho",
   },
   description: "Explore carpet cleaning services in Idaho and request an estimate. Service details and local availability will be confirmed before launch.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml", alt: "Idaho Carpet Care favicon with Idaho mountains and carpet-cleaning wand" }],
+    shortcut: "/favicon.svg",
+  },
   robots: { index: false, follow: true },
 };
 
