@@ -522,6 +522,7 @@ function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: strin
 }
 
 function ServiceCityLanding({ service, city }: { service: (typeof proposedServices)[number]; city: (typeof serviceCities)[number] }) {
+  const isMountainHome = city.slug === "mountain-home";
   const detail = serviceDetails[service.slug];
   const otherCities = serviceCities.filter((item) => item.slug !== city.slug);
   const relatedServices = proposedServices.filter((item) => item.slug !== service.slug);
