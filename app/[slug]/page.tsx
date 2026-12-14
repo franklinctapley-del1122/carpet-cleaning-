@@ -507,36 +507,77 @@ function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: strin
     ] : []),
     { q: "Do you publish fixed prices for this city?", a: "No city-specific price list has been confirmed. Estimate scope depends on the surface, size, condition, requested service and location." }
   ];
-  if (isJerome) return <main className="min-h-screen bg-white"><SiteHeader />
-    <section className="bg-[#103d32] py-20 text-white sm:py-24"><div className="container-shell">
-      <Link href="/service-areas/" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All Idaho service areas</Link>
-      <p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Jerome, Idaho</p>
-      <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Carpet Cleaning in Jerome, Idaho</h1>
-      <p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">Need carpet cleaning in Jerome, Idaho 83338? Idaho Carpet Care provides residential and commercial carpet cleaning in Jerome. Share your street address, property type, room count and carpet condition to request an estimate.</p>
-      <Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link>
-    </div></section>
-    <section className="section-space"><div className="container-shell max-w-4xl">
-      <p className="eyebrow text-forest">Jerome carpet care guide · ZIP 83338</p>
-      <h2 className="mt-3 text-3xl font-black tracking-tight text-ink">Carpet Cleaning in Jerome, Idaho</h2>
-      <p className="mt-5 leading-8 text-slate-600">Carpet cleaning services in Jerome, Idaho can help homeowners, renters, property managers and local businesses address everyday soil, high-traffic areas and visible spots. If you are searching for carpet cleaning near me in Jerome, Idaho, share the property details and the areas that need attention. The appropriate cleaning approach depends on carpet fibre, backing, condition and previous treatments.</p>
-      <h3 className="mt-8 text-xl font-extrabold text-ink">Residential carpet cleaning</h3>
-      <p className="mt-3 leading-8 text-slate-600">For houses, apartments and rental properties, share the number of rooms, approximate carpeted area, stairs, hallways, furniture and high-traffic areas. For move-in or move-out cleaning, include the handover date and access arrangements.</p>
-      <h3 className="mt-8 text-xl font-extrabold text-ink">Commercial carpet cleaning</h3>
-      <p className="mt-3 leading-8 text-slate-600">For offices, retail spaces and other business properties in Jerome, provide the approximate carpeted area, room layout, foot traffic, operating hours and preferred scheduling window. Ask for a written scope that identifies the areas included and any additional charges.</p>
-      <h3 className="mt-8 text-xl font-extrabold text-ink">Pet stains, odors and high-traffic areas</h3>
-      <p className="mt-3 leading-8 text-slate-600">Describe whether a stain is recent or older, whether an odor returns after spot cleaning and which rooms are affected. Carpet fibre, backing, contamination depth and earlier treatments can affect results. An assessment is needed before promising complete stain or odor removal.</p>
-      <h3 className="mt-8 text-xl font-extrabold text-ink">What to include in an estimate request</h3>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">{["Full Jerome street address and ZIP code 83338","Residential or commercial property type","Room count and approximate carpeted square footage","Carpet fibre and visible condition, if known","Details about stains, pets, odors or traffic lanes","Preferred timing and access requirements"].map(item=><li key={item} className="rounded-xl bg-sand p-4 text-sm leading-6 text-slate-700">{item}</li>)}</ul>
-      <Link href="/#estimate" className="mt-8 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link>
-    </div></section>
-    <section className="section-space bg-sand"><div className="container-shell max-w-4xl">
-      <p className="eyebrow text-forest">Local service questions</p><h2 className="mt-3 text-3xl font-black text-ink">Carpet cleaning in Jerome: FAQs</h2>
-      <div className="mt-8 space-y-4">
-        {[{q:"Do you serve Jerome, Idaho?",a:"Yes. Idaho Carpet Care provides carpet cleaning in Jerome. Share your full address and project details when requesting an estimate."},{q:"What ZIP code should I use for Jerome carpet cleaning?",a:"Jerome is associated with ZIP code 83338. Include your complete street address with your estimate request."},{q:"Can renters and property managers request move-out carpet cleaning?",a:"Yes. Include the move-out date, room count, access arrangements and any property-manager requirements."},{q:"Can Jerome businesses request carpet cleaning?",a:"Yes. Share the carpeted area, room layout, foot traffic and preferred scheduling window so the estimate can reflect the project scope."}].map(item=><details key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}
-      </div>
-    </div></section>
-    <div className="h-12" />
-  </main>;
+  if (isJerome) {
+    const jeromeServiceImages: Record<string, string> = {
+      "residential-carpet-cleaning": "/brand/Residential%20Carpet%20Cleaning.webp",
+      "area-rug-cleaning": "/brand/Area%20Rug%20Cleaning.webp",
+      "pet-stain-odor-removal": "/brand/Pet%20Stain%20%26%20Odor%20Removal.webp",
+      "carpet-protection": "/brand/Carpet%20%26%20Fiber%20Protector.webp",
+      "tile-grout-cleaning": "/brand/Tile%20%26%20Grout%20Cleaning.webp",
+      "natural-stone-cleaning": "/brand/Natural%20Stone%20Cleaning.webp",
+      "grout-sealing": "/brand/Grout%20Sealing.webp",
+      "upholstery-cleaning": "/brand/Upholstery%20Cleaning.webp",
+      "commercial-carpet-cleaning": "/brand/Commercial%20Carpet%20Cleaning.webp",
+      "leather-cleaning": "/brand/Leather%20Cleaning.webp",
+    };
+    const jeromeServiceCopy: Record<string, string> = {
+      "residential-carpet-cleaning": "Explore residential carpet cleaning for living rooms, bedrooms, stairs and hallways. Share room count, carpet condition, traffic-lane soil and any spots that need attention.",
+      "area-rug-cleaning": "Learn about area rug cleaning for different fibres, dyes, backing and construction. Include rug dimensions and photos of stains, fringe or colour concerns.",
+      "pet-stain-odor-removal": "Find out about pet stain and odor treatment for affected carpet areas. Stain age, fibre, backing and contamination depth all influence the appropriate approach.",
+      "carpet-protection": "Explore carpet and fiber protector options after cleaning. Product suitability depends on carpet fibre, manufacturer guidance and existing treatments.",
+      "tile-grout-cleaning": "See tile and grout cleaning information for suitable hard surfaces. Tile material, grout condition and soil buildup help determine the cleaning approach.",
+      "natural-stone-cleaning": "Review natural stone cleaning considerations for marble, travertine and other stone surfaces. Stone type, finish and condition matter when selecting care.",
+      "grout-sealing": "Learn when grout sealing may be appropriate after preparation. Grout condition, tile material and existing sealer should be assessed first.",
+      "upholstery-cleaning": "Explore upholstery cleaning for sofas, chairs and other fabric furniture. Fibre content, care labels, dyes and cushion construction guide suitable treatment.",
+      "commercial-carpet-cleaning": "Review commercial carpet cleaning for offices and business spaces. Include carpeted area, foot traffic, operating hours and access requirements.",
+      "leather-cleaning": "Learn about leather cleaning considerations for different leather types and finishes. Share the item details, care guidance and current condition.",
+      "hardwood-floor-cleaning": "Explore hardwood floor cleaning considerations for solid and engineered wood. The floor finish and manufacturer care instructions guide suitable maintenance."
+    };
+    return <main className="min-h-screen bg-white"><SiteHeader />
+      <section className="bg-[#103d32] py-20 text-white sm:py-24"><div className="container-shell">
+        <Link href="/service-areas/" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All Idaho service areas</Link>
+        <p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Jerome, Idaho</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Carpet Cleaning in Jerome, Idaho</h1>
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">Need carpet cleaning in Jerome, Idaho 83338? Idaho Carpet Care provides residential and commercial carpet cleaning in Jerome. Share your street address, property type, room count and carpet condition to request an estimate.</p>
+        <Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link>
+      </div></section>
+      <section className="section-space"><div className="container-shell max-w-4xl">
+        <p className="eyebrow text-forest">Jerome carpet care guide · ZIP 83338</p>
+        <h2 className="mt-3 text-3xl font-black tracking-tight text-ink">Carpet Cleaning in Jerome, Idaho</h2>
+        <p className="mt-5 leading-8 text-slate-600">Carpet cleaning services in Jerome, Idaho can help homeowners, renters, property managers and local businesses address everyday soil, high-traffic areas and visible spots. If you are searching for carpet cleaning near me in Jerome, Idaho, share the property details and the areas that need attention. The appropriate cleaning approach depends on carpet fibre, backing, condition and previous treatments.</p>
+        <h3 className="mt-8 text-xl font-extrabold text-ink">Residential carpet cleaning</h3>
+        <p className="mt-3 leading-8 text-slate-600">For houses, apartments and rental properties, share the number of rooms, approximate carpeted area, stairs, hallways, furniture and high-traffic areas. For move-in or move-out cleaning, include the handover date and access arrangements.</p>
+        <h3 className="mt-8 text-xl font-extrabold text-ink">Commercial carpet cleaning</h3>
+        <p className="mt-3 leading-8 text-slate-600">For offices, retail spaces and other business properties in Jerome, provide the approximate carpeted area, room layout, foot traffic, operating hours and preferred scheduling window. Ask for a written scope that identifies the areas included and any additional charges.</p>
+        <h3 className="mt-8 text-xl font-extrabold text-ink">Pet stains, odors and high-traffic areas</h3>
+        <p className="mt-3 leading-8 text-slate-600">Describe whether a stain is recent or older, whether an odor returns after spot cleaning and which rooms are affected. Carpet fibre, backing, contamination depth and earlier treatments can affect results. An assessment is needed before promising complete stain or odor removal.</p>
+      </div></section>
+      <section className="section-space bg-sand"><div className="container-shell">
+        <p className="eyebrow text-forest">Local cleaning options</p>
+        <h2 className="mt-3 text-3xl font-black text-ink">Our Services in Jerome</h2>
+        <p className="mt-4 max-w-3xl leading-7 text-slate-600">Explore the cleaning services listed below for Jerome properties. Each service links to its dedicated Jerome page for details about the material, project scope and estimate information.</p>
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {proposedServices.map((item) => <article key={item.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            {jeromeServiceImages[item.slug] ? <img src={jeromeServiceImages[item.slug]} alt={item.title + " in Jerome, Idaho"} className="h-44 w-full bg-slate-100 object-cover" loading="lazy"/> : <div className="grid h-44 place-items-center bg-[#e8eee9] text-sm font-bold text-forest">{item.title}</div>}
+            <div className="p-5"><h3 className="text-lg font-extrabold text-ink">{item.title} in Jerome</h3><p className="mt-3 text-sm leading-6 text-slate-600">{jeromeServiceCopy[item.slug] ?? item.description}</p><Link href={`/${item.slug}-jerome-id/`} className="mt-4 inline-flex items-center gap-2 font-bold text-forest underline underline-offset-4">Learn more about {item.title.toLowerCase()} <ArrowRight size={15}/></Link></div>
+          </article>)}
+        </div>
+      </div></section>
+      <section className="section-space"><div className="container-shell max-w-4xl">
+        <p className="eyebrow text-forest">Jerome project planning</p><h2 className="mt-3 text-3xl font-black text-ink">Serving Homes and Businesses in Jerome</h2>
+        <p className="mt-5 leading-8 text-slate-600">For an estimate, share your Jerome street address and ZIP code 83338, property type, room count or approximate floor area, surface material, visible stains and preferred timing. These details help define the work and prepare an accurate estimate.</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">{["Full Jerome street address and ZIP code 83338","Residential or commercial property type","Room count and approximate carpeted square footage","Carpet fibre and visible condition, if known","Details about stains, pets, odors or traffic lanes","Preferred timing and access requirements"].map(item=><li key={item} className="rounded-xl bg-sand p-4 text-sm leading-6 text-slate-700">{item}</li>)}</ul>
+        <Link href="/#estimate" className="mt-8 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link>
+      </div></section>
+      <section className="section-space bg-sand"><div className="container-shell max-w-4xl">
+        <p className="eyebrow text-forest">Local service questions</p><h2 className="mt-3 text-3xl font-black text-ink">Carpet cleaning in Jerome: FAQs</h2>
+        <div className="mt-8 space-y-4">
+          {[{q:"Do you serve Jerome, Idaho?",a:"Yes. Idaho Carpet Care serves Jerome. Share your full address and project details when requesting an estimate."},{q:"What ZIP code should I use for Jerome carpet cleaning?",a:"Jerome is associated with ZIP code 83338. Include your complete street address with your estimate request."},{q:"Can renters and property managers request move-out carpet cleaning?",a:"Yes. Include the move-out date, room count, access arrangements and any property-manager requirements."},{q:"Can Jerome businesses request carpet cleaning?",a:"Yes. Share the carpeted area, room layout, foot traffic and preferred scheduling window so the estimate can reflect the project scope."}].map(item=><details key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}
+        </div>
+      </div></section>
+      <div className="h-12" />
+    </main>;
+  }
   return <main className="min-h-screen bg-white"><SiteHeader />
     <section className="bg-[#103d32] py-20 text-white sm:py-24"><div className="container-shell"><div className="flex flex-wrap gap-4"><Link href="/service-areas/" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All Idaho service areas</Link><Link href="/services/" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white">Explore all services <ArrowRight size={15}/></Link></div><p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Local service information</p><h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Carpet Cleaning in {cityName}, Idaho</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">{description} Contact the business with your ZIP code to confirm whether the address is currently within its service area.</p>{isBoiseCity && <p className="mt-4 max-w-3xl text-sm leading-7 text-white/75">Boise location references may include Downtown Boise, North End, East End, West End, West Bench, Central Bench, Depot Bench, Collister, Hillcrest, Vista, Southeast Boise and Barber Valley. These neighborhood names help describe a location; they do not guarantee service coverage.</p>}{isNampa && <p className="mt-4 max-w-3xl text-sm leading-7 text-white/75">Nampa location references include North Nampa, City Center, the University District and the Old Nampa area. Use the exact street address or ZIP code for an availability check; these geographic references do not guarantee service coverage.</p>}{isCaldwell && <p className="mt-4 max-w-3xl text-sm leading-7 text-white/75">Caldwell location references include Downtown, Old Town, the Historic District, College District and the Indian Creek corridor. Share the exact address or ZIP code for a service-area check; area names do not guarantee coverage.</p>}<Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Ask About Availability <ArrowRight size={18}/></Link></div></section>
     
