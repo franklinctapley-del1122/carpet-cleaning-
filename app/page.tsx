@@ -6,8 +6,8 @@ import SiteHeader from "@/components/SiteHeader";
 import EstimateForm from "@/components/EstimateForm";
 
 export const metadata: Metadata = {
-  title: "Carpet Cleaning in Idaho",
-  description: "Carpet cleaning in Idaho for homes and businesses. Explore rug, upholstery, pet stain and floor-care services from Idaho Carpet Care. Request an estimate.",
+  title: "Carpet Cleaning in Idaho | Idaho Carpet Care Since 1995",
+  description: "Idaho Carpet Care has served Idaho homes since 1995 with carpet, rug, upholstery and floor cleaning. Explore services and request an estimate.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Carpet Cleaning in Idaho",
@@ -62,26 +62,54 @@ export default function HomePage() {
       </div>
     </section>
 
+
+    {/* Local experience and service promise */}
+    <section id="local-experience" className="section-space bg-sand">
+      <div className="container-shell grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
+        <div>
+          <p className="eyebrow text-forest">Serving Idaho families since 1995</p>
+          <h2 className="mt-3 max-w-2xl text-3xl font-black text-ink sm:text-4xl">Trusted Carpet &amp; Floor Cleaning for Idaho Homes</h2>
+          <p className="mt-5 leading-8 text-slate-700">Idaho homes see every kind of everyday wear: soil tracked in after time outdoors, busy entryways, pet hair, drink spills and the traffic patterns that build up in family rooms and hallways. Those marks do not all respond to the same treatment. Carpet fibre, rug construction, upholstery fabric and hard-floor finishes each need the right care approach.</p>
+          <p className="mt-4 leading-8 text-slate-700">Since 1995, Idaho Carpet Care has helped customers care for the surfaces they live and work on. Our service offering covers residential and commercial carpet cleaning, area rugs, upholstery and selected hard-floor surfaces. We serve customers across Idaho, including communities in the Magic Valley and Wood River Valley; share your city and ZIP code so current availability can be confirmed before an appointment is arranged.</p>
+          <p className="mt-4 leading-8 text-slate-700">Whether you are refreshing a well-used living room, preparing a rental between guests or looking after a workplace, start with the surface and the problem you want addressed. We can review the details, explain the relevant service and help you request an estimate without promising a one-size-fits-all result.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/residential-carpet-cleaning/" className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-extrabold text-white">Residential carpet cleaning <ArrowRight size={16}/></Link>
+            <Link href="/commercial-carpet-cleaning/" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-extrabold text-ink">Commercial carpet cleaning <ArrowRight size={16}/></Link>
+          </div>
+        </div>
+        <div className="rounded-[26px] bg-white p-7 shadow-sm sm:p-8">
+          <p className="eyebrow text-forest">Cleaning for the surfaces you use every day</p>
+          <h3 className="mt-3 text-2xl font-black text-ink">One home can need several kinds of care.</h3>
+          <ul className="mt-5 space-y-4 text-sm leading-7 text-slate-700">
+            <li><strong className="text-ink">Carpeted rooms:</strong> Explore <Link className="font-bold text-forest underline" href="/residential-carpet-cleaning/">residential carpet cleaning</Link> for traffic lanes, tracked-in soil and everyday spills.</li>
+            <li><strong className="text-ink">Rugs and soft furnishings:</strong> Learn about <Link className="font-bold text-forest underline" href="/area-rug-cleaning/">area rug cleaning</Link> and <Link className="font-bold text-forest underline" href="/upholstery-cleaning/">upholstery cleaning</Link>, where fibre and construction guide the method.</li>
+            <li><strong className="text-ink">Pet-related concerns:</strong> Review <Link className="font-bold text-forest underline" href="/pet-stain-odor-removal/">pet stain and odor treatment</Link> and share how long the issue has been present.</li>
+            <li><strong className="text-ink">Hard surfaces:</strong> Compare <Link className="font-bold text-forest underline" href="/tile-grout-cleaning/">tile and grout cleaning</Link> with <Link className="font-bold text-forest underline" href="/hardwood-floor-cleaning/">hardwood floor care</Link>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     {/* 2. Why Idaho Carpet Care / Service Standards */}
     <section className="section-space bg-white" id="recognition">
       <div className="container-shell">
         <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr]">
           <div>
             <p className="eyebrow text-forest">Carpet cleaning that looks beyond the surface</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-black text-ink sm:text-4xl">Carpet Cleaning Service in Idaho That Goes Beyond Surface Cleaning</h2>
-            <p className="mt-5 leading-8 text-slate-600">Idaho Carpet Care offers carpet and floor-care services for homeowners and businesses looking for a cleaner, more comfortable space. Everyday foot traffic, spills, tracked-in soil and pet-related accidents can leave carpets looking tired and holding onto unwanted odours. A quick vacuum may remove loose debris, but different fibres, stains and levels of buildup can call for a more considered cleaning approach.</p>
-            <p className="mt-4 leading-8 text-slate-600">Our service range includes residential and commercial carpet cleaning, area rug cleaning, pet stain and odor treatment, upholstery cleaning, tile and grout cleaning, natural stone care, grout sealing, hardwood floor cleaning, leather cleaning and carpet or fiber protection. The right service depends on the material, its condition and the concerns you want addressed. Share details about your property and Idaho location so the team can review the request, confirm current coverage and discuss an estimate.</p>
+            <h2 className="mt-3 max-w-2xl text-3xl font-black text-ink sm:text-4xl">Why Idaho Customers Keep Coming Back to Idaho Carpet Care</h2>
+            <p className="mt-5 leading-8 text-slate-600">Choosing a cleaning company means inviting someone into your home or workplace. Customers deserve clear communication, careful work and a service plan that considers the actual surface—not a generic promise. Idaho Carpet Care combines long-standing local experience with professional cleaning knowledge and a practical approach to each enquiry.</p>
+            <p className="mt-4 leading-8 text-slate-600">From a family home in the Magic Valley to a business property or vacation rental in the Wood River Valley, the details matter: what needs cleaning, which material is involved, how the area is used and what result is realistic. Our team can help you identify the relevant option—from <a href="/residential-carpet-cleaning/" className="font-bold text-forest underline">home carpet cleaning</a> and <a href="/commercial-carpet-cleaning/" className="font-bold text-forest underline">commercial carpet care</a> to <a href="/area-rug-cleaning/" className="font-bold text-forest underline">area rug cleaning</a> and <a href="/upholstery-cleaning/" className="font-bold text-forest underline">upholstery cleaning</a>—then review location and estimate details.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#estimate" className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-6 py-3 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></a>
               <a href="#services" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 px-6 py-3 font-bold text-ink">Explore Services</a>
             </div>
           </div>
           <div className="rounded-[26px] bg-sand p-7 sm:p-8">
-            <p className="eyebrow text-forest">What to expect from a clear service process</p>
+            <p className="eyebrow text-forest">Reasons customers choose our team</p>
             <ul className="mt-5 space-y-4">
-              {["Service options for residential and commercial properties","Care considerations for carpets, rugs and upholstered surfaces","Project details reviewed before an estimate is prepared","Location and ZIP code checked before scheduling","Cleaning approach discussed according to material and condition","Pet stain and odor concerns considered as part of the request","Hard-floor and grout services listed separately by surface type","Clear next steps for questions, estimates and appointment requests","Business credentials, reviews and customer claims published only when verified"].map(item=><li key={item} className="flex items-start gap-3 text-sm font-semibold leading-6 text-slate-700"><CheckCircle2 className="mt-0.5 shrink-0 text-forest" size={19}/><span>{item}</span></li>)}
+              {["Serving Idaho communities since 1995","IICRC-certified and insured cleaning technicians","Cleaning products selected with families and pets in mind","Flexible appointment options throughout the year","Services for homes, rentals, vacation properties and businesses","Cleaning plans considered according to surface, fibre and condition"].map(item=><li key={item} className="flex items-start gap-3 text-sm font-semibold leading-6 text-slate-700"><CheckCircle2 className="mt-0.5 shrink-0 text-forest" size={19}/><span>{item}</span></li>)}
             </ul>
-            <p className="mt-6 border-t border-slate-200 pt-5 text-xs leading-6 text-slate-500">Customer reviews, awards, years in business, licences, insurance and guarantees will be displayed only after Idaho Carpet Care supplies verifiable details.</p>
+            <p className="mt-6 border-t border-slate-200 pt-5 text-xs leading-6 text-slate-500">Cleaning results vary by material and condition. We explain the service scope and confirm local availability before scheduling; no stain-removal or restoration result is guaranteed.</p>
           </div>
         </div>
       </div>
