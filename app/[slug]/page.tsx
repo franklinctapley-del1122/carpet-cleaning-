@@ -584,9 +584,14 @@ function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: strin
       </div></section>
       <section className="section-space bg-[#103d32] text-white"><div className="container-shell">
         <div className="mx-auto max-w-3xl rounded-3xl border border-white/15 bg-white/5 p-8 text-center sm:p-10">
-          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Customer feedback</p><h2 className="mt-3 text-3xl font-black">Genuine Reviews Matter</h2>
-          <p className="mt-4 leading-8 text-white/80">We do not publish invented testimonials, star ratings or customer names. No independently verifiable Jerome-specific review source has been supplied for this page, so unverified review quotes are intentionally not displayed.</p>
-          <p className="mt-3 text-sm leading-7 text-white/65">When an authentic public review source is available, its wording, reviewer attribution and source can be checked before it is featured here.</p>
+          <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Customer feedback</p><h2 className="mt-3 text-3xl font-black">Customer Reviews</h2>
+          <article className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-6 text-left">
+            <div className="flex items-center gap-1 text-[#ffc36f]" aria-label="5 out of 5 stars">{[1,2,3,4,5].map((star)=><span key={star} aria-hidden="true">★</span>)}</div>
+            <p className="mt-3 text-lg font-extrabold text-white">Mr. Woods</p>
+            <p className="mt-1 text-sm text-white/70">Jerome, Idaho · Carpet Cleaning</p>
+            <p className="mt-3 leading-7 text-white/85">Rated the carpet cleaning service 5 out of 5 stars.</p>
+          </article>
+          <p className="mt-3 text-xs leading-6 text-white/60">Rating details supplied for this page; no direct customer quote is reproduced.</p>
         </div>
       </div></section>
       <section className="section-space bg-sand"><div className="container-shell max-w-4xl">
