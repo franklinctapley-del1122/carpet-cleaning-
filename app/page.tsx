@@ -35,7 +35,7 @@ type ServiceItem = (typeof proposedServices)[number];
 function ServiceCards({ items }: { items: readonly ServiceItem[] }) {
   return <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{items.map((service, index) => (
     <article key={service.slug} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-      {service.slug === "residential-carpet-cleaning" ? <img src="/brand/Residential%20Carpet%20Cleaning.webp" alt="Residential carpet cleaning by Idaho Carpet Care" className="mb-5 h-48 w-full rounded-xl object-cover object-center"/> : <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22}/></div>}
+      {["residential-carpet-cleaning", "commercial-carpet-cleaning"].includes(service.slug) ? <img src={service.slug === "commercial-carpet-cleaning" ? "/brand/Commercial%20Carpet%20Cleaning.webp" : "/brand/Residential%20Carpet%20Cleaning.webp"} alt={service.title + " by Idaho Carpet Care"} className="mb-5 h-48 w-full rounded-xl object-cover object-center"/> : <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22}/></div>}
       <h3 className="text-lg font-extrabold leading-snug text-ink">{service.title}</h3>
       <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-600">{service.description}</p>
       <Link href={`/${service.slug}/`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest group-hover:gap-3">Explore service <ArrowRight size={16}/></Link>
@@ -112,7 +112,7 @@ export default function HomePage() {
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {proposedServices.map(service=><article key={service.slug} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-            {service.slug === "residential-carpet-cleaning" ? <img src="/brand/Residential%20Carpet%20Cleaning.webp" alt="Residential carpet cleaning by Idaho Carpet Care" className="mb-5 h-48 w-full rounded-xl object-cover object-center"/> : <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22}/></div>}
+            {["residential-carpet-cleaning", "commercial-carpet-cleaning"].includes(service.slug) ? <img src={service.slug === "commercial-carpet-cleaning" ? "/brand/Commercial%20Carpet%20Cleaning.webp" : "/brand/Residential%20Carpet%20Cleaning.webp"} alt={service.title + " by Idaho Carpet Care"} className="mb-5 h-48 w-full rounded-xl object-cover object-center"/> : <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-mint text-forest"><Sparkles size={22}/></div>}
             <h3 className="text-lg font-extrabold leading-snug text-ink">{service.title}</h3>
             <p className="mt-3 min-h-[96px] text-sm leading-6 text-slate-600">{service.description}</p>
             <Link href={`/${service.slug}/`} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-forest group-hover:gap-3">Explore service <ArrowRight size={16}/></Link>
