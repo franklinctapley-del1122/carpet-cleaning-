@@ -509,17 +509,13 @@ function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: strin
   ];
   return <main className="min-h-screen bg-white"><SiteHeader />
     <section className="relative isolate overflow-hidden bg-[#103d32] py-24 text-white sm:py-32">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-cover bg-center"
-        style={{ backgroundImage: `url("/brand/Colorful%20Idaho%20Carpet%20Care%20Van%20Wrap.png")` }}
-      />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-cover bg-center" style={{ backgroundImage: `url("/brand/Colorful%20Idaho%20Carpet%20Care%20Van%20Wrap.png")` }} />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#082d26]/75" />
       <div className="container-shell">
         <Link href="/#services" className="inline-flex items-center gap-2 text-sm font-bold text-white/85 hover:text-white"><ArrowLeft size={16}/> All services</Link>
-        <p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Service information</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">{service.title} in Idaho</h1>
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-white/90">{service.description} Ask about current availability and request an estimate for your location.</p>
+        <p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Local service information</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">Carpet Cleaning in {cityName}, Idaho</h1>
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-white/90">Explore carpet cleaning information for {cityName}. Share your exact address and project details to confirm service availability and request an estimate.</p>
         <Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link>
       </div>
     </section>
