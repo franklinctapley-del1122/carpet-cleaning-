@@ -518,7 +518,7 @@ function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: strin
     <section className="section-space"><div className="container-shell max-w-4xl">
       <p className="eyebrow text-forest">Jerome carpet care guide · ZIP 83338</p>
       <h2 className="mt-3 text-3xl font-black tracking-tight text-ink">Carpet Cleaning in Jerome, Idaho</h2>
-      <p className="mt-5 leading-8 text-slate-600">Carpet cleaning in Jerome can help homeowners, renters, property managers and local businesses address everyday soil, high-traffic areas and visible spots. The appropriate cleaning approach depends on carpet fibre, backing, condition and previous treatments.</p>
+      <p className="mt-5 leading-8 text-slate-600">Carpet cleaning services in Jerome, Idaho can help homeowners, renters, property managers and local businesses address everyday soil, high-traffic areas and visible spots. If you are searching for carpet cleaning near me in Jerome, Idaho, share the property details and the areas that need attention. The appropriate cleaning approach depends on carpet fibre, backing, condition and previous treatments.</p>
       <h3 className="mt-8 text-xl font-extrabold text-ink">Residential carpet cleaning</h3>
       <p className="mt-3 leading-8 text-slate-600">For houses, apartments and rental properties, share the number of rooms, approximate carpeted area, stairs, hallways, furniture and high-traffic areas. For move-in or move-out cleaning, include the handover date and access arrangements.</p>
       <h3 className="mt-8 text-xl font-extrabold text-ink">Commercial carpet cleaning</h3>
