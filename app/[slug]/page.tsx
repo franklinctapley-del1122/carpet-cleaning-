@@ -511,7 +511,6 @@ function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: strin
     const jeromeServiceImages: Record<string, string> = {
       "residential-carpet-cleaning": "/brand/Residential%20Carpet%20Cleaning.webp",
       "area-rug-cleaning": "/brand/Area%20Rug%20Cleaning.webp",
-      "pet-stain-odor-removal": "/brand/Pet%20Stain%20%26%20Odor%20Removal.webp",
       "carpet-protection": "/brand/Carpet%20%26%20Fiber%20Protector.webp",
       "tile-grout-cleaning": "/brand/Tile%20%26%20Grout%20Cleaning.webp",
       "natural-stone-cleaning": "/brand/Natural%20Stone%20Cleaning.webp",
