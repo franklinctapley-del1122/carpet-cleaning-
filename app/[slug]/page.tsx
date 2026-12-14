@@ -250,7 +250,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
     if (city.slug === "jerome") {
       const jeromeTitle = "Carpet Cleaning in Jerome, ID 83338 | Homes & Businesses";
-      const jeromeDescription = "Explore carpet cleaning options in Jerome, Idaho for homes, rentals and businesses. Ask about carpet care, pet stain assessment, area rugs and upholstery; share your full address to confirm availability and request an estimate.";
+      const jeromeDescription = "Residential and commercial carpet cleaning in Jerome, Idaho 83338. Request an estimate for home, rental or business carpet cleaning from Idaho Carpet Care.";
       return { title: jeromeTitle, description: jeromeDescription, alternates: { canonical: `/carpet-cleaning-${city.slug}-id/` }, robots: { index: true, follow: true }, openGraph: { title: `${jeromeTitle} | ${siteConfig.name}`, description: jeromeDescription, type: "website" } };
     }
     if (city.slug === "star") {
