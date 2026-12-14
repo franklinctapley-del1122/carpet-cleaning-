@@ -556,10 +556,12 @@ function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: strin
         <p className="eyebrow text-forest">Local cleaning options</p>
         <h2 className="mt-3 text-3xl font-black text-ink">Our Services in Jerome</h2>
         <p className="mt-4 max-w-3xl leading-7 text-slate-600">Explore the cleaning services listed below for Jerome properties. Each service links to its dedicated Jerome page for details about the material, project scope and estimate information.</p>
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {proposedServices.map((item) => <article key={item.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            {jeromeServiceImages[item.slug] ? <img src={jeromeServiceImages[item.slug]} alt={item.title + " in Jerome, Idaho"} className="h-44 w-full bg-slate-100 object-cover" loading="lazy"/> : <div className="grid h-44 place-items-center bg-[#e8eee9] text-sm font-bold text-forest">{item.title}</div>}
-            <div className="p-5"><h3 className="text-lg font-extrabold text-ink">{item.title} in Jerome</h3><p className="mt-3 text-sm leading-6 text-slate-600">{jeromeServiceCopy[item.slug] ?? item.description}</p><Link href={`/${item.slug}-jerome-id/`} className="mt-4 inline-flex items-center gap-2 font-bold text-forest underline underline-offset-4">Learn more about {item.title.toLowerCase()} <ArrowRight size={15}/></Link></div>
+        <div className="mt-8 mx-auto flex max-w-4xl flex-col gap-5 pb-[35vh]">
+          {proposedServices.map((item, index) => <article key={item.slug} style={{ top: `calc(6rem + ${index * 13}px)`, zIndex: index + 1 }} className="sticky overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+            <div className="grid sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+              {jeromeServiceImages[item.slug] ? <img src={jeromeServiceImages[item.slug]} alt={item.title + " in Jerome, Idaho"} className="h-40 w-full bg-slate-100 object-cover sm:h-full sm:min-h-64" loading="lazy"/> : <div className="grid min-h-40 place-items-center bg-[#e8eee9] p-4 text-sm font-bold text-forest sm:min-h-64">{item.title}</div>}
+              <div className="p-5 sm:p-7"><p className="text-xs font-extrabold uppercase tracking-widest text-forest">Jerome cleaning service {index + 1}</p><h3 className="mt-2 text-xl font-extrabold text-ink">{item.title} in Jerome</h3><p className="mt-3 text-sm leading-6 text-slate-600">{jeromeServiceCopy[item.slug] ?? item.description}</p><Link href={`/${item.slug}-jerome-id/`} className="mt-4 inline-flex items-center gap-2 font-bold text-forest underline underline-offset-4">Learn more about {item.title.toLowerCase()} <ArrowRight size={15}/></Link></div>
+            </div>
           </article>)}
         </div>
       </div></section>
