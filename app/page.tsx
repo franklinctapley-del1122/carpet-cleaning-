@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ChevronDown, MapPin, Sparkles, Star, ShieldCheck, Building2, Image as ImageIcon, Instagram, Facebook } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Sparkles, Star, Building2 } from "lucide-react";
 import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
 import EstimateForm from "@/components/EstimateForm";
