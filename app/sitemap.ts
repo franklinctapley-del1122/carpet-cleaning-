@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { proposedServices, serviceCities, priorityServiceCitySet } from "@/lib/site";
+import { proposedServices, serviceCities } from "@/lib/site";
 
 const baseUrl = "https://idahocarpetcare.com";
 
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const serviceCityPages: MetadataRoute.Sitemap = proposedServices.flatMap((service) =>
     serviceCities
-      .filter((city) => priorityServiceCitySet.has(`${service.slug}-${city.slug}-id`))
+      .filter(() => true)
       .map((city) => ({
         url: `${baseUrl}/${service.slug}-${city.slug}-id/`,
         changeFrequency: "monthly" as const,
