@@ -76,3 +76,21 @@ export const serviceCities = [
   { name: "Salmon", slug: "salmon" },
   { name: "Soda Springs", slug: "soda-springs" },
 ] as const;
+
+
+// Keep city/service landing pages in the index only when Search Console shows real traction.
+// Other generated combinations stay crawlable but noindex until they have unique local evidence.
+export const priorityServiceCitySlugs = [
+  "carpet-protection-jerome-id",
+  "commercial-carpet-cleaning-hailey-id",
+  "grout-sealing-american-falls-id",
+  "hardwood-floor-cleaning-emmett-id",
+  "pet-stain-odor-removal-rathdrum-id",
+  "area-rug-cleaning-ammon-id",
+  "carpet-protection-eagle-id",
+  "commercial-carpet-cleaning-preston-id",
+  "commercial-carpet-cleaning-rigby-id",
+  "grout-sealing-rathdrum-id",
+] as const;
+
+export const priorityServiceCitySet = new Set<string>(priorityServiceCitySlugs);
