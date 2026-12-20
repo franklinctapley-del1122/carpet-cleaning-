@@ -309,6 +309,7 @@ function RelatedServices({ currentSlug }: { currentSlug?: string }) {
 }
 
 function CityLanding({ cityName, citySlug }: { cityName: string; citySlug: string }) {
+  const isKimberly = citySlug === "kimberly";
   const cityServices = proposedServices.filter((item) => ["residential-carpet-cleaning", "area-rug-cleaning", "pet-stain-odor-removal", "upholstery-cleaning", "commercial-carpet-cleaning"].includes(item.slug));
   const isBoiseCity = citySlug === "boise-city";
   const isMeridian = citySlug === "meridian";
