@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, MapPin, ClipboardList, Sparkles } from "lucide-react";
-import { proposedServices, serviceCities, siteConfig, priorityServiceCitySet } from "@/lib/site";
+import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -203,7 +203,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (serviceCity) {
     const title = `${serviceCity.service.title} in ${serviceCity.city.name}, Idaho`;
     const description = `${serviceCity.service.title} information for ${serviceCity.city.name}, Idaho. Share your ZIP code and project details to confirm current availability and request an estimate.`;
-    return { title, description, alternates: { canonical: `/${slug}/` }, robots: { index: priorityServiceCitySet.has(slug), follow: true }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+    return { title, description, alternates: { canonical: `/${slug}/` }, robots: { index: true, follow: true }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
   }
   if (service) {
     const title = `${service.title} in Idaho`;
