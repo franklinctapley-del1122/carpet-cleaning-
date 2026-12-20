@@ -91,6 +91,17 @@ export const priorityServiceCitySlugs = [
   "commercial-carpet-cleaning-preston-id",
   "commercial-carpet-cleaning-rigby-id",
   "grout-sealing-rathdrum-id",
+  "area-rug-cleaning-meridian-id",
+  "carpet-cleaning-grangeville-id",
+  "carpet-cleaning-hayden-id",
+  "carpet-cleaning-salmon-id",
+  "carpet-protection-hailey-id",
+  "carpet-protection-meridian-id",
+  "carpet-protection-salmon-id",
+  "grout-sealing-blackfoot-id",
+  "grout-sealing-buhl-id",
+  "grout-sealing-meridian-id",
+  "grout-sealing-middleton-id",
 ] as const;
 
 export const priorityServiceCitySet = new Set<string>(priorityServiceCitySlugs);
