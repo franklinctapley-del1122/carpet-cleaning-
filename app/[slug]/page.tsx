@@ -213,8 +213,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title, description, alternates: { canonical: `/${slug}/` }, robots: { index: true, follow: true }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
   }
   if (service) {
-    const title = `${service.title} in Idaho`;
-    const description = service.description.length > 155 ? service.description.slice(0, 152).trimEnd() + "..." : service.description;
+    const title = service.slug === "commercial-carpet-cleaning" ? "Commercial Carpet Cleaning in Idaho | Idaho Carpet Care" : `${service.title} in Idaho`;
+    const description = service.slug === "commercial-carpet-cleaning" ? "Commercial carpet cleaning for Idaho offices, retail spaces and business facilities. Explore carpet care options and request a project-specific estimate." : service.description.length > 155 ? service.description.slice(0, 152).trimEnd() + "..." : service.description;
     return { title, description, alternates: { canonical: `/${service.slug}/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
   }
   if (city) {
