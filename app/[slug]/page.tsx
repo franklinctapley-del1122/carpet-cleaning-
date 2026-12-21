@@ -659,127 +659,120 @@ export default async function ServicePage({ params }: Props) {
   const related = proposedServices.filter((item) => item.slug !== service.slug);
   if (!detail) notFound();
   return <main className="min-h-screen bg-white"><SiteHeader />
-    <nav aria-label="Breadcrumb" className="border-b border-slate-200/70 bg-white/90 backdrop-blur">
-      <div className="container-shell flex flex-wrap items-center gap-2 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
-        <Link href="/" className="hover:text-forest">Home</Link><span aria-hidden="true">/</span>
-        <Link href="/services/" className="hover:text-forest">Services</Link><span aria-hidden="true">/</span>
-        <span aria-current="page" className="font-semibold text-ink">{service.title}</span>
+    <nav aria-label="Breadcrumb" className="border-b border-slate-200 bg-white">
+      <div className="container-shell flex flex-wrap items-center gap-2 py-4 text-xs font-semibold text-slate-500">
+        <Link href="/" className="hover:text-[#087d91]">Home</Link><span>/</span><Link href="/services/" className="hover:text-[#087d91]">Services</Link><span>/</span><span aria-current="page" className="text-slate-800">{service.title}</span>
       </div>
     </nav>
-    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_rgba(244,163,64,0.22),_transparent_38%),linear-gradient(125deg,#092b24_0%,#103d32_52%,#174b3e_100%)] py-16 text-white sm:py-24">
-      <div className="container-shell relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        {["residential-carpet-cleaning", "commercial-carpet-cleaning", "area-rug-cleaning", "carpet-protection", "grout-sealing", "leather-cleaning", "natural-stone-cleaning", "tile-grout-cleaning", "upholstery-cleaning"].includes(service.slug) && <img src={service.slug === "residential-carpet-cleaning" ? "/brand/Residential%20Carpet%20Cleaning.webp" : service.slug === "commercial-carpet-cleaning" ? "/brand/Commercial%20Carpet%20Cleaning.webp" : service.slug === "area-rug-cleaning" ? "/brand/Area%20Rug%20Cleaning.webp" : service.slug === "carpet-protection" ? "/brand/Carpet%20%26%20Fiber%20Protector.webp" : service.slug === "grout-sealing" ? "/brand/Grout%20Sealing.webp" : service.slug === "leather-cleaning" ? "/brand/Leather%20Cleaning.webp" : service.slug === "natural-stone-cleaning" ? "/brand/Natural%20Stone%20Cleaning.webp" : service.slug === "tile-grout-cleaning" ? "/brand/Tile%20%26%20Grout%20Cleaning.webp" : "/brand/Upholstery%20Cleaning.webp"} alt={service.title + " service information from Idaho Carpet Care"} className="h-[280px] w-full rounded-[2rem] border border-white/15 bg-white/[0.08] object-contain object-center p-4 shadow-[0_30px_90px_rgba(0,0,0,.35)] ring-1 ring-white/10 sm:h-[380px] lg:h-[470px]"/>}
+
+    <section className="bg-white py-12 sm:py-16">
+      <div className="container-shell grid items-center gap-9 lg:grid-cols-[1.05fr_.95fr]">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#ffc36f]/30 bg-[#ffc36f]/10 px-4 py-2 text-[11px] font-black uppercase tracking-[.2em] text-[#ffd08d]">Idaho Carpet Care · Service guide</p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.04] tracking-tight sm:text-6xl xl:text-7xl">{service.title} in Idaho</h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-white/78 sm:text-lg">{service.description} Learn what the service involves, which materials need special consideration and what information helps prepare an accurate estimate.</p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link href="/#estimate" className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#ffc36f] to-[#f4a340] px-8 py-4 font-black text-[#1b2b24] shadow-[0_12px_35px_rgba(244,163,64,.25)] transition hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(244,163,64,.35)]">Request an Estimate <ArrowRight size={18}/></Link>
-            <a href="#service-overview" className="inline-flex items-center rounded-full border border-white/25 bg-white/[0.06] px-7 py-4 font-bold text-white backdrop-blur transition hover:bg-white/15">Explore service details</a>
+          <p className="eyebrow text-[#087d91]">Idaho Carpet Care · Professional service guide</p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight tracking-tight text-[#073b59] sm:text-5xl">{service.title} in Idaho</h1>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600">{service.description} {detail.intro}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/#estimate" className="inline-flex items-center gap-2 rounded-md bg-[#087d91] px-6 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#066b7c]">Request an Estimate <ArrowRight size={17}/></Link>
+            <a href="#service-details" className="inline-flex items-center rounded-md border border-[#0c6680] px-6 py-3.5 text-sm font-extrabold text-[#07516c] transition hover:bg-sky-50">Explore Service</a>
           </div>
-          <p className="mt-6 max-w-xl text-xs leading-6 text-white/60">Coverage, appointment availability and the final scope should be confirmed for your property address.</p>
+          <p className="mt-4 text-xs leading-6 text-slate-500">Service coverage, scope and appointment availability are confirmed for the property address.</p>
+        </div>
+        <div className="relative">
+          <img src={service.slug === "residential-carpet-cleaning" ? "/brand/Residential%20Carpet%20Cleaning.webp" : service.slug === "commercial-carpet-cleaning" ? "/brand/Commercial%20Carpet%20Cleaning.webp" : service.slug === "area-rug-cleaning" ? "/brand/Area%20Rug%20Cleaning.webp" : service.slug === "carpet-protection" ? "/brand/Carpet%20%26%20Fiber%20Protector.webp" : service.slug === "grout-sealing" ? "/brand/Grout%20Sealing.webp" : service.slug === "leather-cleaning" ? "/brand/Leather%20Cleaning.webp" : service.slug === "natural-stone-cleaning" ? "/brand/Natural%20Stone%20Cleaning.webp" : service.slug === "tile-grout-cleaning" ? "/brand/Tile%20%26%20Grout%20Cleaning.webp" : service.slug === "upholstery-cleaning" ? "/brand/Upholstery%20Cleaning.webp" : "/brand/Residential%20Carpet%20Cleaning.webp"} alt={service.title + " in Idaho"} className="h-[270px] w-full rounded-xl border border-slate-200 bg-slate-50 object-contain p-4 sm:h-[370px]"/>
+          <div className="absolute -bottom-4 left-4 rounded-md bg-white px-4 py-3 shadow-lg ring-1 ring-slate-200"><span className="block text-xs font-bold uppercase tracking-wide text-[#087d91]">Idaho Carpet Care</span><span className="text-sm font-extrabold text-[#073b59]">Carpet & floor care information</span></div>
         </div>
       </div>
     </section>
 
-    <nav aria-label="On this page" className="sticky top-0 z-20 border-b border-slate-200/70 bg-white/90 shadow-sm backdrop-blur-xl">
-      <div className="container-shell flex flex-wrap gap-x-7 gap-y-3 py-4 text-xs font-extrabold uppercase tracking-wide text-forest">
-        <a href="#service-overview" className="hover:underline">Overview</a><a href="#service-concerns" className="hover:underline">Common concerns</a><a href="#materials-guide" className="hover:underline">Materials guide</a><a href="#service-process" className="hover:underline">Process</a><a href="#estimate-factors" className="hover:underline">Estimate factors</a><a href="#service-faqs" className="hover:underline">FAQs</a><a href="#service-areas" className="hover:underline">Idaho areas</a>
+    <section className="border-y border-slate-200 bg-[#f5fafb] py-9">
+      <div className="container-shell grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {[{icon:"01",title:"Material-aware planning",body:"Review fibre, surface type, condition and care instructions before selecting a suitable approach."},{icon:"02",title:"Clear job scope",body:"Describe the rooms, areas, square footage and concerns that need attention."},{icon:"03",title:"Practical scheduling",body:"Discuss access, preferred timing and property requirements before confirming a visit."},{icon:"04",title:"Up-front expectations",body:"Understand limitations, estimate factors and what needs confirmation before work begins."}].map((item)=><article key={item.title} className="border-l-2 border-[#0c8ca0] pl-5"><span className="text-xs font-black tracking-widest text-[#0c8ca0]">{item.icon}</span><h2 className="mt-2 text-base font-extrabold text-[#073b59]">{item.title}</h2><p className="mt-2 text-sm leading-6 text-slate-600">{item.body}</p></article>)}
+      </div>
+    </section>
+
+    <nav aria-label="On this page" className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+      <div className="container-shell flex gap-5 overflow-x-auto py-3 text-xs font-bold text-[#07516c]">
+        <a className="shrink-0" href="#service-details">Service details</a><a className="shrink-0" href="#service-concerns">What it addresses</a><a className="shrink-0" href="#materials-guide">Materials guide</a><a className="shrink-0" href="#service-process">How it works</a><a className="shrink-0" href="#estimate-factors">Estimate factors</a><a className="shrink-0" href="#service-areas">Service areas</a><a className="shrink-0" href="#service-faqs">FAQs</a>
       </div>
     </nav>
 
-    <section id="service-overview" className="section-space scroll-mt-24">
-      <div className="container-shell grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
-        <div>
-          <p className="eyebrow text-forest">Service overview</p>
-          <h2 className="mt-4 text-3xl font-black tracking-tight text-ink">What to know about {service.title.toLowerCase()}</h2>
-          <p className="mt-5 leading-8 text-slate-600">{detail.intro}</p>
-          <p className="mt-4 leading-8 text-slate-600">{topicGuide.focus}</p>
+    <section id="service-details" className="section-space scroll-mt-20 bg-white">
+      <div className="container-shell grid gap-10 lg:grid-cols-[.85fr_1.15fr]">
+        <div><p className="eyebrow text-[#087d91]">Service details</p><h2 className="mt-3 text-3xl font-black leading-tight text-[#073b59]">Understanding {service.title.toLowerCase()}</h2><p className="mt-5 leading-8 text-slate-600">{detail.intro}</p><p className="mt-4 leading-8 text-slate-600">{topicGuide.focus}</p></div>
+        <div className="overflow-hidden rounded-xl border border-slate-200">
+          <div className="bg-[#07516c] px-5 py-4 text-white"><h3 className="font-extrabold">Project information checklist</h3><p className="mt-1 text-xs text-white/75">Details that help define a suitable service scope</p></div>
+          <div className="divide-y divide-slate-200">{topicGuide.assessment.slice(0,5).map((item,index)=><div key={item} className="grid grid-cols-[42px_1fr] gap-3 px-5 py-4 text-sm leading-6"><span className="font-black text-[#087d91]">0{index+1}</span><span className="text-slate-700">{item}</span></div>)}</div>
         </div>
-        <aside className="h-fit rounded-[2rem] border border-slate-200/70 bg-gradient-to-br from-[#f8f5ed] to-white p-8 shadow-[0_18px_55px_rgba(18,54,43,.08)] sm:p-9">
-          <p className="eyebrow text-forest">Before requesting an estimate</p>
-          <h2 className="mt-3 text-2xl font-black text-ink">Information that helps define the job</h2>
-          <ul className="mt-5 space-y-3">{topicGuide.assessment.slice(0, 4).map(item=><li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-forest"/>{item}</li>)}</ul>
-          <Link href="/#estimate" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link>
-        </aside>
       </div>
     </section>
 
-    <section id="service-concerns" className="section-space scroll-mt-24 bg-gradient-to-b from-[#f7f5ef] to-[#fbfaf7]">
+    <section id="service-concerns" className="section-space scroll-mt-20 bg-[#f4f9fa]">
       <div className="container-shell">
-        <p className="eyebrow text-forest">Common service needs</p>
-        <h2 className="mt-3 max-w-4xl text-3xl font-black text-ink">Cleaning concerns this service may help address</h2>
-        <p className="mt-4 max-w-3xl leading-8 text-slate-600">The right scope depends on the material, the condition of the affected area and the reason for the service. These are useful topics to discuss during an initial assessment.</p>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2">{detail.benefits.map(item=><li key={item} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-700"><CheckCircle2 size={18} className="mt-1 shrink-0 text-forest"/>{item}</li>)}</ul>
+        <p className="eyebrow text-[#087d91]">Where this service may help</p><h2 className="mt-3 max-w-3xl text-3xl font-black text-[#073b59]">Common {service.title.toLowerCase()} needs</h2><p className="mt-4 max-w-3xl leading-8 text-slate-600">The right approach depends on the surface, its condition and the type of soil or concern. These are useful points to discuss before work is planned.</p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{detail.benefits.map((item,index)=><article key={item} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm"><span className="grid h-10 w-10 place-items-center rounded-full bg-[#e3f4f6] text-sm font-black text-[#087d91]">{index+1}</span><p className="mt-4 text-sm font-semibold leading-7 text-slate-700">{item}</p></article>)}</div>
       </div>
     </section>
 
-    <section id="materials-guide" className="section-space scroll-mt-24">
+    <section id="materials-guide" className="section-space scroll-mt-20 bg-white">
       <div className="container-shell">
-        <p className="eyebrow text-forest">Materials, surfaces and care considerations</p>
-        <h2 className="mt-3 max-w-4xl text-3xl font-black text-ink">{service.title} for different materials and conditions</h2>
-        <p className="mt-5 max-w-4xl leading-8 text-slate-600">{topicGuide.focus}</p>
+        <p className="eyebrow text-[#087d91]">Materials, surfaces & care</p><h2 className="mt-3 max-w-4xl text-3xl font-black text-[#073b59]">{service.title}: materials and conditions to consider</h2><p className="mt-5 max-w-4xl leading-8 text-slate-600">{topicGuide.focus}</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-7 shadow-[0_14px_45px_rgba(18,54,43,.06)] transition hover:-translate-y-1 hover:shadow-xl">
-            <h3 className="text-xl font-extrabold text-ink">Materials and related cleaning topics</h3>
-            <ul className="mt-4 space-y-3">{topicGuide.entities.map(item=><li key={item} className="flex gap-3 text-sm leading-7 text-slate-600"><CheckCircle2 size={17} className="mt-1 shrink-0 text-forest"/>{item}</li>)}</ul>
-          </article>
-          <article className="rounded-[1.75rem] border border-slate-200/80 bg-white p-7 shadow-[0_14px_45px_rgba(18,54,43,.06)] transition hover:-translate-y-1 hover:shadow-xl">
-            <h3 className="text-xl font-extrabold text-ink">When a closer assessment matters</h3>
-            <ol className="mt-4 space-y-3">{topicGuide.assessment.map((item,index)=><li key={item} className="flex gap-3 text-sm leading-7 text-slate-600"><span className="font-black text-forest">{index+1}.</span><span>{item}</span></li>)}</ol>
-          </article>
+          <article className="rounded-xl border border-slate-200 p-6"><h3 className="text-lg font-extrabold text-[#07516c]">Related materials and cleaning topics</h3><ul className="mt-4 space-y-3">{topicGuide.entities.map(item=><li key={item} className="flex gap-3 text-sm leading-7 text-slate-600"><CheckCircle2 size={17} className="mt-1 shrink-0 text-[#087d91]"/>{item}</li>)}</ul></article>
+          <article className="rounded-xl border border-slate-200 p-6"><h3 className="text-lg font-extrabold text-[#07516c]">When an assessment is important</h3><ol className="mt-4 space-y-3">{topicGuide.assessment.map((item,index)=><li key={item} className="flex gap-3 text-sm leading-7 text-slate-600"><span className="font-black text-[#087d91]">{index+1}.</span>{item}</li>)}</ol></article>
         </div>
-        <p className="mt-6 rounded-xl bg-sand p-5 text-sm leading-7 text-slate-600"><strong className="text-ink">Important service limitations:</strong> {topicGuide.limits}</p>
+        <aside className="mt-6 rounded-lg border-l-4 border-[#087d91] bg-[#eef7f9] p-6"><h3 className="font-extrabold text-[#07516c]">Important care and service limitations</h3><p className="mt-2 text-sm leading-7 text-slate-700">{topicGuide.limits}</p></aside>
       </div>
     </section>
 
-    <section id="service-process" className="section-space scroll-mt-24 bg-gradient-to-b from-[#f7f5ef] to-[#fbfaf7]">
+    <section id="service-process" className="section-space scroll-mt-20 bg-[#f4f9fa]">
       <div className="container-shell">
-        <p className="eyebrow text-forest">Service planning</p>
-        <h2 className="mt-3 text-3xl font-black text-ink">How to plan your {service.title.toLowerCase()} request</h2>
-        <p className="mt-4 max-w-3xl leading-8 text-slate-600">A clear description helps the provider understand the property, identify material-specific considerations and confirm a suitable scope before work is scheduled.</p>
-        <ol className="mt-8 grid gap-4 md:grid-cols-2">{detail.process.map((item,index)=><li key={item} className="flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_10px_30px_rgba(18,54,43,.05)] transition hover:-translate-y-1 hover:shadow-lg"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint text-sm font-black text-forest">{index+1}</span><span className="pt-1 leading-7 text-slate-700">{item}</span></li>)}</ol>
+        <p className="eyebrow text-[#087d91]">Planning your appointment</p><h2 className="mt-3 text-3xl font-black text-[#073b59]">How to arrange {service.title.toLowerCase()}</h2><p className="mt-4 max-w-3xl leading-8 text-slate-600">A few clear details help the service provider understand the property, review material considerations and discuss a realistic scope.</p>
+        <ol className="mt-8 grid gap-4 md:grid-cols-2">{detail.process.map((item,index)=><li key={item} className="flex gap-4 rounded-lg border border-slate-200 bg-white p-5"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#087d91] text-sm font-black text-white">{index+1}</span><span className="pt-1 text-sm leading-7 text-slate-700">{item}</span></li>)}</ol>
       </div>
     </section>
 
-    <section id="estimate-factors" className="section-space scroll-mt-24">
-      <div className="container-shell grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
-        <div><p className="eyebrow text-forest">Estimate and scope</p><h2 className="mt-3 text-3xl font-black text-ink">What can affect the cost of {service.title.toLowerCase()}?</h2><p className="mt-5 leading-8 text-slate-600">A reliable estimate should reflect the actual work required rather than a one-size-fits-all price. Share the details below so the provider can review the job and confirm pricing, service coverage and availability.</p><Link href="/#estimate" className="mt-7 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link></div>
-        <div className="rounded-[2rem] border border-slate-200/70 bg-gradient-to-br from-[#f7f5ef] to-white p-8 shadow-[0_18px_55px_rgba(18,54,43,.07)]"><h3 className="text-xl font-extrabold text-ink">Factors to discuss</h3><ul className="mt-5 grid gap-4 sm:grid-cols-2">{detail.factors.map(item=><li key={item} className="flex gap-3 text-sm leading-7 text-slate-700"><CheckCircle2 size={17} className="mt-1 shrink-0 text-forest"/>{item}</li>)}</ul><p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-7 text-slate-600">Final pricing depends on the confirmed property details and service scope. No fixed price or appointment should be assumed until confirmed by the business.</p></div>
-      </div>
-    </section>
-
-    <section id="service-areas" className="section-space scroll-mt-24 bg-gradient-to-b from-[#f7f5ef] to-[#fbfaf7]">
+    <section id="estimate-factors" className="section-space scroll-mt-20 bg-white">
       <div className="container-shell">
-        <p className="eyebrow text-forest">Idaho service-area information</p>
-        <h2 className="mt-3 text-3xl font-black text-ink">{service.title} in Idaho communities</h2>
-        <p className="mt-4 max-w-3xl leading-8 text-slate-600">{serviceLocalGuidance[service.slug] ?? "Share your Idaho city or ZIP code, property details and service requirements so coverage and availability can be confirmed before an estimate."}</p>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{serviceCities.filter(cityItem=>["boise-city","meridian","nampa","caldwell","twin-falls","hailey","jerome","rathdrum","eagle","ammon"].includes(cityItem.slug)).map(cityItem=><Link key={cityItem.slug} href={`/${service.slug}-${cityItem.slug}-id/`} className="group rounded-2xl border border-slate-200/80 bg-white p-5 font-bold text-forest shadow-sm transition hover:-translate-y-1 hover:border-forest/40 hover:shadow-lg"> {service.title} in {cityItem.name} <ArrowRight size={15} className="inline"/></Link>)}</div>
-        <p className="mt-5 text-sm leading-7 text-slate-500">These links provide location-specific service information. Confirm that the exact address is within the current service area before booking.</p>
+        <p className="eyebrow text-[#087d91]">Pricing & estimate guidance</p><h2 className="mt-3 max-w-3xl text-3xl font-black text-[#073b59]">What affects the cost of {service.title.toLowerCase()}?</h2><p className="mt-4 max-w-3xl leading-8 text-slate-600">There is no reliable one-size-fits-all price without understanding the property and work required. These are the main details to include when requesting an estimate.</p>
+        <div className="mt-7 overflow-hidden rounded-xl border border-slate-200">
+          <div className="grid grid-cols-[1fr_1.4fr] bg-[#07516c] px-5 py-4 text-sm font-extrabold text-white"><span>Estimate factor</span><span>What to share</span></div>
+          {detail.factors.map((item,index)=><div key={item} className={`grid grid-cols-[1fr_1.4fr] gap-4 border-t border-slate-200 px-5 py-4 text-sm ${index%2===0?"bg-[#f3f9fa]":"bg-white"}`}><span className="font-bold text-[#07516c]">Factor {index+1}</span><span className="leading-6 text-slate-600">{item}</span></div>)}
+        </div>
+        <p className="mt-4 text-xs leading-6 text-slate-500">Final pricing, service coverage and appointment availability must be confirmed by the business. No unverified fixed rate is displayed here.</p>
+        <Link href="/#estimate" className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#087d91] px-6 py-3.5 text-sm font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link>
       </div>
     </section>
 
-    <section id="service-faqs" className="section-space scroll-mt-24">
+    <section className="bg-[#07516c] py-12 text-white">
+      <div className="container-shell grid items-center gap-6 md:grid-cols-[1fr_auto]"><div><p className="eyebrow text-cyan-200">Need help with a carpet or floor-care project?</p><h2 className="mt-2 text-2xl font-black">Talk through the work before scheduling</h2><p className="mt-2 max-w-2xl text-sm leading-7 text-white/80">Share the property location, surface type and areas you want assessed. The service scope and availability can then be reviewed.</p></div><Link href="/#estimate" className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-extrabold text-[#07516c]">Get an Estimate <ArrowRight size={17}/></Link></div>
+    </section>
+
+    <section className="section-space bg-white">
+      <div className="container-shell">
+        <p className="eyebrow text-[#087d91]">More from Idaho Carpet Care</p><h2 className="mt-3 text-3xl font-black text-[#073b59]">Explore related cleaning services</h2><p className="mt-4 max-w-3xl leading-7 text-slate-600">Different surfaces need different care. Review each service separately and confirm which options suit the material and property.</p>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{related.slice(0,6).map(item=><Link key={item.slug} href={`/${item.slug}/`} className="group rounded-lg border border-slate-200 bg-white p-5 transition hover:border-[#087d91] hover:shadow-md"><span className="text-xs font-bold uppercase tracking-wider text-[#087d91]">Related service</span><h3 className="mt-2 font-extrabold text-[#07516c]">{item.title}</h3><span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#087d91]">View service <ArrowRight size={15}/></span></Link>)}</div>
+      </div>
+    </section>
+
+    <section id="service-areas" className="section-space scroll-mt-20 bg-[#f4f9fa]">
+      <div className="container-shell">
+        <p className="eyebrow text-[#087d91]">Local service information</p><h2 className="mt-3 text-3xl font-black text-[#073b59]">{service.title} across Idaho communities</h2><p className="mt-4 max-w-3xl leading-8 text-slate-600">{serviceLocalGuidance[service.slug] ?? "Share your Idaho city or ZIP code, property details and service requirements so coverage and availability can be confirmed before an estimate."}</p>
+        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{serviceCities.filter(cityItem=>["boise-city","meridian","nampa","caldwell","twin-falls","hailey","jerome","rathdrum","eagle","ammon"].includes(cityItem.slug)).map(cityItem=><Link key={cityItem.slug} href={`/${service.slug}-${cityItem.slug}-id/`} className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-5 py-4 text-sm font-bold text-[#07516c] transition hover:border-[#087d91] hover:shadow-sm">{service.title} in {cityItem.name}<ArrowRight size={16} className="text-[#087d91]"/></Link>)}</div>
+        <p className="mt-5 text-xs leading-6 text-slate-500">Location pages provide local service information. Confirm that the exact property address is within the current service area before booking.</p>
+      </div>
+    </section>
+
+    <section id="service-faqs" className="section-space scroll-mt-20 bg-white">
       <div className="container-shell max-w-4xl">
-        <p className="eyebrow text-forest">Frequently asked questions</p>
-        <h2 className="mt-3 text-3xl font-black text-ink">{service.title} FAQs</h2>
-        <div className="mt-8 space-y-4">{detail.faqs.map(item=><details key={item.q} className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:shadow-md"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}</div>
+        <p className="eyebrow text-[#087d91]">Questions & answers</p><h2 className="mt-3 text-3xl font-black text-[#073b59]">Frequently asked questions about {service.title.toLowerCase()}</h2>
+        <div className="mt-7 divide-y divide-slate-200 border-y border-slate-200">{detail.faqs.map(item=><details key={item.q} className="py-5"><summary className="cursor-pointer pr-5 font-extrabold leading-7 text-[#07516c] marker:text-[#087d91]">{item.q}</summary><p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{item.a}</p></details>)}</div>
       </div>
     </section>
 
-    <section className="section-space scroll-mt-24 bg-gradient-to-b from-[#f7f5ef] to-[#fbfaf7]">
-      <div className="container-shell">
-        <p className="eyebrow text-forest">Related floor and fabric care</p>
-        <h2 className="mt-3 text-3xl font-black text-ink">Explore related cleaning services</h2>
-        <p className="mt-4 max-w-3xl leading-7 text-slate-600">Some properties need more than one type of surface care. Review related services separately and confirm which work is appropriate for your materials.</p>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{related.slice(0, 6).map(item=><Link key={item.slug} href={`/${item.slug}/`} className="rounded-2xl border border-slate-200/80 bg-white p-6 font-bold text-forest shadow-sm transition hover:-translate-y-1 hover:border-forest/40 hover:shadow-lg">{item.title}<ArrowRight size={15} className="ml-2 inline"/></Link>)}</div>
-      </div>
-    </section>
-
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_rgba(244,163,64,0.2),_transparent_40%),linear-gradient(120deg,#092b24,#174b3e)] py-16 text-white sm:py-20">
-      <div className="container-shell flex flex-col items-start justify-between gap-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-2xl backdrop-blur md:flex-row md:items-center sm:p-10">
-        <div><p className="inline-flex items-center gap-2 rounded-full border border-[#ffc36f]/30 bg-[#ffc36f]/10 px-4 py-2 text-[11px] font-black uppercase tracking-[.2em] text-[#ffd08d]">Next step</p><h2 className="mt-3 text-3xl font-black">Discuss your {service.title.toLowerCase()} project</h2><p className="mt-3 max-w-2xl leading-7 text-white/75">Share the material, property location and areas you want assessed. The provider can then confirm service suitability, availability and an estimate.</p></div>
-        <Link href="/#estimate" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link>
+    <section className="bg-[#073b59] py-14 text-white">
+      <div className="container-shell flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div><p className="eyebrow text-cyan-200">Take the next step</p><h2 className="mt-2 text-3xl font-black">Request an estimate for {service.title.toLowerCase()}</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-white/80">Tell us where the property is, what needs attention and any material or access details that may affect the work.</p></div>
+        <Link href="/#estimate" className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#0b91a4] px-7 py-4 text-sm font-extrabold text-white transition hover:bg-[#087d91]">Request an Estimate <ArrowRight size={17}/></Link>
       </div>
     </section>
 
