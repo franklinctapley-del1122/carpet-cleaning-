@@ -782,6 +782,6 @@ export default async function ServicePage({ params }: Props) {
         <Link href="/#estimate" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link>
       </div>
     </section>
-    <RelatedServices currentSlug={service.slug}/>
+
   </main>;
 }
