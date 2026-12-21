@@ -3,13 +3,13 @@ import { siteConfig, proposedServices } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-[#0d261f] py-12 text-white">
+    <footer className="bg-[#dcebf5] py-12 text-[#174b68]">
       <div className="container-shell grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2">
           <Link href="/" aria-label="Idaho Carpet Care homepage" className="inline-block">
             <img src="/brand/Colorful%20Idaho%20Carpet%20Care%20Van%20Wrap.png" alt="Idaho Carpet Care" className="w-[260px] max-w-full object-contain" />
           </Link>
-          <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">Explore residential and commercial carpet cleaning and related floor-care information for Idaho properties. Confirm service availability for your address before booking.</p>
+          <p className="mt-5 max-w-sm text-sm leading-7 text-[#496779]">Explore residential and commercial carpet cleaning and related floor-care information for Idaho properties. Confirm service availability for your address before booking.</p>
         </div>
         <div>
           <p className="font-extrabold">Explore</p>
@@ -28,7 +28,7 @@ export default function SiteFooter() {
           <Link href="/#estimate" className="mt-5 inline-flex rounded-full bg-[#f4a340] px-5 py-3 text-sm font-extrabold text-[#1b2b24] hover:bg-[#ffc36f]">Request an Estimate</Link>
         </div>
       </div>
-      <div className="container-shell mt-10 border-t border-white/10 pt-6 text-xs leading-6 text-white/45">
+      <div className="container-shell mt-10 border-t border-[#bfd4e4] pt-6 text-xs leading-6 text-[#607d8e]">
         © {new Date().getFullYear()} {siteConfig.name}. Service availability and business details are confirmed before booking.
       </div>
     </footer>
