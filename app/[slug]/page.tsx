@@ -564,6 +564,76 @@ function ServiceCityLanding({ service, city }: { service: (typeof proposedServic
   </main>;
 }
 
+type ServiceTopicGuide = { focus: string; entities: string[]; assessment: string[]; limits: string };
+const serviceTopicGuides: Record<string, ServiceTopicGuide> = {
+  "residential-carpet-cleaning": {
+    focus: "Residential carpet care is shaped by fibre type, carpet construction, household traffic and the kind of soil present. A room-by-room assessment helps distinguish routine soil removal from targeted spot treatment.",
+    entities: ["Carpet fibres such as nylon, polyester, wool and blends", "Traffic lanes, embedded dry soil and everyday spills", "Stairs, hallways, bedrooms and living areas", "Carpet backing, seams and manufacturer care instructions"],
+    assessment: ["Identify the carpet fibre and any available care label", "Separate general soil from specific spots, pet concerns or odours", "Note room sizes, stairs, furniture and previous cleaning products", "Agree the cleaning scope and drying guidance before work begins"],
+    limits: "No single cleaning method suits every carpet. Stain removal and drying results depend on fibre, stain history, cleaning method, humidity and airflow."
+  },
+  "area-rug-cleaning": {
+    focus: "Area-rug care depends on the rug's fibre, weave, dyes, backing and fringe. A rug that looks similar to another may need a different process because its construction and colour stability can differ.",
+    entities: ["Wool, cotton, silk and synthetic rug fibres", "Hand-knotted, woven, tufted and machine-made construction", "Dyes, colourfastness, fringe and backing", "Pet odours, food spills, soil and previous spot treatments"],
+    assessment: ["Provide dimensions and clear photographs of the rug", "Share the fibre, origin or care label if known", "Point out colour bleeding, fringe damage, stains and odours", "Confirm whether the rug is suitable for the proposed cleaning method"],
+    limits: "Some dyes, stains, wear and fibre damage cannot be reversed by cleaning. Specialist or off-site care may be appropriate for some rugs and must be confirmed."
+  },
+  "pet-stain-odor-removal": {
+    focus: "Pet-related carpet problems can involve visible staining, odour-causing residue and contamination below the carpet surface. The correct assessment considers how far the material may have travelled, not just the visible spot.",
+    entities: ["Pet urine, recurring accidents and organic residue", "Carpet pile, backing, cushion or underlay", "Odour source, stain age and affected area", "Previous enzyme products, spotters and household cleaners"],
+    assessment: ["Map each affected area and estimate its size", "Explain whether the accident is recent or recurring", "List products and treatments already applied", "Ask whether backing, pad or subfloor assessment may be needed"],
+    limits: "Complete stain or odour removal cannot be guaranteed. Results depend on contamination depth, materials, age, previous treatments and whether affected underlay or subfloor needs separate attention."
+  },
+  "carpet-protection": {
+    focus: "Carpet protector is a maintenance treatment, not a replacement for cleaning or prompt spill care. Product selection should follow carpet-fibre compatibility and the carpet manufacturer's recommendations.",
+    entities: ["Carpet fibre and manufacturer care guidance", "Fluorochemical-free or other protector product specifications where applicable", "Existing coatings and previous protector applications", "Spill response, routine vacuuming and maintenance"],
+    assessment: ["Identify the carpet fibre and manufacturer if known", "Share cleaning history and any existing treatments", "Review the proposed product label and compatibility", "Confirm application instructions, limitations and aftercare"],
+    limits: "Protector does not make carpet stain-proof or prevent every spill from causing a mark. Performance varies by product, fibre, wear and maintenance."
+  },
+  "tile-grout-cleaning": {
+    focus: "Tile and grout cleaning requires the surface material and grout condition to be considered together. Textured tile, porous grout, existing sealers and cleaning residues can change which products and methods are suitable.",
+    entities: ["Ceramic and porcelain tile", "Cementitious and other grout types", "Grout joints, textured finishes and traffic soil", "Existing sealer, efflorescence and cleaning-product residue"],
+    assessment: ["Identify tile material and finish if known", "Describe grout condition, missing joints or cracks", "Share approximate square footage and areas of buildup", "Separate cleaning from grout repair, replacement or sealing"],
+    limits: "Cleaning does not repair cracked grout, loose tiles or failed waterproofing. Product suitability must be checked for the tile, grout and any existing finish."
+  },
+  "natural-stone-cleaning": {
+    focus: "Natural stone is not one uniform surface. Porosity, mineral composition and finish vary between stone types, so care should be selected only after identifying the material and its condition.",
+    entities: ["Marble, travertine, limestone, granite and slate", "Honed, polished, brushed and textured finishes", "Etching, mineral deposits, stains and scratches", "Stone-safe cleaners, sealers and maintenance guidance"],
+    assessment: ["Identify the stone and finish or provide photographs", "Describe dullness, etching, staining or surface wear", "List previous cleaners, coatings and sealers", "Confirm whether the issue is cleaning, polishing, honing or restoration"],
+    limits: "Routine cleaning cannot be expected to remove etching, scratches or all stains. Restoration is a different scope and may require a qualified stone-care specialist."
+  },
+  "grout-sealing": {
+    focus: "Grout sealing is a protective maintenance step for suitable grout after appropriate preparation. It should be considered separately from grout cleaning, repair and waterproofing.",
+    entities: ["Cement-based grout and compatible grout systems", "Penetrating and topical sealer categories", "Porosity, previous sealer and surface preparation", "Curing time, ventilation and ongoing maintenance"],
+    assessment: ["Identify grout type and condition", "Check for missing, cracked or loose grout that may need repair", "Share any previous sealer or coating information", "Review product instructions, preparation and curing requirements"],
+    limits: "Grout sealer is not a substitute for repairing damaged grout or a failed waterproofing system, and it does not make every tiled installation waterproof."
+  },
+  "upholstery-cleaning": {
+    focus: "Upholstery cleaning starts with fabric identification and the furniture maker's care code. Fabric, dye, backing, seams and cushion construction affect moisture tolerance and cleaning-product compatibility.",
+    entities: ["W, S, WS and X upholstery care codes", "Cotton, linen, wool, polyester, microfiber and blended fabrics", "Dye stability, pile, backing, seams and cushion filling", "Food spills, body oils, pet marks and odour concerns"],
+    assessment: ["Photograph the care label and full furniture item", "Identify fabric content and any delicate trims or finishes", "Describe stains, odours and products previously used", "Confirm the material-safe method and realistic drying expectations"],
+    limits: "Not every fabric is suitable for wet or steam cleaning. Permanent stains, dye changes, wear and odours inside cushion materials may not be removable."
+  },
+  "hardwood-floor-cleaning": {
+    focus: "Hardwood-floor care depends on whether the floor is solid or engineered and on its surface finish. Moisture, heat and unsuitable cleaners can affect wood and coatings, so manufacturer guidance takes priority.",
+    entities: ["Solid and engineered hardwood", "Factory-applied and site-applied finishes", "Polyurethane, oil, wax and other finish systems", "Surface soil, cleaner residue, scratches and moisture sensitivity"],
+    assessment: ["Identify solid or engineered construction if known", "Share finish details and manufacturer instructions", "Describe residue, dullness, scratches or water exposure", "Separate routine cleaning from refinishing, recoating or repair"],
+    limits: "Routine cleaning does not repair scratches, worn finish or water damage. Steam and excess moisture should not be assumed safe for a particular floor."
+  },
+  "commercial-carpet-cleaning": {
+    focus: "Commercial carpet maintenance is planned around building use, carpeted square footage, traffic patterns and access requirements. Offices, retail areas and shared facilities may need different scopes and scheduling.",
+    entities: ["Office, retail, reception and shared-use carpet", "Entry soil, traffic lanes and high-use corridors", "Carpet tiles, broadloom and commercial fibre systems", "Building access, furniture, operating hours and maintenance cycles"],
+    assessment: ["Provide property type, address or ZIP code and approximate area", "Identify high-traffic zones and rooms included", "Explain operating hours, access and security requirements", "Request a written scope covering preparation, timing and drying"],
+    limits: "Scheduling, recurring maintenance and service coverage must be confirmed for the specific facility. Carpet condition and building access can affect the proposed scope."
+  },
+  "leather-cleaning": {
+    focus: "Leather care depends on the leather type, surface finish and condition. Protected leather, aniline leather and specialty finishes can respond differently to moisture, cleaners and conditioners.",
+    entities: ["Aniline, semi-aniline and protected leather", "Pigmented coatings, surface finishes and colour transfer", "Body oils, soil, ink marks and dye transfer", "Cracking, fading, abrasion and finish wear"],
+    assessment: ["Identify the leather type or provide care-label information", "Photograph the full item and affected areas", "List conditioners, cleaners or protectors previously used", "Distinguish removable soil from finish damage or colour loss"],
+    limits: "Cleaning does not repair cracks, peeling coatings, fading or structural damage. Product compatibility should be assessed before any treatment."
+  }
+};
+
 const serviceLocalGuidance: Record<string, string> = {
   "residential-carpet-cleaning": "For homes across Idaho, describe the rooms, stairs, hallways and high-traffic areas you want assessed. Include your city and ZIP code, carpet type if known, and any spots or previous treatments. Service coverage and appointment availability must be confirmed for the full property address.",
   "area-rug-cleaning": "For an Idaho rug-cleaning enquiry, include the rug dimensions, fibre and weave if known, backing and fringe condition, and clear photos of stains or colour concerns. Share your city and ZIP code so the provider can confirm whether the rug and location can be accommodated.",
@@ -585,6 +655,7 @@ export default async function ServicePage({ params }: Props) {
   if (city) return <CityLanding cityName={city.name} citySlug={city.slug} />;
   if (!service) notFound();
   const detail = serviceDetails[service.slug];
+  const topicGuide = serviceTopicGuides[service.slug];
   const related = proposedServices.filter((item) => item.slug !== service.slug);
   if (!detail) notFound();
   return <main className="min-h-screen bg-white"><SiteHeader />
@@ -593,7 +664,7 @@ export default async function ServicePage({ params }: Props) {
       <div><Link href="/#services" className="inline-flex items-center gap-2 text-sm font-bold text-white/75 hover:text-white"><ArrowLeft size={16}/> All services</Link><p className="mt-9 text-xs font-extrabold uppercase tracking-[.18em] text-[#ffc36f]">Idaho Carpet Care · Service information</p><h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-5xl xl:text-6xl">{service.title} in Idaho</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">{service.description} Ask about current availability and request an estimate for your location.</p><Link href="/#estimate" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f4a340] px-7 py-4 font-extrabold text-[#1b2b24]">Request an Estimate <ArrowRight size={18}/></Link></div>
     </div></section>
     <section className="section-space"><div className="container-shell grid gap-12 lg:grid-cols-[1.1fr_.9fr]"><div><p className="eyebrow text-forest">Service overview</p><h2 className="mt-4 text-3xl font-black tracking-tight text-ink">Understand the service before you book.</h2><p className="mt-5 leading-8 text-slate-600">{detail.intro}</p><h3 className="mt-9 text-xl font-extrabold text-ink">What this service can help you address</h3><ul className="mt-5 grid gap-3 sm:grid-cols-2">{detail.benefits.map(item=><li key={item} className="flex gap-3 rounded-xl bg-sand p-4 text-sm leading-6 text-slate-700"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-forest"/>{item}</li>)}</ul><h3 className="mt-9 text-xl font-extrabold text-ink">How to prepare your request</h3><ol className="mt-5 space-y-3">{detail.process.map((item,index)=><li key={item} className="flex gap-4 rounded-xl border border-slate-200 p-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-mint text-sm font-black text-forest">{index+1}</span><span className="pt-1 leading-6 text-slate-700">{item}</span></li>)}</ol></div><aside className="h-fit rounded-3xl bg-sand p-8"><ClipboardList className="text-forest" size={25}/><p className="eyebrow mt-4 text-forest">Estimate information</p><h2 className="mt-3 text-2xl font-black text-ink">What can affect the estimate?</h2><ul className="mt-5 space-y-3">{detail.factors.map(item=><li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-forest"/>{item}</li>)}</ul><p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-7 text-slate-600">Share these details with your city or ZIP code. The business should confirm availability, scope and pricing before any appointment is booked.</p><Link href="/#estimate" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-4 font-extrabold text-white">Request an Estimate <ArrowRight size={17}/></Link></aside></div></section>
-    <section className="section-space bg-sand"><div className="container-shell max-w-4xl"><p className="eyebrow text-forest">Frequently asked questions</p><h2 className="mt-3 text-3xl font-black text-ink">{service.title}: FAQs</h2><div className="mt-8 space-y-4">{detail.faqs.map((item)=><details key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}</div></div></section>
+    <section className="section-space"><div className="container-shell"><p className="eyebrow text-forest">Topic and material guide</p><h2 className="mt-3 max-w-4xl text-3xl font-black text-ink">Understanding {service.title.toLowerCase()} for different materials and concerns</h2><p className="mt-5 max-w-4xl leading-8 text-slate-600">{topicGuide.focus}</p><div className="mt-8 grid gap-6 lg:grid-cols-2"><article className="rounded-2xl border border-slate-200 p-6"><h3 className="text-xl font-extrabold text-ink">Related materials and cleaning concerns</h3><ul className="mt-4 space-y-3">{topicGuide.entities.map((item)=><li key={item} className="flex gap-3 text-sm leading-7 text-slate-600"><CheckCircle2 size={17} className="mt-1 shrink-0 text-forest"/>{item}</li>)}</ul></article><article className="rounded-2xl border border-slate-200 p-6"><h3 className="text-xl font-extrabold text-ink">What a useful assessment should cover</h3><ol className="mt-4 space-y-3">{topicGuide.assessment.map((item,index)=><li key={item} className="flex gap-3 text-sm leading-7 text-slate-600"><span className="font-black text-forest">{index+1}.</span><span>{item}</span></li>)}</ol></article></div><p className="mt-6 rounded-xl bg-sand p-5 text-sm leading-7 text-slate-600"><strong className="text-ink">Important limitations:</strong> {topicGuide.limits}</p></div></section><section className="section-space bg-sand"><div className="container-shell max-w-4xl"><p className="eyebrow text-forest">Frequently asked questions</p><h2 className="mt-3 text-3xl font-black text-ink">{service.title}: FAQs</h2><div className="mt-8 space-y-4">{detail.faqs.map((item)=><details key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-extrabold text-ink">{item.q}</summary><p className="mt-4 leading-7 text-slate-600">{item.a}</p></details>)}</div></div></section>
     <section className="section-space bg-sand"><div className="container-shell"><p className="eyebrow text-forest">Local service pages</p><h2 className="mt-3 text-3xl font-black text-ink">Explore Idaho city service information</h2><p className="mt-3 max-w-3xl leading-7 text-slate-600">Start with a city overview to review local information, then confirm the exact address and service availability.</p><div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{serviceCities.filter((cityItem)=>["boise-city","meridian","nampa","caldwell","twin-falls","hailey","jerome","rathdrum","eagle","ammon"].includes(cityItem.slug)).map((cityItem)=><Link key={cityItem.slug} href={`/carpet-cleaning-${cityItem.slug}-id/`} className="rounded-xl border border-slate-200 bg-white p-4 font-bold text-forest hover:bg-white">Carpet cleaning in {cityItem.name} <ArrowRight size={15} className="inline"/></Link>)}</div></div></section><RelatedServices currentSlug={service.slug}/>
   </main>;
 }
