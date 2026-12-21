@@ -20,7 +20,7 @@ export const proposedServices = [
   { title: "Grout Sealing", slug: "grout-sealing", description: "Grout sealing may help reduce how readily suitable grout absorbs spills and soil after proper preparation. Existing sealer, grout condition and tile type should be assessed first." },
   { title: "Upholstery Cleaning", slug: "upholstery-cleaning", description: "Upholstery cleaning for fabric furniture, with care selected according to fibre content, colour stability, construction, care labels and current condition." },
   { title: "Hardwood Floor Cleaning", slug: "hardwood-floor-cleaning", description: "Hardwood floor cleaning options should match the floor finish and manufacturer care guidance. Share the floor type and finish so the suitable process can be discussed." },
-  { title: "Commercial Carpet Cleaning", slug: "commercial-carpet-cleaning", description: "Commercial carpet cleaning for Idaho offices and business properties. Share your facility type, carpeted area, traffic levels, location and preferred service window." },
+  { title: "Commercial Carpet Cleaning", slug: "commercial-carpet-cleaning", description: "Commercial carpet cleaning in Idaho for offices, retail spaces, property-managed buildings and business facilities. Request an estimate for carpeted square footage, traffic lanes, carpet tiles, spots and scheduling needs." },
   { title: "Leather Cleaning", slug: "leather-cleaning", description: "Leather cleaning depends on the leather type, finish, colour and condition. Share the item details and care guidance so suitability can be reviewed before treatment." },
 ] as const;
 
