@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock3, Droplets, Home, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, Home, MapPin, Sparkles } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import EstimateForm from "@/components/EstimateForm";
 
