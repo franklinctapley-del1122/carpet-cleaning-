@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .map((city) => ({
         url: `${baseUrl}/${service.slug}-${city.slug}-id/`,
         changeFrequency: "monthly" as const,
-        priority: 0.6,
+        priority: service.slug === "tile-grout-cleaning" && city.slug === "meridian" ? 0.85 : 0.6,
       })),
   );
 
