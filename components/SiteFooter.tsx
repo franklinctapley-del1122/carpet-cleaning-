@@ -15,6 +15,7 @@ export default function SiteFooter() {
           <p className="font-extrabold">Explore</p>
           <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
             <Link href="/services/" className="hover:text-white">All Services</Link>
+            <Link href="/blog/" className="hover:text-white">Blog &amp; Guides</Link>
             <Link href="/about-us/" className="hover:text-white">About Us</Link>
             <Link href="/service-areas/" className="hover:text-white">Service Areas</Link>
             <Link href="/contact-us/" className="hover:text-white">Contact</Link>
