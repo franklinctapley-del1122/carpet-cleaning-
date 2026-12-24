@@ -31,7 +31,7 @@ export default function SiteHeader() {
               <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-4">{serviceCities.map(c=><Link key={c.slug} href={`/carpet-cleaning-${c.slug}-id/`} className="rounded px-2 py-2 text-sm hover:bg-[#eaf5f3]">{c.name}</Link>)}</div>
             </div>
           </div>
-          <Link href="/about-us/">About Us</Link><Link href="/contact-us/">Contact Us</Link>
+          <Link href="/blog/">Blog</Link><Link href="/about-us/">About Us</Link><Link href="/contact-us/">Contact Us</Link>
         </nav>
         <div className="hidden items-center gap-2 xl:flex"><a href="/#estimate" className="whitespace-nowrap rounded-md bg-[#087da0] px-4 py-3 text-sm font-black">BOOK NOW</a><a href="/#estimate" className="whitespace-nowrap rounded-md border border-white/35 px-4 py-3 text-sm font-black">FREE ESTIMATE</a></div>
         <button type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={()=>setMenuOpen(!menuOpen)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-[#075b83] xl:hidden">{menuOpen ? <X size={23}/> : <Menu size={23}/>}</button>
@@ -43,6 +43,7 @@ export default function SiteHeader() {
           <details className="border-b border-white/10 py-3"><summary className="flex cursor-pointer list-none items-center justify-between py-1 font-bold">Browse Services <ChevronDown size={18}/></summary><div className="mt-2 grid gap-1 rounded-lg bg-[#f3f8fa] p-2 sm:grid-cols-2">{proposedServices.map(s=><Link key={s.slug} href={`/${s.slug}/`} onClick={closeMenu} className="rounded-md px-3 py-2.5 text-sm text-[#31536a] hover:bg-[#eaf5f8]">{s.title}</Link>)}</div></details>
           <Link href="/service-areas/" onClick={closeMenu} className="border-b border-white/10 py-3.5 font-bold">All Service Areas</Link>
           <details className="border-b border-white/10 py-3"><summary className="flex cursor-pointer list-none items-center justify-between py-1 font-bold">Browse Idaho Cities <ChevronDown size={18}/></summary><div className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-white/5 p-2 sm:grid-cols-3">{serviceCities.map(c=><Link key={c.slug} href={`/carpet-cleaning-${c.slug}-id/`} onClick={closeMenu} className="rounded-md px-3 py-2.5 text-sm text-white/85 hover:bg-white/10">{c.name}</Link>)}</div></details>
+          <Link href="/blog/" onClick={closeMenu} className="border-b border-slate-100 py-3.5 font-bold">Blog</Link>
           <Link href="/about-us/" onClick={closeMenu} className="border-b border-white/10 py-3.5 font-bold">About Us</Link><Link href="/contact-us/" onClick={closeMenu} className="border-b border-white/10 py-3.5 font-bold">Contact Us</Link>
           <a href="/#estimate" onClick={closeMenu} className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#087da0] px-5 py-3 font-black">BOOK NOW <ArrowRight size={17}/></a>
           <a href="/#estimate" onClick={closeMenu} className="mt-2 inline-flex min-h-12 items-center justify-center rounded-lg border border-[#b9d4df] text-[#075b83] px-5 py-3 font-black">GET A FREE ESTIMATE</a>
