@@ -1,8 +1,20 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import SiteHeader from "@/components/SiteHeader";
+
+export const metadata: Metadata = {
+  title: "How to Get Pet Urine Smell Out of Carpet: A Complete Guide",
+  description: "Learn how to remove fresh and old pet urine smell from carpet, why odors return, which mistakes to avoid and when the pad may need attention.",
+  alternates: { canonical: "/blog/how-to-get-pet-urine-smell-out-of-carpet/" },
+  openGraph: {
+    title: "How to Get Pet Urine Smell Out of Carpet: A Complete Guide",
+    description: "Learn how to remove fresh and old pet urine smell from carpet, why odors return, which mistakes to avoid and when the pad may need attention.",
+    url: "/blog/how-to-get-pet-urine-smell-out-of-carpet/",
+    type: "article",
+    images: [{ url: "/brand/pet-urine-smell-carpet-guide.svg", width: 1200, height: 630, alt: "Pet urine carpet cleaning guide" }],
+  },
+};
 
 const toc = [
   ["why-pet-urine-smell-is-hard-to-remove","Why Is Pet Urine Smell So Hard to Remove?"],
@@ -39,8 +51,9 @@ function Step({ title, children }: { title: string; children: React.ReactNode })
 }
 
 export default function PetUrineCarpetGuide() {
-  const [open, setOpen] = useState(true);
-  return <main className="min-h-screen bg-white text-[#10302d]">
+  const articleSchema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: "How to Get Pet Urine Smell Out of Carpet: A Complete Guide", description: "Learn how to remove fresh and old pet urine smell from carpet, why odors return, which mistakes to avoid and when the pad may need attention.", image: "https://idahocarpetcare.com/brand/pet-urine-smell-carpet-guide.svg", datePublished: "2026-12-24", dateModified: "2026-12-24", author: { "@type": "Organization", name: "Idaho Carpet Care Editorial Team" }, publisher: { "@type": "Organization", name: "Idaho Carpet Care", url: "https://idahocarpetcare.com/" }, mainEntityOfPage: "https://idahocarpetcare.com/blog/how-to-get-pet-urine-smell-out-of-carpet/" };
+  const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://idahocarpetcare.com/" }, { "@type": "ListItem", position: 2, name: "Blog", item: "https://idahocarpetcare.com/blog/" }, { "@type": "ListItem", position: 3, name: "How to Get Pet Urine Smell Out of Carpet", item: "https://idahocarpetcare.com/blog/how-to-get-pet-urine-smell-out-of-carpet/" }] };
+  return <><SiteHeader /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\\\u003c") }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\\\u003c") }} /><main className="min-h-screen bg-white text-[#10302d]">
     <div className="bg-[#eaf5f3]"><div className="container-shell py-3 text-sm text-[#496779]"><Link href="/" className="hover:underline">Home</Link><span className="px-2">/</span><Link href="/blog/" className="hover:underline">Blog</Link><span className="px-2">/</span><span>Pet Urine Odor Guide</span></div></div>
     <article className="container-shell max-w-5xl py-8 sm:py-12">
       <header>
@@ -57,7 +70,7 @@ export default function PetUrineCarpetGuide() {
           <p className="text-lg leading-8 text-slate-700">To get pet urine smell out of carpet, blot up as much liquid as possible, apply an enzyme cleaner specifically formulated for pet urine, allow it to work according to the product instructions, and let the carpet dry completely. Avoid scrubbing, steam cleaning untreated urine, using ammonia-based cleaners, or applying excessive water. If urine has soaked through the carpet backing and into the padding or subfloor, treating the visible surface alone may not eliminate the odor.</p>
           <p className="mt-5 leading-8 text-slate-700">This guide explains how to remove fresh and dried pet urine, why unpleasant smells sometimes return, which household cleaning mistakes to avoid, and when <Link className="font-bold text-[#087da0] underline" href="/pet-stain-odor-removal/">professional pet stain and odor removal</Link> may be necessary.</p>
           <div className="mt-8 rounded-2xl border border-[#cfe2df] bg-[#f4faf8] p-6"><h2 className="text-xl font-extrabold">Key Takeaways</h2><ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-slate-700"><li>Fresh pet urine is generally easier to remove than old, dried accidents.</li><li>Blot the affected area instead of scrubbing it.</li><li>Use an enzyme cleaner designed specifically for pet urine.</li><li>Follow the manufacturer's application and drying instructions.</li><li>Recurring odors may indicate contamination beneath the carpet surface.</li><li>Severely contaminated carpet padding may need professional assessment or replacement.</li></ul></div>
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:hidden"><button onClick={()=>setOpen(!open)} className="flex w-full items-center justify-between text-left font-extrabold">Table of Contents <span>{open?"−":"+"}</span></button>{open&&<nav className="mt-4"><ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-[#087da0]">{toc.map(([id,label])=><li key={id}><a href={`#${id}`} className="hover:underline">{label}</a></li>)}</ol></nav>}</div>
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:hidden"><h2 className="font-extrabold">Table of Contents</h2><nav className="mt-4"><ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-[#087da0]">{toc.map(([id,label])=><li key={id}><a href={`#${id}`} className="hover:underline">{label}</a></li>)}</ol></nav></div>
           <Section id="why-pet-urine-smell-is-hard-to-remove" title="Why Is Pet Urine Smell So Hard to Remove?">
             <p>Carpet has several layers: visible fibers, carpet backing, a separate cushion pad in most installations, and the subfloor underneath. Pet urine can travel through these layers and spread sideways after reaching the backing or padding. The affected area underneath may therefore be larger than the visible spot.</p>
             <p>This is one reason ordinary carpet shampooing does not always solve persistent pet urine odors. Our <Link className="font-bold text-[#087da0] underline" href="/pet-stain-odor-removal/">pet stain and odor removal service</Link> page explains why the source and depth of contamination matter.</p>
@@ -131,5 +144,5 @@ export default function PetUrineCarpetGuide() {
         <aside className="hidden lg:block"><div className="sticky top-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 className="font-extrabold">On this page</h2><nav className="mt-4"><ol className="max-h-[65vh] space-y-2 overflow-y-auto text-sm leading-6 text-slate-600">{toc.map(([id,label],i)=><li key={id}><a href={`#${id}`} className="hover:text-[#087da0]">{i+1}. {label}</a></li>)}</ol></nav><Link href="/pet-stain-odor-removal/" className="mt-5 block rounded-lg bg-[#087da0] px-4 py-3 text-center text-sm font-bold text-white">Pet Odor Removal</Link></div></aside>
       </div>
     </article>
-  </main>;
+  </main></>;
 }
