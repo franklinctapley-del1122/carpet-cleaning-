@@ -134,7 +134,7 @@ export default function MeridianResidentialLanding() {
       <section id="meridian-estimate" className="scroll-mt-24 bg-[#073b55] py-16 text-white sm:py-20">
         <div className="container-shell grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
           <div><p className="text-[11px] font-extrabold uppercase tracking-[.18em] text-cyan-200">Start your request</p><h2 className="mt-3 text-3xl font-black sm:text-4xl">Get Your Free Meridian Estimate</h2><p className="mt-4 text-sm leading-7 text-white/80">Enter your name, phone number and ZIP code. The details help the provider review your request and confirm whether the exact address can be served.</p><div className="mt-6 space-y-3 text-sm text-white/80"><p className="flex items-center gap-2"><MapPin size={16} className="text-cyan-200"/> Meridian, Idaho</p><p className="flex items-center gap-2"><Clock3 size={16} className="text-cyan-200"/> Appointment timing confirmed after enquiry</p></div></div>
-          <div className="rounded-3xl bg-white p-5 text-[#17364b] shadow-2xl sm:p-8"><EstimateForm compact defaultLocation="Meridian, ID" defaultService="residential-carpet-cleaning"/></div>
+          <div className="rounded-3xl bg-white p-5 text-[#17364b] shadow-2xl sm:p-8"><EstimateForm compact defaultLocation="" defaultService="residential-carpet-cleaning"/></div>
         </div>
       </section>
     </main>
