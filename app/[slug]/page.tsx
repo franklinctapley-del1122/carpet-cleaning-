@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, MapPin, ClipboardList, Sparkles } from "lucide-react";
 import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
+import MeridianResidentialLanding from "@/components/MeridianResidentialLanding";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -208,6 +209,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
   const serviceCity = proposedServices.flatMap((serviceItem) => serviceCities.map((cityItem) => ({ service: serviceItem, city: cityItem, slug: `${serviceItem.slug}-${cityItem.slug}-id` }))).find((item) => item.slug === slug);
   if (serviceCity) {
+    if (slug === "residential-carpet-cleaning-meridian-id") {
+      const title = "Residential Carpet Cleaning in Meridian, ID";
+      const description = "Request a residential carpet cleaning estimate in Meridian, Idaho. Share your ZIP code, room count, carpet condition and stain concerns."; 
+      return { title, description, alternates: { canonical: `/${slug}/` }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+    }
     const title = `${serviceCity.service.title} in ${serviceCity.city.name}, Idaho`;
     const description = `${serviceCity.service.title} information for ${serviceCity.city.name}, Idaho. Share your ZIP code and project details to confirm current availability and request an estimate.`;
     return { title, description, alternates: { canonical: `/${slug}/` }, robots: { index: true, follow: true }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
@@ -658,6 +664,7 @@ export default async function ServicePage({ params }: Props) {
   const service = proposedServices.find((item) => item.slug === slug);
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
   const serviceCity = proposedServices.flatMap((serviceItem) => serviceCities.map((cityItem) => ({ service: serviceItem, city: cityItem, slug: `${serviceItem.slug}-${cityItem.slug}-id` }))).find((item) => item.slug === slug);
+  if (slug === "residential-carpet-cleaning-meridian-id") return <MeridianResidentialLanding />;
   if (serviceCity) return <ServiceCityLanding service={serviceCity.service} city={serviceCity.city} />;
   if (city) return <CityLanding cityName={city.name} citySlug={city.slug} />;
   if (!service) notFound();
