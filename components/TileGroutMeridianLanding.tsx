@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import EstimateForm from "@/components/EstimateForm";
 
@@ -111,7 +111,7 @@ export default function TileGroutMeridianLanding() {
       <section id="tile-estimate" className="scroll-mt-24 bg-[#073b55] py-16 text-white sm:py-20">
         <div className="container-shell grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
           <div><p className="text-[11px] font-extrabold uppercase tracking-[.18em] text-cyan-200">Start your request</p><h2 className="mt-3 text-3xl font-black sm:text-4xl">Request a Tile and Grout Cleaning Estimate</h2><p className="mt-4 text-sm leading-7 text-white/80">Tell us where the property is in Meridian and which tiled areas need attention. Add your contact details and project notes so the provider can follow up to discuss the next step.</p><ul className="mt-6 space-y-3 text-sm text-white/85"><li className="flex gap-2"><CheckCircle2 size={17} className="text-cyan-200"/> Share the ZIP code and type of tile</li><li className="flex gap-2"><CheckCircle2 size={17} className="text-cyan-200"/> Mention grout staining, buildup or sealing questions</li></ul><p className="mt-6 flex items-center gap-2 text-sm text-white/75"><MapPin size={17} className="text-cyan-200"/> Meridian, Idaho · Confirm exact address availability</p></div>
-          <div className="rounded-3xl bg-white p-5 text-[#17364b] shadow-2xl sm:p-8"><h3 className="mb-4 text-xl font-black text-[#075b83]">Get Your Estimate</h3><EstimateForm compact defaultLocation="Meridian, ID" defaultService="tile-grout-cleaning"/></div>
+          <div className="rounded-3xl bg-white p-5 text-[#17364b] shadow-2xl sm:p-8"><h3 className="mb-4 text-xl font-black text-[#075b83]">Get Your Estimate</h3><EstimateForm defaultLocation="Meridian, ID" defaultService="tile-grout-cleaning"/></div>
         </div>
       </section>
       <section className="bg-[#f2f8fa] py-7"><div className="container-shell flex flex-col gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left"><div><h2 className="text-lg font-extrabold text-[#075b83]">Have questions about your tile or grout?</h2><p className="mt-1 text-sm text-slate-600">Share the surface details and ask about the right next step.</p></div><Link href="#tile-estimate" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f28c28] px-6 py-3 text-sm font-extrabold text-white">Request an Estimate <ArrowRight size={16}/></Link></div></section>
