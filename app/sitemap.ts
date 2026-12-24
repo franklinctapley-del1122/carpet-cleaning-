@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/service-areas/`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog/`, changeFrequency: "weekly", priority: 0.75 },
     { url: `${baseUrl}/blog/how-to-get-pet-urine-smell-out-of-carpet/`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/blog/how-long-does-carpet-take-to-dry-after-cleaning/`, changeFrequency: "monthly", priority: 0.8 },
     ...proposedServices.map((service) => ({
       url: `${baseUrl}/${service.slug}/`,
       changeFrequency: "monthly" as const,
