@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "How to Get Pet Urine Smell Out of Carpet: A Complete Guide",
@@ -42,18 +43,18 @@ const faqs = [
   ["Can professional carpet cleaning remove old pet urine odors?","Professional treatment may help, depending on the carpet, amount of contamination and depth. Severely affected padding or subfloor may need separate treatment or replacement."],
 ];
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section id={id} className="scroll-mt-28 border-b border-slate-200 py-9 last:border-0"><h2 className="text-2xl font-extrabold tracking-tight text-[#10302d] sm:text-3xl">{title}</h2><div className="article-copy mt-5 space-y-5 text-[16px] leading-8 text-slate-700">{children}</div></section>;
 }
 
-function Step({ title, children }: { title: string; children: React.ReactNode }) {
+function Step({ title, children }: { title: string; children: ReactNode }) {
   return <div><h3 className="text-lg font-bold text-[#174b68]">{title}</h3><p className="mt-2">{children}</p></div>;
 }
 
 export default function PetUrineCarpetGuide() {
   const articleSchema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: "How to Get Pet Urine Smell Out of Carpet: A Complete Guide", description: "Learn how to remove fresh and old pet urine smell from carpet, why odors return, which mistakes to avoid and when the pad may need attention.", image: "https://idahocarpetcare.com/brand/pet-urine-smell-carpet-guide.svg", datePublished: "2026-12-24", dateModified: "2026-12-24", author: { "@type": "Organization", name: "Idaho Carpet Care Editorial Team" }, publisher: { "@type": "Organization", name: "Idaho Carpet Care", url: "https://idahocarpetcare.com/" }, mainEntityOfPage: "https://idahocarpetcare.com/blog/how-to-get-pet-urine-smell-out-of-carpet/" };
   const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://idahocarpetcare.com/" }, { "@type": "ListItem", position: 2, name: "Blog", item: "https://idahocarpetcare.com/blog/" }, { "@type": "ListItem", position: 3, name: "How to Get Pet Urine Smell Out of Carpet", item: "https://idahocarpetcare.com/blog/how-to-get-pet-urine-smell-out-of-carpet/" }] };
-  return <><SiteHeader /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\\\u003c") }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\\\u003c") }} /><main className="min-h-screen bg-white text-[#10302d]">
+  return <><SiteHeader /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} /><main className="min-h-screen bg-white text-[#10302d]">
     <div className="bg-[#eaf5f3]"><div className="container-shell py-3 text-sm text-[#496779]"><Link href="/" className="hover:underline">Home</Link><span className="px-2">/</span><Link href="/blog/" className="hover:underline">Blog</Link><span className="px-2">/</span><span>Pet Urine Odor Guide</span></div></div>
     <article className="container-shell max-w-5xl py-8 sm:py-12">
       <header>
