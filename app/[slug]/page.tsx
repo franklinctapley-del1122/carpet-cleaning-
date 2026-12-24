@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, MapPin, ClipboardList, Sparkles } 
 import { proposedServices, serviceCities, siteConfig } from "@/lib/site";
 import SiteHeader from "@/components/SiteHeader";
 import MeridianResidentialLanding from "@/components/MeridianResidentialLanding";
+import TileGroutMeridianLanding from "@/components/TileGroutMeridianLanding";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -209,6 +210,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
   const serviceCity = proposedServices.flatMap((serviceItem) => serviceCities.map((cityItem) => ({ service: serviceItem, city: cityItem, slug: `${serviceItem.slug}-${cityItem.slug}-id` }))).find((item) => item.slug === slug);
   if (serviceCity) {
+    if (slug === "tile-grout-cleaning-meridian-id") {
+      const title = "Tile and Grout Cleaning in Meridian, Idaho";
+      const description = "Request a tile and grout cleaning estimate in Meridian, Idaho. Discuss tile type, grout condition, floor areas and sealing suitability.";
+      return { title, description, alternates: { canonical: `/${slug}/` }, robots: { index: true, follow: true }, openGraph: { title: `${title} | ${siteConfig.name}`, description, type: "website" } };
+    }
     if (slug === "residential-carpet-cleaning-meridian-id") {
       const title = "Residential Carpet Cleaning in Meridian, ID";
       const description = "Request a residential carpet cleaning estimate in Meridian, Idaho. Share your ZIP code, room count, carpet condition and stain concerns."; 
@@ -665,6 +671,7 @@ export default async function ServicePage({ params }: Props) {
   const city = serviceCities.find((item) => `carpet-cleaning-${item.slug}-id` === slug);
   const serviceCity = proposedServices.flatMap((serviceItem) => serviceCities.map((cityItem) => ({ service: serviceItem, city: cityItem, slug: `${serviceItem.slug}-${cityItem.slug}-id` }))).find((item) => item.slug === slug);
   if (slug === "residential-carpet-cleaning-meridian-id") return <MeridianResidentialLanding />;
+  if (slug === "tile-grout-cleaning-meridian-id") return <TileGroutMeridianLanding />;
   if (serviceCity) return <ServiceCityLanding service={serviceCity.service} city={serviceCity.city} />;
   if (city) return <CityLanding cityName={city.name} citySlug={city.slug} />;
   if (!service) notFound();
