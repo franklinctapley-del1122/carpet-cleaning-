@@ -25,7 +25,7 @@ export const proposedServices = [
 ] as const;
 
 export const serviceCities = [
-  { name: "Boise City", slug: "boise-city" },
+  { name: "Boise", slug: "boise-city" },
   { name: "Meridian", slug: "meridian" },
   { name: "Nampa", slug: "nampa" },
   { name: "Idaho Falls", slug: "idaho-falls" },
