@@ -63,7 +63,12 @@ export default function HomePage() {
               <a href="#services" className="font-semibold underline underline-offset-4">Find your service</a>
             </div>
           </div>
-          <img src="/brand/Colorful%20Idaho%20Carpet%20Care%20Van%20Wrap.png" alt="Idaho Carpet Care service van" className="w-full rounded-lg" fetchPriority="high" />
+          <div className="rounded-2xl bg-white p-5 text-[#10302d] shadow-2xl sm:p-7">
+            <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-[#0b6e73]">Quick estimate request</p>
+            <h2 className={`${display.className} mt-2 text-2xl font-bold tracking-tight sm:text-3xl`}>Tell us what needs cleaning.</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Share your contact details, location and service. We’ll follow up to discuss your project and confirm availability.</p>
+            <div className="mt-5"><EstimateForm compact /></div>
+          </div>
         </div>
       </section>
 
